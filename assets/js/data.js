@@ -7,12 +7,22 @@ async function getJSON(path) {
 }
 
 export async function loadData() {
-  const [editions, itemsFile] = await Promise.all([getJSON('data/editions.json'), getJSON('data/items.json')]);
+  const [editions, itemsFile, casosFile] = await Promise.all([
+    getJSON('data/editions.json'),
+    getJSON('data/items.json'),
+    getJSON('data/casos.json').catch(() => null), // los casos de uso v2 son opcionales
+  ]);
   const ediciones = [...editions.ediciones].sort((a, b) => b.desde.localeCompare(a.desde)); // más reciente primero
   const items = itemsFile.items
-    .filter((it) => it.estado === 'aprobado')
+    // Los casos antiguos (tipo "caso" en items.json) se migraron a data/casos.json.
+    .filter((it) => it.estado === 'aprobado' && it.tipo !== 'caso')
     .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id));
-  return { sitio: editions.sitio, ediciones, items, actualizado: itemsFile.actualizado };
+  // Cada caso se trata como un ítem de tipo "caso" para que le apliquen los mismos filtros.
+  const casos = (casosFile?.casos ?? [])
+    .map((c) => ({ ...c, tipo: 'caso' }))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.id.localeCompare(b.id));
+  const conectoresActivos = new Set(casosFile?.conectoresActivos ?? []);
+  return { sitio: editions.sitio, ediciones, items, casos, conectoresActivos, actualizado: itemsFile.actualizado };
 }
 
 /** Ítems cuya fecha cae dentro de la edición (hasta inclusive; null = abierta). */

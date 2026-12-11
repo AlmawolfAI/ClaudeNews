@@ -11,7 +11,12 @@ let state = null;
 
 function render() {
   const ed = data.ediciones.find((e) => e.id === state.edicion);
-  const editionItems = itemsOfEdition(data.items, ed);
+  const casosEdicion = itemsOfEdition(data.casos, ed);
+  const editionItems = [...itemsOfEdition(data.items, ed), ...casosEdicion];
+  const casosPorNovedad = new Map();
+  for (const c of casosEdicion)
+    for (const n of c.novedadIds || []) casosPorNovedad.set(n, [...(casosPorNovedad.get(n) || []), c.id]);
+  const ctx = { casosPorNovedad, novedadesPorId: new Map(data.items.map((i) => [i.id, i])), conectoresActivos: data.conectoresActivos };
   const statics = renderStatic(data, ed);
   const counts = Object.fromEntries(data.ediciones.map((e) => [e.id, itemsOfEdition(data.items, e).length]));
   const irA = (id) => {
@@ -21,7 +26,7 @@ function render() {
   renderEditionTabs(data.ediciones, state.edicion, counts, (id) => update({ edicion: id }));
   renderEditionHint(data.ediciones, state.edicion, counts, irA);
   renderChips(state, editionItems, (dim, value) => update({ [dim]: value }));
-  const visible = renderContent(state, editionItems);
+  const visible = renderContent(state, editionItems, ctx);
   applySectionVisibility(data.sitio, { ...visible, recursos: statics.recursos });
 }
 

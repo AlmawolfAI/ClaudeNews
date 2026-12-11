@@ -17,6 +17,13 @@ const empresaTags = (it) => h('span', { class: 'tags' }, it.empresas.map((e) => 
 
 const externalAttrs = { target: '_blank', rel: 'noopener' };
 
+/** Enlace «N casos de uso ↓» desde una novedad hacia sus casos (si tiene). */
+function casosLink(it, ctx) {
+  const ids = ctx?.casosPorNovedad?.get(it.id);
+  if (!ids?.length) return null;
+  return h('a', { class: 'casos-link', href: `#caso-${ids[0]}` }, `${ids.length} ${ids.length === 1 ? 'caso de uso' : 'casos de uso'} ↓`);
+}
+
 /**
  * Acción principal de un ítem como elemento del título.
  * - video con youtubeId → <button> que abre el modal
@@ -40,7 +47,7 @@ function actionHint(it) {
 
 /* ── Tarjeta del feed ──────────────────────────────────────────────────── */
 
-function card(it) {
+function card(it, ctx) {
   const url = itemUrl(it);
   const action = primaryAction(it, it.titulo, 'stretch title-action');
   const hint = actionHint(it);
@@ -54,7 +61,7 @@ function card(it) {
 
   return h(
     'article',
-    { class: 'card', dataset: { id: it.id, tipo: it.tipo } },
+    { class: 'card', id: `nov-${it.id}`, dataset: { id: it.id, tipo: it.tipo } },
     thumb,
     h('div', { class: 'card-head' }, typeLabel(it), h('time', { class: 'date', datetime: it.fecha }, fmtShort(it.fecha))),
     h('h3', { class: 'card-title' }, action ?? it.titulo),
@@ -64,6 +71,7 @@ function card(it) {
       'div',
       { class: 'card-foot' },
       empresaTags(it),
+      casosLink(it, ctx),
       hint
         ? h('span', { class: 'link-arrow', 'aria-hidden': 'true' }, hint)
         : h('span', { class: 'link-muted' }, 'Enlace pendiente'),
@@ -74,7 +82,7 @@ function card(it) {
 
 /* ── Destacada ─────────────────────────────────────────────────────────── */
 
-function featured(it) {
+function featured(it, ctx, { respaldo = false } = {}) {
   const actionText = it.tipo === 'video' ? 'Ver el video' : 'Leer la novedad completa';
   const action = primaryAction(it, [actionText, icon(ICONS.arrow, 16)], 'link-arrow featured-action title-action');
 
@@ -88,19 +96,21 @@ function featured(it) {
 
   return h(
     'article',
-    { class: 'featured', dataset: { id: it.id } },
+    { class: 'featured', id: `nov-${it.id}`, dataset: respaldo ? { id: it.id, respaldo: 'true' } : { id: it.id } },
     h(
       'div',
       { class: 'featured-body' },
       h(
         'div',
         { class: 'featured-kicker' },
-        h('span', { class: 'badge' }, 'Destacado'),
+        h('span', { class: 'badge' }, respaldo ? 'Lo más reciente' : 'Destacado'),
         h('span', null, `${tipoLabel(it.tipo)} · ${fmtLong(it.fecha)}`),
+        !respaldo && it.destacadoDesde ? h('span', { class: 'featured-since' }, `Destacada desde el ${fmtShort(it.destacadoDesde)}`) : null,
         empresaTags(it),
       ),
       h('h3', { class: 'featured-title' }, it.titulo),
       h('p', { class: 'featured-summary' }, it.resumen),
+      casosLink(it, ctx),
       it.puntos?.length
         ? h('div', { class: 'featured-points' }, h('p', { class: 'featured-points-title' }, 'Qué cambia para nosotros'), h('ul', { class: 'bullets' }, it.puntos.map((p) => h('li', null, p))))
         : null,
@@ -112,22 +122,70 @@ function featured(it) {
 
 /* ── Caso de uso ───────────────────────────────────────────────────────── */
 
-function caso(it) {
-  const fact = (dt, dd) => h('div', null, h('dt', null, dt), h('dd', null, dd));
-  const url = itemUrl(it);
+const ESTADO = { idea: 'Idea', evaluando: 'Evaluando', piloto: 'Piloto', adoptado: 'Adoptado', descartado: 'Descartado' };
+const nombreConector = (c) => c.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
+
+/** Tarjeta de caso de uso v2 (data/casos.json). */
+function caso(c, ctx) {
+  const fact = (dt, dd) => (dd ? h('div', null, h('dt', null, dt), h('dd', null, dd)) : null);
+  const novedades = (c.novedadIds || []).map((id) => ctx.novedadesPorId.get(id)).filter(Boolean);
+  const v = c.validacion;
+  const validacion = !v
+    ? null
+    : v.conforme === true
+      ? h('span', { class: 'tag tag--ok' }, `✓ Validado · ${v.validador}`)
+      : v.conforme === false
+        ? h('span', { class: 'tag tag--warn' }, `No validado · ${v.validador}`)
+        : h('span', { class: 'tag tag--outline' }, `Pendiente de validar · ${v.validador}`);
+
   return h(
     'article',
-    { class: 'caso', dataset: { id: it.id } },
-    h('div', { class: 'caso-head' }, h('span', { class: 'caso-badge' }, icon(ICONS.sparkle, 12), 'Sugerido por Claude'), h('span', { class: 'caso-area' }, empresaLabel(it.empresa))),
-    h('h3', { class: 'caso-title' }, it.titulo),
-    h('p', { class: 'caso-summary' }, it.resumen),
-    h('dl', { class: 'caso-facts' }, fact('Novedad en la que se basa', it.novedadBase), fact('Por qué encaja en AlmaWolf', it.porQueEncaja), fact('Primer paso', it.primerPaso)),
+    { class: 'caso', id: `caso-${c.id}`, dataset: { id: c.id, estado: c.estado } },
+    h(
+      'div',
+      { class: 'caso-head' },
+      h('span', { class: 'caso-badge' }, icon(ICONS.sparkle, 12), 'Idea para evaluar'),
+      h('span', { class: 'caso-area' }, c.empresas.map(empresaLabel).join(' · ')),
+    ),
+    h('div', { class: 'caso-meta' }, h('span', { class: `estado estado--${c.estado}` }, ESTADO[c.estado] ?? c.estado), h('time', { class: 'date', datetime: c.fecha }, fmtShort(c.fecha))),
+    h('h3', { class: 'caso-title' }, c.titulo),
+    h('p', { class: 'caso-summary' }, c.resumen),
+    h(
+      'dl',
+      { class: 'caso-facts' },
+      fact('Cómo se hace hoy', c.procesoActual),
+      fact('Cómo se haría con Claude', c.implementacion),
+      fact('Primer paso', c.primerPaso),
+    ),
+    h(
+      'div',
+      { class: 'caso-inspira' },
+      h('p', { class: 'caso-inspira-title' }, 'Se inspira en'),
+      h(
+        'ul',
+        { class: 'caso-inspira-list' },
+        novedades.map((n) => h('li', null, h('a', { href: `#nov-${n.id}` }, n.titulo))),
+        c.referencia
+          ? h(
+              'li',
+              null,
+              `${c.referencia.empresa}: ${c.referencia.descripcion} `,
+              h('a', { href: c.referencia.url, ...externalAttrs }, `(${domainOf(c.referencia.url)} →)`),
+            )
+          : null,
+      ),
+    ),
     h(
       'div',
       { class: 'caso-foot tags' },
-      h('span', { class: 'tag tag--outline' }, `Esfuerzo: ${ESFUERZO[it.esfuerzo] ?? it.esfuerzo}`),
-      h('span', { class: 'tag tag--outline' }, `Impacto: ${it.impacto}`),
-      url ? h('a', { class: 'link-arrow', href: url, ...externalAttrs }, 'Fuente →') : null,
+      h('span', { class: 'tag tag--outline' }, `Esfuerzo: ${ESFUERZO[c.esfuerzo] ?? c.esfuerzo}`),
+      h('span', { class: 'tag tag--outline' }, `Impacto: ${c.impacto}`),
+      (c.conectores || []).map((k) =>
+        ctx.conectoresActivos.has(k)
+          ? h('span', { class: 'tag' }, `Conector: ${nombreConector(k)}`)
+          : h('span', { class: 'tag tag--warn' }, `Conector: ${nombreConector(k)} (no activo)`),
+      ),
+      validacion,
     ),
   );
 }
@@ -262,17 +320,37 @@ export function renderEditionHint(ediciones, current, counts, onChange) {
 
 /* ── Contenido filtrable ───────────────────────────────────────────────── */
 
-export function renderContent(state, editionItems) {
+const MAX_CASOS = 8;
+let verTodosCasos = false;
+
+/**
+ * Pinta destacada, novedades, casos y cronología con los filtros aplicados.
+ * ctx = { casosPorNovedad: Map, novedadesPorId: Map, conectoresActivos: Set }
+ */
+export function renderContent(state, editionItems, ctx) {
   const filtered = applyFilters(editionItems, state);
   const casos = filtered.filter((it) => it.tipo === 'caso');
   const feed = filtered.filter((it) => it.tipo !== 'caso');
-  const top = feed.find((it) => it.featured) ?? null;
+
+  // Destacada que se renueva; si la edición (o el filtro) no tiene, la novedad oficial más reciente.
+  let top = feed.find((it) => it.featured) ?? null;
+  const respaldo = !top && feed.length > 0;
+  if (respaldo) top = feed.find((it) => it.fuente?.oficial) ?? feed[0];
   const rest = feed.filter((it) => it !== top);
 
-  mount($('#featured'), top ? featured(top) : null);
-  mount($('#grid'), rest.map(card));
-  mount($('#casos'), casos.map(caso));
-  mount($('#timeline'), filtered.map(timelineRow));
+  mount($('#featured'), top ? featured(top, ctx, { respaldo }) : null);
+  mount($('#grid'), rest.map((it) => card(it, ctx)));
+
+  const visibles = verTodosCasos ? casos : casos.slice(0, MAX_CASOS);
+  mount(
+    $('#casos'),
+    visibles.map((c) => caso(c, ctx)),
+  );
+  const mas = $('#casos-more');
+  mas.hidden = casos.length <= MAX_CASOS;
+  mount(mas, h('button', { type: 'button', class: 'btn btn-outline', onClick: () => { verTodosCasos = !verTodosCasos; renderContent(state, editionItems, ctx); } }, verTodosCasos ? 'Ver menos' : `Ver todos (${casos.length})`));
+
+  mount($('#timeline'), feed.map(timelineRow));
 
   const isEmpty = filtered.length === 0;
   const empty = $('#empty');
@@ -286,7 +364,7 @@ export function renderContent(state, editionItems) {
     // Si solo hay casos, el bloque de novedades se oculta (los casos tienen su sección).
     novedades: isEmpty || feed.length > 0,
     impacto: casos.length > 0,
-    cronologia: filtered.length > 0,
+    cronologia: feed.length > 0,
   };
 }
 
