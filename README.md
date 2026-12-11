@@ -1,6 +1,6 @@
 # ClaudeNews
 
-Portal de novedades de Claude para las empresas del grupo AlmaWolf (fase 1: **Sagitaz**, **Woztell**, **Finanzas** y contenido **Transversal**). Sitio estático publicado con GitHub Pages.
+Portal de novedades de Claude para las empresas del grupo AlmaWolf (**Sagitaz**, **Woztell**, **Finanzas**, **Valnatir** y contenido **Transversal**). Sitio estático publicado con GitHub Pages.
 
 - **URL:** https://almawolflab.github.io/ClaudeNews/
 - **Acceso:** con contraseña (pídela al equipo de AlmaWolf Lab).
@@ -57,7 +57,7 @@ ClaudeNews/
   - Los ítems `tipo: "caso"` van a **Cómo se podría aplicar**; el resto, a **Novedades**.
   - **Recursos** solo muestra las tarjetas con `url`.
 - **Filtros** empresa × tipo combinables, reflejados en la URL (`?empresa=sagitaz&tipo=video`). Se puede compartir el enlace ya filtrado. Si no hay resultados, se muestra un estado vacío.
-  - Al filtrar por **Sagitaz, Woztell o Finanzas** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.
+  - Al filtrar por **Sagitaz, Woztell, Finanzas o Valnatir** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.
 - **Videos** de YouTube: se abren en un modal (`youtube-nocookie.com`).
 - **Proponer un caso:** activa el modo comentarios (`⌥ + C` o el botón ✍️), que envía la nota al webhook del Lab.
 
@@ -68,7 +68,7 @@ Lo normal es que el contenido llegue solo por el explorador (ver "Pipeline"). Pa
 1. Copia el ejemplo del tipo que corresponda desde `templates/examples/` a `data/drafts/AAAA-MM-DD-slug.json`.
 2. Rellena los campos. Reglas:
    - `id` = nombre del archivo sin `.json` (`AAAA-MM-DD-slug`), único.
-   - `empresas`: `sagitaz`, `woztell`, `finanzas`, `transversal`.
+   - `empresas`: `sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`.
    - `tipo`: `novedad`, `video`, `docs`, `caso`, `repo` (cada uno tiene campos propios; ver el schema).
    - **No inventes URLs.** Si falta, pon `null` y avisa en el PR.
    - En `validacion.notas`, explica **por qué encaja** con la empresa asignada.

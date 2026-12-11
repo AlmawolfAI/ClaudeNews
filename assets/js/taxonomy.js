@@ -4,6 +4,7 @@ export const EMPRESAS = [
   { id: 'sagitaz', label: 'Sagitaz' },
   { id: 'woztell', label: 'Woztell' },
   { id: 'finanzas', label: 'Finanzas' },
+  { id: 'valnatir', label: 'Valnatir' },
   { id: 'transversal', label: 'Transversal' },
 ];
 

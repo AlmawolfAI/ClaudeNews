@@ -18,7 +18,7 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": { "type": "string", "enum": ["sagitaz", "woztell", "finanzas", "transversal"] }
+      "items": { "type": "string", "enum": ["sagitaz", "woztell", "finanzas", "valnatir", "transversal"] }
     },
     "titulo": { "type": "string", "minLength": 3, "maxLength": 140 },
     "resumen": { "type": "string", "minLength": 3, "maxLength": 400 },
@@ -59,7 +59,7 @@
 
     "formato": { "description": "Solo docs.", "type": "string", "enum": ["guia", "enlace", "pdf"] },
 
-    "empresa": { "description": "Solo caso: área o equipo que lo aplicaría.", "type": "string", "enum": ["sagitaz", "woztell", "finanzas", "transversal"] },
+    "empresa": { "description": "Solo caso: área o equipo que lo aplicaría.", "type": "string", "enum": ["sagitaz", "woztell", "finanzas", "valnatir", "transversal"] },
     "novedadBase": { "description": "Solo caso: novedad en la que se basa.", "type": "string", "minLength": 3 },
     "porQueEncaja": { "description": "Solo caso: dato del grupo que lo justifica.", "type": "string", "minLength": 3 },
     "primerPaso": { "description": "Solo caso: prueba pequeña para validarlo.", "type": "string", "minLength": 3 },
