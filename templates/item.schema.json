@@ -34,7 +34,8 @@
       }
     },
     "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
-    "featured": { "description": "Candidata a novedad destacada de la edición.", "type": "boolean" },
+    "featured": { "description": "Novedad destacada de la edición (como mucho una). Se renueva cada lunes.", "type": "boolean" },
+    "destacadoDesde": { "description": "Fecha (AAAA-MM-DD) en que pasó a ser la destacada.", "type": "string", "format": "date" },
     "puntos": {
       "description": "Opcional. 'Qué cambia para nosotros' en la destacada (máx. 3).",
       "type": "array",

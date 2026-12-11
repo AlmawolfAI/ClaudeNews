@@ -221,6 +221,14 @@ if (itemsFile) {
       );
       if (featured.length > 1)
         errors.push(`${where} → la edición "${e.id}" tiene ${featured.length} destacados (máx. 1): ${featured.map((it) => it.id).join(', ')}`);
+      // Destacada que se renueva: en la edición en curso, aviso si lleva más de 21 días.
+      const hoy = new Date().toISOString().slice(0, 10);
+      const enCurso = hoy >= e.desde && (!e.hasta || hoy <= e.hasta);
+      for (const it of enCurso ? featured : []) {
+        const desde = it.destacadoDesde || it.fecha;
+        const dias = Math.round((Date.parse(hoy) - Date.parse(desde)) / DAY);
+        if (dias > 21) warnings.push(`${where} (${it.id}): es la destacada desde hace ${dias} días (> 21); toca renovarla`);
+      }
       // Una edición vacía no debe existir: la web abre la más reciente y se vería en blanco.
       const enEdicion = itemsFile.items.filter((it) => it?.fecha >= e.desde && (!e.hasta || it.fecha <= e.hasta));
       if (enEdicion.length === 0)

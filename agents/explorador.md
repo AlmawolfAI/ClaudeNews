@@ -76,7 +76,11 @@ Cumple `templates/item.schema.json` al pie de la letra (`additionalProperties: f
 - `fecha`: la de publicación de la fuente.
 - `fuente`: `{ url, nombre, oficial }` (`oficial: true` si es Anthropic o el fabricante de la herramienta).
 - `tags`: 1–4, minúsculas con guiones.
-- `featured`: `false`, salvo que sea claramente lo más relevante del mes **y** la edición aún no tenga destacada.
+- `featured` y `destacadoDesde` (**destacada que se renueva**, como mucho una por edición):
+  - **Cada lunes** elige como destacada el ítem más relevante de los **últimos 14 días** de la edición (publicados o de hoy): pon `featured: true` y `destacadoDesde: <hoy>` en él y `featured: false` en la destacada anterior (quítale también `destacadoDesde`).
+  - **Entre semana** solo la cambia si llega algo claramente más importante (un modelo nuevo, un cambio del plan Teams con fecha concreta) y lo justifica en la descripción del PR.
+  - **Criterios, por orden:** afecta a todo el grupo (plan Teams) > afecta a una fecha o acción concreta > fuente oficial > número de empresas a las que aplica > más reciente.
+  - En el resto de casos, `featured: false`.
 - `puntos` (opcional, solo si `featured`): hasta 3 frases de "qué cambia para nosotros".
 - `estado`: `"aprobado"` (el merge del PR es la aprobación real).
 - `validacion`: `{ "juez": "juez-llm-v1", "fecha": "<hoy>", "notas": "Por qué encaja: …" }` — en `notas`, una frase por empresa asignada.
