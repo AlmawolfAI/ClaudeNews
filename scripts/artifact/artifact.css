@@ -1,0 +1,66 @@
+/* ── Capa del artifact de previsualización (issue 013) ───────────────────────
+   Mismos tokens del Lab en claro. En oscuro se redefinen solo los tokens; los
+   componentes que usan --white o --navy como «texto sobre color» pasan a tokens
+   semánticos (--on-accent, --strong) que no cambian de significado entre temas. */
+:root {
+  --on-accent: #FFFFFF;
+  --strong: var(--navy);
+  --header-bg: rgba(255, 255, 255, .96);
+  --filters-bg: rgba(255, 255, 255, .97);
+  --white-btn-bg: #FFFFFF;
+  --white-btn-fg: #0F1119;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --white: #14151F; --bg: #1C1D29; --border: #30323F;
+    --navy: #ECEBEA; --gray: #A3A6B1; --text-2: #B9BCC6; --text-3: #CDD0D8;
+    --red: #D94A3C; --red-dark: #F08A7E;
+    --strong: #2B2D3D;
+    --header-bg: rgba(20, 21, 31, .94); --filters-bg: rgba(20, 21, 31, .96);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --white: #14151F; --bg: #1C1D29; --border: #30323F;
+  --navy: #ECEBEA; --gray: #A3A6B1; --text-2: #B9BCC6; --text-3: #CDD0D8;
+  --red: #D94A3C; --red-dark: #F08A7E;
+  --strong: #2B2D3D;
+  --header-bg: rgba(20, 21, 31, .94); --filters-bg: rgba(20, 21, 31, .96);
+  color-scheme: dark;
+}
+
+body { background: var(--white); }
+
+/* Texto sobre superficies de color: fijo en ambos temas */
+.btn-red, .btn-red:hover, .badge, .play, .caso-badge, .contacto,
+.recurso:first-child, .recurso:first-child .recurso-cta, .recurso:first-child svg,
+.modal, .modal-close { color: var(--on-accent); }
+.btn-navy, .caso-badge, .recurso:first-child, .featured-media, .card-thumb, .modal { background: var(--strong); }
+.btn-navy { color: var(--on-accent); }
+.chip[aria-pressed="true"] { background: var(--strong); border-color: var(--strong); color: var(--on-accent); }
+.btn-white { background: var(--white-btn-bg); color: var(--white-btn-fg); }
+.recurso:first-child:hover { color: var(--on-accent); }
+
+/* Barras pegadas con fondo por token y zona segura */
+.site-header { background: var(--header-bg); top: env(safe-area-inset-top, 0px); }
+.filters { background: var(--filters-bg); top: calc(var(--header-h) + env(safe-area-inset-top, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 110; background: var(--header-bg); }
+
+/* Margen lateral mínimo de 16 px */
+.site-header, .hero, .edition-tabs, .filters, .section, .contacto, .site-footer {
+  padding-left: max(16px, var(--pad-x), env(safe-area-inset-left, 0px));
+  padding-right: max(16px, var(--pad-x), env(safe-area-inset-right, 0px));
+}
+
+/* Aviso de previsualización */
+.preview-banner {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; padding: 8px 16px;
+  background: #f9eeda; color: #7a4a00; font-size: 13px; font-weight: 500; text-align: center;
+}
+.artifact-note { opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
