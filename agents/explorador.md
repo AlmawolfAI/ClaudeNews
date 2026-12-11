@@ -20,10 +20,10 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 | `empresas` | Qué hace | Interesa si la novedad trata de… |
 |------------|----------|-----------------------------------|
 | `sagitaz` | Implementa y consulta la Suite Zoho (CRM/ERP) | Claude + Zoho (CRM, Projects, WorkDrive, Catalyst, conectores/MCP); skills, plugins y repos útiles para consultores; proyectos compartidos; marketing digital |
-| `woztell` | Proveedor de servicios y proyectos sobre la **API oficial de WhatsApp Business de Meta** (su vertical principal) | Claude + **WhatsApp Business Platform / Cloud API de Meta**: conectores o MCP de WhatsApp, agentes y chatbots de Claude sobre WhatsApp, novedades de Meta para mensajería empresarial que afecten a Claude. **No** aplican CRMs (HubSpot, Salesforce), Zapier ni marketing genérico salvo que traten directamente de WhatsApp |
-| `finanzas` | Contabilidad del grupo (área interna) | Claude + Zoho Books / Billing; ofimática (Excel, Word, PDF); Cowork y agentes para tareas financieras |
-| `valnatir` | Plataforma de gobernanza conversacional en tiempo real (antes Ciudadano Conversacional): audita, anonimiza y protege flujos sensibles en la mensajería corporativa (WhatsApp, Teams, Telegram), con cifrado post-cuántico; sectores regulados | Claude + gobernanza, seguridad, privacidad y cumplimiento en mensajería y en el uso de IA: controles de administración y auditoría del plan Teams, protección de datos sensibles, clasificación y etiquetas de sensibilidad, integraciones con WhatsApp Business o Microsoft Teams. *Criterios pendientes de validar con el validador de Valnatir.* |
-| `transversal` | Todo el grupo usa el plan Teams | Funciones del plan Teams: proyectos, memoria, administración, seguridad, app de escritorio |
+| `woztell` | Proveedor de servicios y proyectos sobre la **API oficial de WhatsApp Business de Meta** (su vertical principal) | Claude + **WhatsApp Business Platform / Cloud API de Meta**: conectores o MCP de WhatsApp, agentes y chatbots de Claude sobre WhatsApp, novedades de Meta para mensajería empresarial que afecten a Claude. **No** aplican CRMs (HubSpot, Salesforce), Zapier ni marketing genérico salvo que traten directamente de WhatsApp. También **Claude Design** (lo usa para sus campañas) y Claude + Microsoft Teams (su plataforma de reuniones). Tiene cuenta **Max**, no plan Team |
+| `finanzas` | Contabilidad del grupo (área interna) | Claude + Zoho Books / Billing; **Microsoft 365** (Claude en Excel, Word y Outlook, conector de Microsoft 365, Claude en Microsoft 365 Copilot); ofimática (PDF); Cowork y agentes para tareas financieras |
+| `valnatir` | Plataforma de gobernanza conversacional en tiempo real (antes Ciudadano Conversacional): audita, anonimiza y protege flujos sensibles en la mensajería corporativa (WhatsApp, Teams, Telegram), con cifrado post-cuántico; sectores regulados | Claude + gobernanza, seguridad, privacidad y cumplimiento en mensajería y en el uso de IA: protección de datos sensibles, clasificación y etiquetas de sensibilidad, integraciones con WhatsApp Business o Microsoft Teams. Hoy tiene una cuenta **Max** (no plan Team): los controles de administración de Team y Enterprise le interesan como referencia para sus clientes, no para su propio uso. *Criterios pendientes de validar con el validador de Valnatir.* |
+| `transversal` | Sagitaz y Finanzas están en el plan Team de Almawolf; Woztell y Valnatir tienen cuentas Max propias. Las reuniones son en Zoho Meeting (Woztell, en Microsoft Teams) | Funciones del plan Teams: proyectos, memoria, administración, seguridad, app de escritorio |
 
 **Descarta:** IA genérica sin relación con Claude; funciones de Claude sin uso claro en el grupo; rumores o filtraciones; contenido de pago o tras login; cualquier cosa interna o confidencial (el repo es **público**).
 
@@ -49,7 +49,7 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
   - ejecuta **cada una** de sus búsquedas, sin saltarse ninguna (puede añadir el mes y el año a la consulta);
   - abre los resultados que parezcan de la ventana y devuelve solo candidatos con **URL abierta, fecha de publicación y por qué encaja**, o "sin novedades";
   - devuelve también la lista de búsquedas ejecutadas.
-- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 17"** y **"búsquedas: N de 29"** (con los totales reales de `fuentes.json`).
+- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 20"** y **"búsquedas: N de 32"** (con los totales reales de `fuentes.json`).
 - **Fuente principal: `claude-product-updates`.** Es el feed oficial de novedades de producto de Claude; revísalo siempre primero. `claude-best-practices` y `claude-webinars` son guías y formación oficiales.
 
 ### 3b · Catálogos oficiales (`catalogos` en `fuentes.json`)
@@ -142,7 +142,7 @@ Descripción del PR (en Markdown):
 
 ## 9 · Informe final
 
-Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 17", "búsquedas: N de 29", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
+Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 20", "búsquedas: N de 32", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
 
 ## Reglas que no se rompen
 
