@@ -13,6 +13,7 @@
  *                                  orden por fecha, para no reformatear el resto del archivo.
  *   - agents/estado/catalogo.json → listas de Academy unidas.
  *   - data/editions.json          → ediciones por `id`, ordenadas de la más reciente.
+ *   - data/casos.json             → casos por `id` (gana la rama que se trae) y conectores activos unidos.
  * En todos, `actualizado` queda con la fecha más reciente de los dos lados.
  *
  * Cualquier otro archivo en conflicto se deja tal cual y el script sale con código 1.
@@ -82,7 +83,22 @@ function combinarEdiciones(oursTxt, theirsTxt) {
   return { texto: JSON.stringify(res, null, 2) + '\n', resumen: res.ediciones.map((e) => e.id).join(', ') };
 }
 
+function combinarCasos(oursTxt, theirsTxt) {
+  const a = JSON.parse(oursTxt);
+  const b = JSON.parse(theirsTxt);
+  const porId = new Map(a.casos.map((c) => [c.id, c]));
+  for (const c of b.casos) porId.set(c.id, c); // gana la otra rama (correcciones y validaciones)
+  const casos = [...porId.values()].sort((x, y) => y.fecha.localeCompare(x.fecha) || x.id.localeCompare(y.id));
+  const res = {
+    actualizado: maxDate(a.actualizado, b.actualizado),
+    conectoresActivos: [...new Set([...(a.conectoresActivos || []), ...(b.conectoresActivos || [])])].sort(),
+    casos,
+  };
+  return { texto: JSON.stringify(res, null, 2) + '\n', resumen: `${casos.length} casos` };
+}
+
 const COMBINADORES = {
+  'data/casos.json': combinarCasos,
   'data/items.json': combinarItems,
   'agents/estado/catalogo.json': combinarCatalogo,
   'data/editions.json': combinarEdiciones,

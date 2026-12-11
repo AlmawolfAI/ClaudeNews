@@ -1,0 +1,44 @@
+{
+  "actualizado": "2026-12-11",
+  "conectoresActivos": ["zoho"],
+  "casos": [
+    {
+      "id": "2026-12-07-caso-proyectos-consultoria",
+      "titulo": "Probar los proyectos beta de Claude para organizar un proyecto de consultoría",
+      "resumen": "Aprovechar la beta de proyectos del plan Team, con un chat principal que reparte el trabajo en hilos paralelos, para organizar un proyecto de consultoría y ver si mejora la coordinación del equipo.",
+      "fecha": "2026-12-07",
+      "empresas": ["sagitaz"],
+      "novedadIds": ["2026-11-30-proyectos-beta-team"],
+      "procesoActual": "Los proyectos de consultoría se coordinan en equipo, repartiendo tareas entre varias personas consultoras.",
+      "implementacion": "Crear un proyecto beta en Claude (plan Team) con la documentación del proyecto, usar el chat principal para planificar y los hilos paralelos para cada línea de trabajo.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Crear un proyecto beta con documentación no confidencial de un proyecto de prueba y comprobar con una persona consultora si el chat principal y los hilos paralelos ayudan a repartir tareas.",
+      "esfuerzo": "bajo",
+      "impacto": "Posible mejor coordinación del trabajo en proyectos; por validar con la prueba.",
+      "estado": "idea",
+      "origen": "explorador",
+      "tags": ["proyectos", "teams"],
+      "validacion": { "validador": "Validador de Sagitaz", "fecha": null, "conforme": null, "notas": "" }
+    },
+    {
+      "id": "2026-11-23-caso-sheets-cierre-finanzas",
+      "titulo": "Borradores de hojas de cálculo con Claude Sheets en tareas de contabilidad",
+      "resumen": "Probar Claude Sheets, en beta y con funcionalidad básica, para preparar hojas sencillas de apoyo a la contabilidad y exportarlas a .xlsx o CSV cuando haga falta Excel completo.",
+      "fecha": "2026-11-23",
+      "empresas": ["finanzas"],
+      "novedadIds": ["2026-11-10-sheets-whiteboards-data"],
+      "procesoActual": "Finanzas lleva la contabilidad del grupo y prepara hojas de cálculo de apoyo para sus tareas.",
+      "implementacion": "Pedir a Claude Sheets (activado por defecto en el plan Team) una hoja de apoyo a partir de datos de ejemplo y exportarla a .xlsx o CSV.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Pedir a Claude Sheets una hoja de apoyo sencilla con datos de ejemplo no confidenciales, exportarla a .xlsx y comprobar con una persona de Finanzas si ahorra tiempo.",
+      "esfuerzo": "bajo",
+      "impacto": "Posible ahorro de tiempo en hojas de apoyo; por validar con la prueba.",
+      "estado": "idea",
+      "origen": "explorador",
+      "tags": ["sheets", "ofimatica"],
+      "validacion": { "validador": "Validador de Finanzas", "fecha": null, "conforme": null, "notas": "" }
+    }
+  ]
+}

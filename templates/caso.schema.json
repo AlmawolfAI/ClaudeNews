@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://almawolflab.github.io/ClaudeNews/templates/caso.schema.json",
+  "title": "Caso de uso de ClaudeNews (v2)",
+  "description": "Idea de implementación concreta de Claude para una empresa del grupo, o para todo el grupo, a partir de novedades publicadas. Vive en data/casos.json. Es una idea para evaluar, no un compromiso.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "titulo", "resumen", "fecha", "empresas", "novedadIds", "procesoActual", "implementacion", "conectores", "primerPaso", "esfuerzo", "impacto", "estado", "origen"],
+  "properties": {
+    "id": { "description": "AAAA-MM-DD-caso-slug. Único en data/casos.json.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-caso-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "titulo": { "type": "string", "minLength": 3, "maxLength": 140 },
+    "resumen": { "description": "La idea en una o dos frases.", "type": "string", "minLength": 3, "maxLength": 400 },
+    "fecha": { "description": "Fecha de la propuesta (AAAA-MM-DD). Decide la edición.", "type": "string", "format": "date" },
+    "empresas": {
+      "description": "Igual que en las novedades: 'transversal' = todo el grupo.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "enum": ["sagitaz", "woztell", "finanzas", "valnatir", "transversal"] }
+    },
+    "novedadIds": {
+      "description": "Ids de las novedades publicadas (data/items.json) en que se basa.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "procesoActual": { "description": "Qué hace hoy la empresa, en lenguaje general: sin nombres de clientes ni datos internos.", "type": "string", "minLength": 10, "maxLength": 500 },
+    "implementacion": { "description": "Cómo se haría con Claude (Cowork, plan Teams): skills, conectores, tareas programadas, proyectos.", "type": "string", "minLength": 10, "maxLength": 700 },
+    "conectores": {
+      "description": "Conectores de Claude que necesita (minúsculas con guiones). Vacío si no necesita ninguno.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "referencia": {
+      "description": "Empresa real que ya hace algo parecido con Claude, con fuente abierta. Obligatoria en los casos del ideador.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["empresa", "descripcion", "url"],
+      "properties": {
+        "empresa": { "type": "string", "minLength": 1 },
+        "descripcion": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "primerPaso": { "description": "Prueba pequeña y concreta, con datos no confidenciales.", "type": "string", "minLength": 3, "maxLength": 400 },
+    "esfuerzo": { "type": "string", "enum": ["bajo", "medio", "alto"] },
+    "impacto": { "description": "Hipótesis de impacto, sin cifras inventadas.", "type": "string", "minLength": 3, "maxLength": 200 },
+    "estado": { "type": "string", "enum": ["idea", "evaluando", "piloto", "adoptado", "descartado"] },
+    "origen": { "description": "Quién lo propuso: ideador-v1 (instancia de casos) o explorador (casos anteriores, migrados).", "type": "string", "enum": ["ideador-v1", "explorador"] },
+    "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
+    "validacion": {
+      "description": "Revisión del validador de la empresa (por papel, sin nombres).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validador", "conforme"],
+      "properties": {
+        "validador": { "type": "string", "minLength": 3 },
+        "fecha": { "type": ["string", "null"], "format": "date" },
+        "conforme": { "description": "null = pendiente de revisar.", "type": ["boolean", "null"] },
+        "notas": { "type": "string" }
+      }
+    }
+  }
+}

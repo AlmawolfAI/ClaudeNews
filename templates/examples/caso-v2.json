@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-15-caso-ejemplo-informe-semanal",
+  "titulo": "[Ejemplo] Informe semanal automático de proyectos",
+  "resumen": "Una tarea programada de Cowork prepara cada lunes el estado de los proyectos abiertos a partir del CRM y lo deja listo para revisar.",
+  "fecha": "2026-12-15",
+  "empresas": ["sagitaz"],
+  "novedadIds": ["2026-11-10-sheets-whiteboards-data"],
+  "procesoActual": "Cada semana alguien del equipo recopila a mano el estado de los proyectos desde el CRM y lo resume en un documento.",
+  "implementacion": "Una tarea programada en Claude Cowork lee los proyectos abiertos con el conector de Zoho, resume avances y bloqueos y genera una hoja con Claude Sheets para la reunión del lunes.",
+  "conectores": ["zoho"],
+  "referencia": {
+    "empresa": "Empresa de ejemplo",
+    "descripcion": "Usa Claude para preparar informes semanales a partir de su CRM.",
+    "url": "https://example.com/caso"
+  },
+  "primerPaso": "Probar la tarea programada con un proyecto de prueba y datos no confidenciales durante dos semanas.",
+  "esfuerzo": "bajo",
+  "impacto": "Posible ahorro de tiempo en la preparación de la reunión semanal; por validar.",
+  "estado": "idea",
+  "origen": "ideador-v1",
+  "tags": ["cowork", "tareas-programadas"],
+  "validacion": { "validador": "Validador de Sagitaz", "fecha": null, "conforme": null, "notas": "" }
+}

@@ -236,10 +236,56 @@ for (const f of listJSON(path.join(ROOT, 'data/drafts'))) {
   if (item.estado !== 'borrador') warnings.push(`${rel(f)}: un borrador debería tener estado "borrador"`);
 }
 
+const casoSchema = readJSON(path.join(ROOT, 'templates/caso.schema.json'));
+
 for (const f of listJSON(path.join(ROOT, 'templates/examples'))) {
   const item = readJSON(f);
-  if (item === undefined || !itemSchema) continue;
-  report(rel(f), validate(itemSchema, item)); // los ejemplos no cuentan para duplicados ni red
+  if (item === undefined) continue;
+  // caso-v2*.json → schema de casos; el resto → schema de ítems. Los ejemplos no cuentan para duplicados ni red.
+  const schema = path.basename(f).startsWith('caso-v2') ? casoSchema : itemSchema;
+  if (schema) report(rel(f), validate(schema, item));
+}
+
+/* ── data/casos.json (casos de uso v2) ──────────────────────────────────── */
+const casosPath = path.join(ROOT, 'data/casos.json');
+if (fs.existsSync(casosPath) && casoSchema) {
+  const casosFile = readJSON(casosPath);
+  const where = rel(casosPath);
+  // Lista local de términos que no pueden aparecer (nombres de clientes, proyectos internos).
+  // Vive fuera del repo; se indica con CLAUDENEWS_EXCLUSIONES=/ruta/al/archivo.txt (un término por línea).
+  const exclPath = process.env.CLAUDENEWS_EXCLUSIONES;
+  const exclusiones = exclPath && fs.existsSync(exclPath)
+    ? fs.readFileSync(exclPath, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+    : null;
+  if (!exclusiones) warnings.push(`${where}: sin lista de exclusiones (CLAUDENEWS_EXCLUSIONES); no se comprueban nombres de clientes`);
+  if (casosFile) {
+    if (!FORMATS.date(String(casosFile.actualizado))) errors.push(`${where} → "actualizado" debe ser AAAA-MM-DD`);
+    if (!Array.isArray(casosFile.casos)) errors.push(`${where} → "casos" debe ser un array`);
+    const novedades = new Set((itemsFile?.items || []).map((i) => i.id));
+    const vistos = new Set();
+    const eds = editions?.ediciones || [];
+    (casosFile.casos || []).forEach((c, i) => {
+      const w = `${where}[${i}]`;
+      report(w, validate(casoSchema, c));
+      if (!c || !c.id) return;
+      if (vistos.has(c.id)) errors.push(`${w} → id duplicado "${c.id}"`);
+      vistos.add(c.id);
+      for (const n of c.novedadIds || [])
+        if (!novedades.has(n)) errors.push(`${w} (${c.id}) → la novedad base "${n}" no está en data/items.json`);
+      if (c.origen === 'ideador-v1' && !c.referencia) errors.push(`${w} (${c.id}) → los casos del ideador necesitan "referencia" con fuente`);
+      if (c.referencia?.url) urls.push({ url: c.referencia.url, where: `${w} (${c.id})` });
+      if (c.fecha && eds.length && !eds.some((e) => c.fecha >= e.desde && (!e.hasta || c.fecha <= e.hasta)))
+        warnings.push(`${w} (${c.id}): la fecha ${c.fecha} no cae en ninguna edición; no se mostrará`);
+      if (exclusiones) {
+        const texto = JSON.stringify(c).toLowerCase();
+        for (const t of exclusiones) if (texto.includes(t.toLowerCase())) errors.push(`${w} (${c.id}) → contiene un término excluido (dato interno o cliente)`);
+      }
+    });
+    for (const e of eds) {
+      const n = (casosFile.casos || []).filter((c) => c?.fecha >= e.desde && (!e.hasta || c.fecha <= e.hasta)).length;
+      if (n && n < 8) warnings.push(`${where}: la edición "${e.id}" tiene ${n} casos (objetivo: 8)`);
+    }
+  }
 }
 
 /* ── URLs ───────────────────────────────────────────────────────────────── */
