@@ -2,29 +2,6 @@
   "actualizado": "2026-12-14",
   "items": [
     {
-      "id": "2026-12-14-caso-excel-escritura-cierre",
-      "tipo": "caso",
-      "empresas": ["finanzas"],
-      "titulo": "Caso: revisar las herramientas de escritura de Microsoft 365 antes de usarlas en tareas de Finanzas",
-      "resumen": "Sugerencia: comprobar con una prueba pequeña cómo se comportan las herramientas de escritura del conector de Microsoft 365, con «Always ask», en una hoja de ejemplo sin datos reales.",
-      "fecha": "2026-12-14",
-      "fuente": { "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on", "nombre": "Claude · Changelog", "oficial": true },
-      "tags": ["microsoft-365", "finanzas"],
-      "featured": false,
-      "estado": "aprobado",
-      "validacion": {
-        "juez": "juez-llm-v1",
-        "fecha": "2026-12-14",
-        "notas": "Por qué encaja: finanzas, ofimática de Microsoft 365."
-      },
-      "empresa": "finanzas",
-      "novedadBase": "Las herramientas de escritura del conector de Microsoft 365 se activan por defecto en Team y Enterprise",
-      "porQueEncaja": "Finanzas trabaja con ofimática de Microsoft 365. Según la fuente, las herramientas de escritura se activan con «Always ask» y los administradores pueden bloquearlas en Connectors; conviene comprobar si la organización del grupo es elegible.",
-      "primerPaso": "Con un archivo de prueba sin datos reales, pedir a Claude un cambio sencillo y comprobar que pide confirmación antes de escribir.",
-      "esfuerzo": "bajo",
-      "impacto": "Posible ahorro en tareas repetitivas de hojas de cálculo; por validar con la prueba."
-    },
-    {
       "id": "2026-12-11-dispatch-cowork-retirado",
       "tipo": "novedad",
       "empresas": ["transversal", "finanzas"],
@@ -157,29 +134,6 @@
         "fecha": "2026-12-08",
         "notas": "Por qué encaja: transversal, marco para pasar agentes a producción en el grupo; sagitaz, útil para consultores que implementan agentes."
       }
-    },
-    {
-      "id": "2026-12-07-caso-proyectos-consultoria",
-      "tipo": "caso",
-      "empresas": ["sagitaz"],
-      "titulo": "Caso: probar los proyectos beta de Claude para organizar el trabajo de un proyecto de consultoría",
-      "resumen": "Sugerencia: aprovechar la beta de proyectos del plan Team, con un chat principal que reparte el trabajo en hilos paralelos, para organizar un proyecto de consultoría y evaluar si mejora la coordinación del equipo.",
-      "fecha": "2026-12-07",
-      "fuente": { "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise", "nombre": "Claude · Product updates", "oficial": true },
-      "tags": ["proyectos", "teams"],
-      "featured": false,
-      "estado": "aprobado",
-      "validacion": {
-        "juez": "juez-llm-v1",
-        "fecha": "2026-12-07",
-        "notas": "Por qué encaja: sagitaz, proyectos compartidos en equipos de consultoría."
-      },
-      "empresa": "sagitaz",
-      "novedadBase": "Los proyectos de Claude pasan a beta en los planes Team y Enterprise",
-      "porQueEncaja": "Sagitaz trabaja en proyectos de consultoría en equipo y los proyectos beta están disponibles en el plan Team. Según la fuente, en las organizaciones elegibles se activan por defecto el 9 de diciembre salvo que un propietario elija «Keep disabled»; hay que comprobar que la organización del grupo sea elegible.",
-      "primerPaso": "Crear un proyecto beta con documentación no confidencial de un proyecto de prueba y comprobar con una persona consultora si el chat principal y los hilos paralelos ayudan a repartir tareas.",
-      "esfuerzo": "bajo",
-      "impacto": "Posible mejor coordinación del trabajo en proyectos; por validar con la prueba."
     },
     {
       "id": "2026-12-04-tutorial-elegir-modelo",
@@ -530,38 +484,6 @@
       "featured": true,
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-11-18", "notas": "Por qué encaja: transversal, activado por defecto en Team. Finanzas, hojas de cálculo y ofimática. Sagitaz, pizarras exportables a Vani by Zoho." }
-    },
-    {
-      "id": "2026-11-23-caso-sheets-cierre-finanzas",
-      "tipo": "caso",
-      "empresas": [
-        "finanzas"
-      ],
-      "titulo": "Caso: borradores de hojas de cálculo con Claude Sheets en tareas de contabilidad",
-      "resumen": "Sugerencia: probar Claude Sheets, en beta y con funcionalidad básica, para preparar hojas sencillas de apoyo a la contabilidad y exportarlas a .xlsx o CSV cuando haga falta Excel completo.",
-      "fecha": "2026-11-10",
-      "fuente": {
-        "url": "https://claude.com/resources/articles/sheets-whiteboards-data",
-        "nombre": "Claude · Product updates",
-        "oficial": true
-      },
-      "tags": [
-        "sheets",
-        "ofimatica"
-      ],
-      "featured": false,
-      "estado": "aprobado",
-      "validacion": {
-        "juez": "juez-llm-v1",
-        "fecha": "2026-11-23",
-        "notas": "Por qué encaja: finanzas trabaja con hojas de cálculo y Sheets está activado por defecto en Team."
-      },
-      "empresa": "finanzas",
-      "novedadBase": "Claude Sheets, Whiteboards y Data: hojas de cálculo, pizarras y datos dentro de Claude",
-      "porQueEncaja": "Finanzas es el área de contabilidad del grupo y trabaja con hojas de cálculo; Sheets está activado por defecto en Team, el plan que usa el grupo.",
-      "primerPaso": "Pedir a Claude Sheets una hoja de apoyo sencilla con datos de ejemplo no confidenciales, exportarla a .xlsx y comprobar con una persona de Finanzas si ahorra tiempo.",
-      "esfuerzo": "bajo",
-      "impacto": "Posible ahorro de tiempo en hojas de apoyo; por validar con la prueba."
     },
     {
       "id": "2026-11-09-claude-fable-5-2",

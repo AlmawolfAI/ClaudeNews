@@ -54,7 +54,7 @@ ClaudeNews/
 - **Ediciones.** `data/editions.json` define periodos (`desde`–`hasta`). Un ítem pertenece a la edición cuyo rango contiene su `fecha`. Por defecto se muestra la más reciente; si hay varias, aparecen **pestañas de edición** bajo la portada, con el número de novedades de cada mes. Mientras la edición más reciente tenga menos de 6 novedades, un aviso enlaza a la anterior.
 - **Secciones** (diseño «Index»): portada · destacada + novedades · casos de uso · cronología · recursos · contacto.
   - La **destacada** es el ítem más reciente con `"featured": true`.
-  - Los ítems `tipo: "caso"` van a **Cómo se podría aplicar**; el resto, a **Novedades**.
+  - Los casos de uso salen de `data/casos.json` (formato v2) y van a **Cómo se podría aplicar**; las novedades, de `data/items.json`.
   - **Recursos** solo muestra las tarjetas con `url`.
 - **Filtros** empresa × tipo combinables, reflejados en la URL (`?empresa=sagitaz&tipo=video`). Se puede compartir el enlace ya filtrado. Si no hay resultados, se muestra un estado vacío.
   - Al filtrar por **Sagitaz, Woztell, Finanzas o Valnatir** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.

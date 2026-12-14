@@ -69,7 +69,7 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 Cumple `templates/item.schema.json` al pie de la letra (`additionalProperties: false`):
 
 - `id`: `AAAA-MM-DD-slug` con la **fecha de la novedad** y un slug corto en minúsculas.
-- `tipo`: `novedad` (anuncio/función/conector nuevo), `video`, `docs` (guía o documentación; `formato`: `guia`/`enlace`/`pdf`), `repo`. (`caso` solo en el paso 6.)
+- `tipo`: `novedad` (anuncio/función/conector nuevo), `video`, `docs` (guía o documentación; `formato`: `guia`/`enlace`/`pdf`), `repo`. (Los casos de uso no son ítems: ver el paso 6.)
   - **Formación** (cursos y tutoriales de Academy, webinars): `docs` con `formato: "enlace"` y el tag `formacion`. En webinars en directo, pon la fecha y hora de la sesión en el `resumen`.
 - `empresas`: solo las que de verdad encajan.
 - `titulo` (≤ 140) y `resumen` (≤ 400): en español, fieles a la fuente, sin adjetivos de marketing ni datos que la fuente no diga.
@@ -95,11 +95,13 @@ Lanza un **subagente independiente** con la herramienta Agent. Pásale **solo**:
 
 ## 6 · Casos de uso (solo los lunes)
 
-Si hoy es lunes y la edición actual tiene menos de 3 ítems `tipo: "caso"`:
+Los casos **no van en `data/items.json`**: van en `data/casos.json` con el formato v2 (`templates/caso.schema.json`, ejemplo en `templates/examples/caso-v2.json`). Los casos principales los escribe el ideador en local (`agents/ideador.md`); tú solo completas.
 
-- Elige **una** novedad ya publicada en `data/items.json` (o aprobada hoy) que no tenga caso asociado.
-- Cruza esa novedad con un proceso real del grupo (tabla del paso 1). Escribe **un** ítem `tipo: "caso"` con `empresa`, `novedadBase` (título de la novedad), `porQueEncaja`, `primerPaso` (prueba pequeña y concreta), `esfuerzo` (`bajo`/`medio`/`alto`) e `impacto`. `fuente.url` = la URL de la novedad base.
-- Es una **sugerencia**: no presentes como hecho nada que no esté en la fuente o en la tabla del paso 1.
+Si hoy es lunes y la edición actual tiene **menos de 8 casos** en `data/casos.json` (cuenta los que tienen su `fecha` dentro de la edición):
+
+- Elige **una** novedad ya publicada en `data/items.json` (o aprobada hoy) que no aparezca en el `novedadIds` de ningún caso.
+- Cruza esa novedad con un proceso real de una empresa (tabla del paso 1) y añade **un** caso a `casos` (orden por `fecha` descendente) con: `id` `AAAA-MM-DD-caso-slug`, `titulo`, `resumen`, `fecha` (hoy), `empresas`, `novedadIds`, `procesoActual`, `implementacion`, `conectores` (solo `zoho` está activo; si hace falta otro, dilo en `implementacion` como «hoy no activo»), `primerPaso` (prueba pequeña con datos ficticios o anonimizados), `esfuerzo` (`bajo`/`medio`/`alto`), `impacto`, `estado: "idea"`, `origen: "explorador"`, `referencia: null` y `validacion` con `validador` «Validador de <empresa>», `fecha: null`, `conforme: null`, `notas: ""`.
+- Es una **sugerencia**: no presentes como hecho nada que no esté en la fuente o en la tabla del paso 1. Ningún nombre de cliente, sociedad ni persona.
 - También pasa por el juez.
 
 ## 7 · Ediciones
@@ -112,10 +114,10 @@ Para cada ítem aprobado, comprueba que su `fecha` cae en alguna edición de `da
 
 1. Si no queda **ningún** ítem aprobado: no crees rama ni PR. Termina con el informe (paso 9).
 2. **¿Ya hay un PR del explorador abierto?** Búscalo: `gh api 'repos/almawolflab/ClaudeNews/pulls?state=open' --jq '.[] | select(.labels[].name == "explorador") | {number, head: .head.ref}'`.
-   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
+   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `casos.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
    - **Si no hay ninguno:** crea la rama `explorador/<hoy>` desde `origin/main`.
    - *Por qué:* dos PRs del explorador abiertos a la vez tocan las mismas líneas de `items.json`; al mergear uno, el otro queda en conflicto.
-3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
+3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/casos.json` según el paso 6, `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
 4. Ejecuta `node scripts/validate.js --offline` (schema, duplicados, destacada, `youtubeId`). Si da errores, corrige o **quita** el ítem que los cause y repite hasta **0 errores**; no abras el PR con errores. Las URLs no se comprueban aquí porque la validación `--offline` no hace red: ya las abriste tú en el paso 3 y la Action del PR las vuelve a comprobar desde GitHub.
 5. Commit: `contenido: N novedades (<hoy>)` con un cuerpo que liste los ids.
 6. Push y PR:
