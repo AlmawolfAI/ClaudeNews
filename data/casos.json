@@ -1,9 +1,42 @@
 {
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-14",
   "conectoresActivos": [
     "zoho"
   ],
   "casos": [
+    {
+      "id": "2026-12-14-caso-excel-escritura-cierre",
+      "titulo": "Revisar las herramientas de escritura de Microsoft 365 antes de usarlas en tareas de Finanzas",
+      "resumen": "Comprobar con una prueba pequeña cómo se comportan las herramientas de escritura del conector de Microsoft 365, con «Always ask», en una hoja de ejemplo sin datos reales.",
+      "fecha": "2026-12-14",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-09-herramientas-escritura-microsoft-365"
+      ],
+      "procesoActual": "Finanzas trabaja con Microsoft 365 (Excel, Word, Outlook) y prepara a mano hojas de cálculo de apoyo para sus conciliaciones.",
+      "implementacion": "Según la novedad, las herramientas de escritura del conector de Microsoft 365 funcionan con «Always ask» y los administradores pueden bloquearlas en Connectors. El conector de Microsoft 365 hoy no está activo en el grupo: antes hay que comprobar si la organización es elegible y decidir si se activa solo para la prueba.",
+      "conectores": [
+        "microsoft-365"
+      ],
+      "referencia": null,
+      "primerPaso": "Con un archivo de prueba sin datos reales, pedir a Claude un cambio sencillo y comprobar que pide confirmación antes de escribir.",
+      "esfuerzo": "bajo",
+      "impacto": "Posible ahorro en tareas repetitivas de hojas de cálculo; por validar con la prueba.",
+      "estado": "idea",
+      "origen": "explorador",
+      "tags": [
+        "microsoft-365",
+        "finanzas"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
     {
       "id": "2026-12-09-caso-agente-conciliacion-cuentas-balance",
       "titulo": "Agente de conciliación de cuentas de balance que prepara el primer borrador y espera la revisión de Finanzas",
@@ -397,47 +430,6 @@
       }
     },
     {
-      "id": "2026-11-24-caso-skills-consultoria-por-mcp",
-      "titulo": "Publicar las skills de consultoría desde un servidor MCP propio para que todo el equipo use la misma versión",
-      "resumen": "Servir las skills DERS, DERCAS, plan e implementación desde un servidor MCP de Sagitaz, junto a sus herramientas, para que cada persona consultora tenga siempre la versión vigente y el paso al CRM sandbox pida confirmación con elicitation.",
-      "fecha": "2026-11-24",
-      "empresas": [
-        "sagitaz"
-      ],
-      "novedadIds": [
-        "2026-11-24-skills-sobre-mcp",
-        "2026-11-11-plugin-ders-dercas"
-      ],
-      "procesoActual": "Sagitaz trabaja en proyectos de consultoría con varias personas consultoras que siguen la cadena reunión → DERS → DERCAS → parametrización de Zoho CRM. Las skills de esa cadena se reparten hoy como plugin que cada consultor instala, y su paso de implementación aplica cambios a un CRM sandbox con confirmación explícita.",
-      "implementacion": "Montar un servidor MCP propio (por ejemplo en Zoho Catalyst, que Sagitaz ya usa) que publique las skills de la cadena junto a sus herramientas de validación. En Team, un administrador habilita las skills sobre MCP (beta). Cada cambio de skill tiene una persona responsable que lo aprueba antes de publicarlo. Para el paso al CRM sandbox se usa elicitation (en despliegue en Team): el servidor pide al consultor que confirme antes de aplicar. Requiere un conector propio (servidor MCP de Sagitaz), hoy no activo; el conector de Zoho sigue siendo el de acceso al CRM.",
-      "conectores": [
-        "zoho"
-      ],
-      "referencia": {
-        "empresa": "Brainlabs",
-        "descripcion": "Agencia que desplegó Claude Cowork en toda la empresa y mantiene una biblioteca compartida de skills: cada skill tiene una persona responsable que aprueba los cambios antes de publicarlos y cualquiera puede consultar su detalle.",
-        "url": "https://claude.com/customers/brainlabs"
-      },
-      "primerPaso": "Publicar desde un servidor MCP de pruebas una sola skill (la de validación del DERS) con datos ficticios, habilitarla para dos personas consultoras y comprobar que ambas reciben la misma versión al actualizarla.",
-      "esfuerzo": "medio",
-      "impacto": "Hipótesis: todo el equipo trabaja con la misma versión de la metodología y los cambios llegan sin reinstalar el plugin; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "skills",
-        "mcp",
-        "ders",
-        "dercas",
-        "zoho-catalyst"
-      ],
-      "validacion": {
-        "validador": "Validador de Sagitaz",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
       "id": "2026-11-24-caso-revision-activaciones-plan-team",
       "titulo": "Revisión mensual de las betas del plan Team: qué activar, qué pilotar y qué dejar apagado en Sagitaz y Finanzas",
       "resumen": "Una tarea programada de Cowork prepara cada mes la lista de funciones nuevas del plan Team (las que llegan activadas por defecto y las que activa un owner), cruzada con los datos de clientes y contables que manejan Sagitaz y Finanzas, para que el propietario del plan decida con criterio.",
@@ -474,6 +466,47 @@
       ],
       "validacion": {
         "validador": "Sponsor",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-11-24-caso-skills-consultoria-por-mcp",
+      "titulo": "Publicar las skills de consultoría desde un servidor MCP propio para que todo el equipo use la misma versión",
+      "resumen": "Servir las skills DERS, DERCAS, plan e implementación desde un servidor MCP de Sagitaz, junto a sus herramientas, para que cada persona consultora tenga siempre la versión vigente y el paso al CRM sandbox pida confirmación con elicitation.",
+      "fecha": "2026-11-24",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-24-skills-sobre-mcp",
+        "2026-11-11-plugin-ders-dercas"
+      ],
+      "procesoActual": "Sagitaz trabaja en proyectos de consultoría con varias personas consultoras que siguen la cadena reunión → DERS → DERCAS → parametrización de Zoho CRM. Las skills de esa cadena se reparten hoy como plugin que cada consultor instala, y su paso de implementación aplica cambios a un CRM sandbox con confirmación explícita.",
+      "implementacion": "Montar un servidor MCP propio (por ejemplo en Zoho Catalyst, que Sagitaz ya usa) que publique las skills de la cadena junto a sus herramientas de validación. En Team, un administrador habilita las skills sobre MCP (beta). Cada cambio de skill tiene una persona responsable que lo aprueba antes de publicarlo. Para el paso al CRM sandbox se usa elicitation (en despliegue en Team): el servidor pide al consultor que confirme antes de aplicar. Requiere un conector propio (servidor MCP de Sagitaz), hoy no activo; el conector de Zoho sigue siendo el de acceso al CRM.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": {
+        "empresa": "Brainlabs",
+        "descripcion": "Agencia que desplegó Claude Cowork en toda la empresa y mantiene una biblioteca compartida de skills: cada skill tiene una persona responsable que aprueba los cambios antes de publicarlos y cualquiera puede consultar su detalle.",
+        "url": "https://claude.com/customers/brainlabs"
+      },
+      "primerPaso": "Publicar desde un servidor MCP de pruebas una sola skill (la de validación del DERS) con datos ficticios, habilitarla para dos personas consultoras y comprobar que ambas reciben la misma versión al actualizarla.",
+      "esfuerzo": "medio",
+      "impacto": "Hipótesis: todo el equipo trabaja con la misma versión de la metodología y los cambios llegan sin reinstalar el plugin; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v1",
+      "tags": [
+        "skills",
+        "mcp",
+        "ders",
+        "dercas",
+        "zoho-catalyst"
+      ],
+      "validacion": {
+        "validador": "Validador de Sagitaz",
         "fecha": null,
         "conforme": null,
         "notas": ""
