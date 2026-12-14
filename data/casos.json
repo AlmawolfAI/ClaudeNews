@@ -92,8 +92,8 @@
         "2026-12-09-explore-artefactos-beta",
         "2026-11-24-artifacts-como-apps"
       ],
-      "procesoActual": "Sagitaz sigue un ciclo de proyecto de siete fases con varias personas consultoras; Finanzas prepara hojas de apoyo para conciliar el IVA y las cuentas de balance de varias sociedades. Las dos están en el plan Team de Almawolf, pero lo que alguien construye con Claude se queda en su conversación.",
-      "implementacion": "Explore (beta, activado por defecto en Team) muestra los artefactos compartidos con la empresa que mantienen «Show on Explore». Sagitaz publica una checklist del ciclo de siete fases que reutilizan sus consultores; Finanzas, una plantilla vacía de seguimiento de conciliación por sociedad. Los más usados se instalan como app en Desktop. Regla: nada de datos de clientes ni contables, porque la copia puede incluir archivos y datos guardados del original. Woztell y Valnatir, con cuentas Max, no tienen Explore.",
+      "procesoActual": "Sagitaz sigue un ciclo de proyecto de siete fases con varias personas consultoras; Finanzas prepara hojas de apoyo para conciliar el IVA y las cuentas de balance de varias sociedades. Lo que alguien construye con Claude se queda en su conversación.",
+      "implementacion": "Explore (beta, activado por defecto en Team) muestra los artefactos compartidos con la empresa que mantienen «Show on Explore». Sagitaz publica una checklist del ciclo de siete fases que reutilizan sus consultores; Finanzas, una plantilla vacía de seguimiento de conciliación por sociedad. Los más usados se instalan como app en Desktop. Regla: nada de datos de clientes ni contables, porque la copia puede incluir archivos y datos guardados del original. Requiere el plan Team.",
       "conectores": [],
       "referencia": {
         "empresa": "Klaviyo",
@@ -210,7 +210,7 @@
         "2026-12-07-guia-agentes-de-idea-a-produccion"
       ],
       "procesoActual": "Woztell vende proyectos o paquetes cerrados de chatbots y automatizaciones de atención y ventas sobre la API oficial de WhatsApp Business de Meta. El perfil aún no detalla cómo se prueba y se da por listo cada bot.",
-      "implementacion": "Una skill de Claude que convierte las cinco fases de la guía en la plantilla del proyecto: ficha del caso de uso, criterios de aceptación y un conjunto de conversaciones de prueba (preguntas frecuentes, casos límite, paso a un agente humano). Con Claude Code se automatiza la ejecución de esas pruebas contra el bot en un número de pruebas de la API de WhatsApp y se resume qué falla. Antes del lanzamiento, el bot responde en modo sombra y el equipo compara. No usa el conector de WhatsApp en Claude (no activo). Se hace con la cuenta Claude Max de Woztell, que incluye Claude Code; no necesita Cowork ni el plan Team.",
+      "implementacion": "Una skill de Claude que convierte las cinco fases de la guía en la plantilla del proyecto: ficha del caso de uso, criterios de aceptación y un conjunto de conversaciones de prueba (preguntas frecuentes, casos límite, paso a un agente humano). Con Claude Code se automatiza la ejecución de esas pruebas contra el bot en un número de pruebas de la API de WhatsApp y se resume qué falla. Antes del lanzamiento, el bot responde en modo sombra y el equipo compara. No usa el conector de WhatsApp en Claude (no activo). Solo necesita Claude Code; no requiere Cowork ni el plan Team.",
       "conectores": [],
       "referencia": {
         "empresa": "Vambe",
@@ -227,8 +227,7 @@
         "evals",
         "whatsapp-business",
         "skills",
-        "claude-code",
-        "plan-max"
+        "claude-code"
       ],
       "validacion": {
         "validador": "Validador de Woztell",
@@ -269,9 +268,9 @@
       }
     },
     {
-      "id": "2026-12-04-caso-modelo-esfuerzo-cuenta-max-woztell",
-      "titulo": "Tabla de modelo y esfuerzo por tarea para aprovechar la cuenta Claude Max de Woztell",
-      "resumen": "Woztell fija, con el tutorial de Claude Academy, qué modelo y qué nivel de esfuerzo usa en cada tarea de su cuenta Max (campañas, propuestas de paquetes cerrados, pruebas de chatbots), para mantener la calidad donde importa sin gastar el uso de más.",
+      "id": "2026-12-04-caso-modelo-esfuerzo-woztell",
+      "titulo": "Tabla de modelo y esfuerzo por tarea para aprovechar el uso de Claude en Woztell",
+      "resumen": "Woztell fija, con el tutorial de Claude Academy, qué modelo y qué nivel de esfuerzo usa en cada tarea (campañas, propuestas de paquetes cerrados, pruebas de chatbots), para mantener la calidad donde importa sin gastar el uso de más.",
       "fecha": "2026-12-04",
       "empresas": [
         "woztell"
@@ -279,7 +278,7 @@
       "novedadIds": [
         "2026-12-04-tutorial-elegir-modelo"
       ],
-      "procesoActual": "Woztell trabaja con una cuenta Claude Max, fuera del plan Team. Diseña campañas de anuncios apoyándose en IA (con Claude Design) y vende proyectos o paquetes cerrados de chatbots y automatizaciones sobre la API de WhatsApp Business. El perfil no recoge cómo elige hoy modelo ni esfuerzo.",
+      "procesoActual": "Woztell diseña campañas de anuncios apoyándose en IA (con Claude Design) y vende proyectos o paquetes cerrados de chatbots y automatizaciones sobre la API de WhatsApp Business. El perfil no recoge cómo elige hoy modelo ni esfuerzo.",
       "implementacion": "Siguiendo el tutorial: empezar con Opus, bajar primero el esfuerzo para ahorrar uso, pasar a Sonnet si Opus sobra y probar Fable solo si Opus no llega en tareas difíciles, cambiando un ajuste cada vez. Woztell deja en las instrucciones de un proyecto de Claude una tabla por tarea: copys y planes de campaña, texto de propuestas de paquetes, conversaciones de prueba de chatbots con Claude Code. La tabla se revisa cuando cambia un modelo. Sin conectores ni funciones de Team.",
       "conectores": [],
       "referencia": {
@@ -289,13 +288,12 @@
       },
       "primerPaso": "Hacer la misma tarea (los copys de una campaña ya cerrada, con datos anonimizados) con Opus en esfuerzo bajo y alto y con Sonnet, y comparar resultado y uso consumido para rellenar la primera fila de la tabla.",
       "esfuerzo": "bajo",
-      "impacto": "Hipótesis: el uso de la cuenta Max llega para más tareas sin perder calidad en las piezas de campaña; por validar.",
+      "impacto": "Hipótesis: el uso disponible de Claude llega para más tareas sin perder calidad en las piezas de campaña; por validar.",
       "estado": "idea",
       "origen": "ideador-v1",
       "tags": [
         "modelos",
         "esfuerzo",
-        "plan-max",
         "campanas-anuncios"
       ],
       "validacion": {
@@ -308,7 +306,7 @@
     {
       "id": "2026-12-02-caso-nota-controles-claude-clientes-regulados",
       "titulo": "Nota para clientes regulados: qué controlan los planes Team y Enterprise de Claude y qué añade la plataforma de Valnatir",
-      "resumen": "Con su cuenta Max, Valnatir prepara una nota técnica para DPO, compliance y CISO de clientes que usan Claude en Team o Enterprise: qué cubren los controles nuevos (etiquetas de Purview, restricción de apps móviles) y qué parte del riesgo en la mensajería corporativa cubre su producto.",
+      "resumen": "Valnatir prepara una nota técnica para DPO, compliance y CISO de clientes que usan Claude en Team o Enterprise: qué cubren los controles nuevos (etiquetas de Purview, restricción de apps móviles) y qué parte del riesgo en la mensajería corporativa cubre su producto.",
       "fecha": "2026-12-02",
       "empresas": [
         "valnatir"
@@ -317,8 +315,8 @@
         "2026-12-02-etiquetas-sensibilidad-purview",
         "2026-12-02-control-apps-moviles"
       ],
-      "procesoActual": "Valnatir vende gobernanza conversacional en tiempo real a banca, seguros, salud y administraciones: control previo al envío, DLP, tokenización de datos personales antes de la IA, sellado temporal y registros inmutables en WhatsApp, Teams y Telegram. Se dirige a DPO, compliance y CISO citando ENS y DORA. Usa una cuenta Claude Max, sin controles de administración propios.",
-      "implementacion": "En un proyecto de Claude de la cuenta Max, Valnatir reúne las novedades oficiales (bloqueo por etiqueta de Purview en el conector de Microsoft 365 y en Claude para Office, en la medida de lo posible; restricción o bloqueo de las apps móviles por el propietario del plan) y la documentación pública de su producto. Claude redacta una nota que separa lo que el cliente configura en su plan de Claude de lo que cubre Valnatir en la mensajería, citando la fuente de cada control, sin prometer cumplimiento ni dar cifras. La revisa el responsable técnico. Sin conectores.",
+      "procesoActual": "Valnatir vende gobernanza conversacional en tiempo real a banca, seguros, salud y administraciones: control previo al envío, DLP, tokenización de datos personales antes de la IA, sellado temporal y registros inmutables en WhatsApp, Teams y Telegram. Se dirige a DPO, compliance y CISO citando ENS y DORA.",
+      "implementacion": "En un proyecto de Claude, Valnatir reúne las novedades oficiales (bloqueo por etiqueta de Purview en el conector de Microsoft 365 y en Claude para Office, en la medida de lo posible; restricción o bloqueo de las apps móviles por el propietario del plan) y la documentación pública de su producto. Claude redacta una nota que separa lo que el cliente configura en su plan de Claude de lo que cubre Valnatir en la mensajería, citando la fuente de cada control, sin prometer cumplimiento ni dar cifras. La revisa el responsable técnico. Sin conectores.",
       "conectores": [],
       "referencia": {
         "empresa": "MVB Bank",
@@ -334,8 +332,7 @@
         "cumplimiento",
         "purview",
         "seguridad",
-        "clientes-regulados",
-        "plan-max"
+        "clientes-regulados"
       ],
       "validacion": {
         "validador": "Validador de Valnatir",
@@ -346,8 +343,8 @@
     },
     {
       "id": "2026-11-24-caso-conciliacion-iva-zoho-cowork",
-      "titulo": "Conciliación de IVA de las sociedades españolas con Cowork y Zoho Books, dentro del experimento del Lab ya en marcha",
-      "resumen": "Claude Cowork lee con el conector de Zoho Books el IVA de las dos sociedades españolas de la cuenta conectada, lo cruza con los ficheros descargados a mano de las otras tres y entrega una hoja de conciliación con las diferencias para revisar; se mide en el experimento del Lab (3T de 2026 y noviembre).",
+      "titulo": "Conciliación de IVA con Cowork y Zoho Books, dentro de la prueba del Lab ya en marcha",
+      "resumen": "Claude Cowork lee con el conector de Zoho Books el IVA de las sociedades que están en la cuenta conectada, lo cruza con los ficheros descargados a mano del resto y entrega una hoja de conciliación con las diferencias para revisar; se mide dentro de la prueba del Lab que ya está en marcha.",
       "fecha": "2026-11-24",
       "empresas": [
         "finanzas"
@@ -356,8 +353,8 @@
         "2026-11-11-ofimatica-finanzas",
         "2026-11-24-archivos-apps-conectadas"
       ],
-      "procesoActual": "Finanzas concilia el IVA de las cinco sociedades españolas del grupo. El conector de Zoho Books entra en una cuenta que agrupa dos de ellas y tres sociedades extranjeras fuera del alcance de este IVA; los datos de las otras tres españolas se descargan a mano en carpetas y se cuadran en hojas de apoyo. El Lab ya tiene un experimento en marcha sobre esta conciliación.",
-      "implementacion": "Una skill de Cowork con el procedimiento: para las dos sociedades españolas de la cuenta conectada, lee con el conector de Zoho (activo) las facturas emitidas y recibidas del periodo y sus impuestos, dejando fuera las tres extranjeras; para las otras tres, toma los ficheros de su carpeta. Compara bases y cuotas por tipo de IVA y genera una hoja por sociedad con totales, diferencias y la factura de origen. Con el guardado de archivos en apps conectadas (beta, lo activa un owner) la hoja podría quedar junto a los datos. Claude no presenta ni modifica nada. No abre una prueba nueva: la skill se mide dentro del experimento del Lab (3T de 2026, luego noviembre).",
+      "procesoActual": "Finanzas concilia el IVA de las sociedades españolas del grupo. El conector de Zoho Books llega solo a parte de ellas; los datos del resto se descargan a mano en carpetas y se cuadran en hojas de apoyo. El Lab ya tiene una prueba en marcha sobre esta conciliación.",
+      "implementacion": "Una skill de Cowork con el procedimiento: para las sociedades de la cuenta conectada que presentan este IVA, lee con el conector de Zoho (activo) las facturas emitidas y recibidas del periodo y sus impuestos; para el resto, toma los ficheros de su carpeta. Compara bases y cuotas por tipo de IVA y genera una hoja por sociedad con totales, diferencias y la factura de origen. Con el guardado de archivos en apps conectadas (beta, lo activa un owner) la hoja podría quedar junto a los datos. Claude no presenta ni modifica nada. No abre una prueba nueva: la skill se mide dentro de la prueba del Lab.",
       "conectores": [
         "zoho"
       ],
@@ -366,9 +363,9 @@
         "descripcion": "Zoho explica que con Zoho Books MCP se pueden conectar varias organizaciones de Zoho Books a Claude, pedir conciliaciones bancarias e interpretar informes, con acceso por permisos y aprobación del administrador.",
         "url": "https://www.zoho.com/blog/books/model-context-protocol-accounting-software.html"
       },
-      "primerPaso": "Dentro del experimento del Lab, ejecutar la skill sobre el 3T de 2026 ya cerrado de las dos sociedades de la cuenta conectada y comparar su hoja con la conciliación manual; después, repetir con noviembre sumando las tres de descarga manual.",
+      "primerPaso": "Dentro de la prueba del Lab, ejecutar la skill sobre un trimestre ya cerrado de las sociedades de la cuenta conectada y comparar su hoja con la conciliación manual; después, repetir sumando las de descarga manual.",
       "esfuerzo": "medio",
-      "impacto": "Hipótesis: menos tiempo en cuadrar el IVA y diferencias localizadas antes; se mide con los resultados del experimento del Lab.",
+      "impacto": "Hipótesis: menos tiempo en cuadrar el IVA y diferencias localizadas antes; se mide con los resultados de la prueba del Lab.",
       "estado": "idea",
       "origen": "ideador-v1",
       "tags": [
@@ -376,8 +373,7 @@
         "zoho-books",
         "iva",
         "conciliacion",
-        "skills",
-        "experimento-lab"
+        "skills"
       ],
       "validacion": {
         "validador": "Validador de Finanzas",
@@ -400,7 +396,7 @@
         "2026-11-24-skills-sobre-mcp"
       ],
       "procesoActual": "En el plan Team, que usan Sagitaz y Finanzas, el único conector activo es Zoho: lo usan Sagitaz, que implanta Zoho CRM, y Finanzas, que trabaja con Zoho Books; Sagitaz además reparte a sus consultores el plugin DERS/DERCAS. No hay una lista común de qué servidores MCP locales se pueden añadir en Chat y Cowork.",
-      "implementacion": "El propietario del plan Team redacta en un proyecto de Claude la política (conectores remotos permitidos: Zoho, en Connectors de la organización; servidores MCP locales permitidos, si los hay, con allowedMcpServers; el resto, denegados) y despliega los ajustes gestionados allowedMcpServers/deniedMcpServers en el perfil de máquina de Claude Desktop (en macOS, moviendo antes los ajustes del perfil de usuario). Decide también si habilita las skills sobre MCP (y comprueba si se puede limitar a los servidores aprobados). Woztell y Valnatir, con cuentas Max sin consola de administración, quedan fuera; como mucho pueden limitar por su cuenta los MCP locales de su equipo.",
+      "implementacion": "El propietario del plan Team redacta en un proyecto de Claude la política (conectores remotos permitidos: Zoho, en Connectors de la organización; servidores MCP locales permitidos, si los hay, con allowedMcpServers; el resto, denegados) y despliega los ajustes gestionados allowedMcpServers/deniedMcpServers en el perfil de máquina de Claude Desktop (en macOS, moviendo antes los ajustes del perfil de usuario). Decide también si habilita las skills sobre MCP (y comprueba si se puede limitar a los servidores aprobados). Requiere el plan Team.",
       "conectores": [
         "zoho"
       ],
@@ -442,8 +438,8 @@
         "2026-11-20-computer-use-team-enterprise",
         "2026-11-24-archivos-apps-conectadas"
       ],
-      "procesoActual": "Sagitaz y Finanzas comparten el plan Team de Almawolf con Cowork y el conector de Zoho, el único activo: Sagitaz trabaja con los CRM de sus clientes y Finanzas con la contabilidad de las sociedades del grupo. Muchas betas llegan activadas por defecto en Team o esperan a que un owner las active; los perfiles no recogen un repaso común de cuáles conviene usar.",
-      "implementacion": "Tras cada sesión Rearview de Claude (repasa qué está listo para activar y sus ajustes de administración) o cada edición de ClaudeNews, una tarea programada de Cowork prepara una tabla: función, si llega activada por defecto en Team, a quién afecta, qué datos tocaría y una propuesta (activar, piloto acotado o mantener apagada). Ejemplos de noviembre: computer use (beta en Team), solo en un equipo de prueba sin datos de clientes ni contables; envío y guardado de archivos en apps conectadas (beta, lo activa un owner), probado primero con Zoho. El propietario decide y anota el motivo. Woztell y Valnatir, en Max, quedan fuera.",
+      "procesoActual": "El plan Team de Almawolf tiene Cowork y el conector de Zoho, el único activo: Sagitaz trabaja con los CRM de sus clientes y Finanzas con la contabilidad de las sociedades del grupo. Muchas betas llegan activadas por defecto en Team o esperan a que un owner las active; los perfiles no recogen un repaso común de cuáles conviene usar.",
+      "implementacion": "Tras cada sesión Rearview de Claude (repasa qué está listo para activar y sus ajustes de administración) o cada edición de ClaudeNews, una tarea programada de Cowork prepara una tabla: función, si llega activada por defecto en Team, a quién afecta, qué datos tocaría y una propuesta (activar, piloto acotado o mantener apagada). Ejemplos de noviembre: computer use (beta en Team), solo en un equipo de prueba sin datos de clientes ni contables; envío y guardado de archivos en apps conectadas (beta, lo activa un owner), probado primero con Zoho. El propietario decide y anota el motivo.",
       "conectores": [
         "zoho"
       ],
@@ -525,7 +521,7 @@
         "2026-11-17-desktop-v6-6395-0"
       ],
       "procesoActual": "Valnatir desarrolla una plataforma SaaS API-first de gobernanza de mensajería: control previo al envío, DLP, tokenización de datos personales antes de la IA, sellado temporal y registros inmutables, en nube soberana europea, instancia dedicada o PaaS. El perfil aún no detalla cómo trabaja hoy su equipo de desarrollo.",
-      "implementacion": "Con la cuenta Claude Max de Valnatir, que incluye Claude Code pero no consola de administración: de la guía (escrita para Team y Enterprise) se aplica lo que no depende de ella. El responsable técnico deja en el repositorio y en su equipo permisos por herramienta, hooks que bloquean lecturas de secretos y claves, sandbox y salidas de red permitidas; con Claude Desktop 6.6395.0, allowedMcpServers y deniedMcpServers en el perfil de máquina limitan también los MCP locales en Chat y Cowork. Una skill del repositorio recoge las reglas (no usar datos reales, revisar cambios en tokenización y cifrado). Sin conectores nuevos.",
+      "implementacion": "De la guía (escrita para Team y Enterprise) se aplica lo que no depende de la consola de administración. El responsable técnico deja en el repositorio y en su equipo permisos por herramienta, hooks que bloquean lecturas de secretos y claves, sandbox y salidas de red permitidas; con Claude Desktop 6.6395.0, allowedMcpServers y deniedMcpServers en el perfil de máquina limitan también los MCP locales en Chat y Cowork. Una skill del repositorio recoge las reglas (no usar datos reales, revisar cambios en tokenización y cifrado). Sin conectores nuevos.",
       "conectores": [],
       "referencia": {
         "empresa": "Pictet",
@@ -541,8 +537,7 @@
         "claude-code",
         "seguridad",
         "hooks",
-        "mcp",
-        "plan-max"
+        "mcp"
       ],
       "validacion": {
         "validador": "Validador de Valnatir",
@@ -623,7 +618,7 @@
     {
       "id": "2026-11-10-caso-plan-campanas-sheets-design-woztell",
       "titulo": "Plan de cada campaña en Claude Sheets y pizarra del recorrido del cliente, como base de las piezas que Woztell crea en Claude Design",
-      "resumen": "En su cuenta Max, Woztell ordena cada campaña de anuncios en un proyecto de Claude: el plan de medios en Claude Sheets y el recorrido del cliente desde el anuncio en una pizarra; de cada fila del plan sale el encargo que ya hace en Claude Design.",
+      "resumen": "Woztell ordena cada campaña de anuncios en un proyecto de Claude: el plan de medios en Claude Sheets y el recorrido del cliente desde el anuncio en una pizarra; de cada fila del plan sale el encargo que ya hace en Claude Design.",
       "fecha": "2026-11-10",
       "empresas": [
         "woztell"
@@ -632,14 +627,14 @@
         "2026-11-10-sheets-whiteboards-data"
       ],
       "procesoActual": "Woztell diseña y planifica sus campañas de anuncios apoyándose en IA y ya usa Claude Design para crearlas. El perfil no detalla cómo se ordena el plan de cada campaña (piezas, canales, fechas, mensajes).",
-      "implementacion": "Con la cuenta Claude Max (los proyectos beta con hilos paralelos son de Team): un proyecto de Claude con las instrucciones del equipo (formato del brief, tono por tipo de cliente, criterios de un buen anuncio). Claude Sheets (beta, en los planes de pago) reúne el plan (pieza, canal, fechas, mensaje) y se exporta a .xlsx; una pizarra resume el recorrido del cliente desde el anuncio. Cada fila del plan se convierte en el encargo para Claude Design. ClaudeNews no ha publicado novedades de Claude Design: el caso se apoya en Sheets y Whiteboards. Sin conectores.",
+      "implementacion": "Sin los proyectos beta de Team (con hilos paralelos): un proyecto de Claude con las instrucciones del equipo (formato del brief, tono por tipo de cliente, criterios de un buen anuncio). Claude Sheets (beta, en los planes de pago) reúne el plan (pieza, canal, fechas, mensaje) y se exporta a .xlsx; una pizarra resume el recorrido del cliente desde el anuncio. Cada fila del plan se convierte en el encargo para Claude Design. ClaudeNews no ha publicado novedades de Claude Design: el caso se apoya en Sheets y Whiteboards. Sin conectores.",
       "conectores": [],
       "referencia": {
         "empresa": "Advolve",
         "descripcion": "Plataforma de publicidad automatizada que usa Claude como capa central de razonamiento: genera y evalúa cada capa de los anuncios a partir de anuncios anteriores que funcionaron, y configura, despliega y optimiza campañas en varias plataformas.",
         "url": "https://claude.com/customers/advolve"
       },
-      "primerPaso": "Rehacer en la cuenta Max una campaña ya cerrada con un brief anonimizado: plan en Sheets, pizarra del recorrido y dos piezas en Claude Design a partir del plan, y compararlo con cómo se hizo.",
+      "primerPaso": "Rehacer una campaña ya cerrada con un brief anonimizado: plan en Sheets, pizarra del recorrido y dos piezas en Claude Design a partir del plan, y compararlo con cómo se hizo.",
       "esfuerzo": "bajo",
       "impacto": "Hipótesis: un plan único y revisable por campaña, del que salen encargos más claros para Claude Design; por validar con el equipo de campañas.",
       "estado": "idea",
@@ -648,8 +643,7 @@
         "claude-sheets",
         "whiteboards",
         "claude-design",
-        "campanas-anuncios",
-        "plan-max"
+        "campanas-anuncios"
       ],
       "validacion": {
         "validador": "Validador de Woztell",

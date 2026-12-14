@@ -23,7 +23,7 @@ Qué le interesa a cada empresa:
 - `woztell` — su vertical es la **API oficial de WhatsApp Business de Meta** (servicios y proyectos sobre ella). Solo encaja Claude + WhatsApp Business Platform / Cloud API: conectores o MCP de WhatsApp, agentes y chatbots sobre WhatsApp, novedades de Meta de mensajería empresarial. **No** encajan CRMs (HubSpot, Salesforce), Zapier ni marketing genérico salvo que traten directamente de WhatsApp: si `woztell` está asignado por eso, quítalo.
 - `finanzas` — Claude + Zoho Books / Billing; ofimática (Excel, Word, PDF); Cowork y agentes para finanzas.
 - `valnatir` — gobernanza conversacional y seguridad en mensajería corporativa (WhatsApp, Teams, Telegram) y en el uso de IA: protección y clasificación de datos sensibles, cumplimiento en sectores regulados.
-- `transversal` — funciones del plan Team de Almawolf (Sagitaz y Finanzas) o útiles para todo el grupo; Woztell y Valnatir tienen cuentas Max.
+- `transversal` — lo que sirve a todo el grupo, sobre todo funciones del plan Team de Almawolf.
 
 3. **Correcciones menores** (no rechazan): si sobra una empresa, quítala; si el resumen tiene una frase infiel o de marketing, propón el texto corregido. Si lo que queda no se sostiene, `rechazado`.
 

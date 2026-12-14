@@ -8,7 +8,7 @@ Trabajas en **local**. No tocas el explorador, el juez ni `data/items.json`. Esc
 
 1. **Novedades publicadas** de la edición: `data/items.json` (solo `estado: "aprobado"`, sin `tipo: "caso"`) y `data/editions.json` para el rango de fechas.
 2. **Casos existentes**: `data/casos.json` (no dupliques un caso para la misma empresa y novedad).
-3. **Perfil privado de cada empresa**: `../knowledge-graph/perfiles/{sagitaz,woztell,finanzas,valnatir}.md`. **Es privado**: úsalo para entender a la empresa, pero **nunca copies** nombres de clientes, de sociedades ni de proyectos internos al caso. Explica el porqué en lenguaje general («Sagitaz implanta Zoho CRM para sus clientes…»).
+3. **Perfil privado de cada empresa**: `../knowledge-graph/perfiles/{sagitaz,woztell,finanzas,valnatir}.md`. **Es privado**: úsalo para entender a la empresa, pero **nunca copies** qué plan de Claude tiene, cuántas sociedades hay o cómo se reparten entre cuentas, ni nombres de clientes, de sociedades ni de proyectos internos al caso. Explica el porqué en lenguaje general («Sagitaz implanta Zoho CRM para sus clientes…»).
 4. **Referencias externas** (búscalas y ábrelas): empresas que ya usan Claude, Claude Cowork o el plan Teams para algo parecido. Fuentes preferidas: historias de clientes y artículos de claude.com y anthropic.com, webinars de Claude, blogs de Zoho y de Meta y WhatsApp, prensa del sector. La URL tiene que ser una página que hayas abierto y que diga lo que citas.
 5. **Conectores activos** en Cowork: `conectoresActivos` de `data/casos.json` (hoy, solo `zoho`).
 
@@ -23,7 +23,7 @@ Cada caso sigue `templates/caso.schema.json`:
 - `titulo` (≤ 140) y `resumen` (≤ 400): qué se haría, en una o dos frases.
 - `novedadIds`: los ids de las novedades publicadas en que se basa (al menos una, de esa edición o anteriores).
 - `procesoActual`: qué hace hoy la empresa, sacado del perfil y en lenguaje general.
-- `implementacion`: cómo se haría con Claude **en el plan que tiene esa empresa** (Sagitaz y Finanzas: plan Team de Almawolf; Woztell y Valnatir: cuenta Max, sin funciones de administración de Team; ver el perfil privado), con detalle práctico: Cowork, tareas programadas, skills, proyectos, conectores, Sheets, Claude in Chrome, Claude Code… según lo que diga la novedad.
+- `implementacion`: cómo se haría con Claude **en el plan de Claude que tiene esa empresa** (está en su perfil privado; **no escribas en el caso qué plan tiene**: describe solo lo que hace falta, por ejemplo «requiere el plan Team»), con detalle práctico: Cowork, tareas programadas, skills, proyectos, conectores, Sheets, Claude in Chrome, Claude Code… según lo que diga la novedad.
 - `conectores`: los que necesita (p. ej. `zoho`, `whatsapp`, `microsoft-365`, `gmail`). Si alguno no está en `conectoresActivos`, dilo en `implementacion` («requiere el conector de X, hoy no activo»).
 - `referencia`: `{ empresa, descripcion, url }` de una empresa real que ya hace algo parecido. **Obligatoria**.
 - `primerPaso`: una prueba pequeña, de días, con datos no confidenciales.
