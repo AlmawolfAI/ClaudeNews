@@ -1,6 +1,46 @@
 {
-  "actualizado": "2026-12-11",
+  "actualizado": "2026-12-14",
   "items": [
+    {
+      "id": "2026-12-14-caso-excel-escritura-cierre",
+      "tipo": "caso",
+      "empresas": ["finanzas"],
+      "titulo": "Caso: revisar las herramientas de escritura de Microsoft 365 antes de usarlas en tareas de Finanzas",
+      "resumen": "Sugerencia: comprobar con una prueba pequeña cómo se comportan las herramientas de escritura del conector de Microsoft 365, con «Always ask», en una hoja de ejemplo sin datos reales.",
+      "fecha": "2026-12-14",
+      "fuente": { "url": "https://claude.com/changelog/microsoft-365-write-tools-turning-on", "nombre": "Claude · Changelog", "oficial": true },
+      "tags": ["microsoft-365", "finanzas"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {
+        "juez": "juez-llm-v1",
+        "fecha": "2026-12-14",
+        "notas": "Por qué encaja: finanzas, ofimática de Microsoft 365."
+      },
+      "empresa": "finanzas",
+      "novedadBase": "Las herramientas de escritura del conector de Microsoft 365 se activan por defecto en Team y Enterprise",
+      "porQueEncaja": "Finanzas trabaja con ofimática de Microsoft 365. Según la fuente, las herramientas de escritura se activan con «Always ask» y los administradores pueden bloquearlas en Connectors; conviene comprobar si la organización del grupo es elegible.",
+      "primerPaso": "Con un archivo de prueba sin datos reales, pedir a Claude un cambio sencillo y comprobar que pide confirmación antes de escribir.",
+      "esfuerzo": "bajo",
+      "impacto": "Posible ahorro en tareas repetitivas de hojas de cálculo; por validar con la prueba."
+    },
+    {
+      "id": "2026-12-11-dispatch-cowork-retirado",
+      "tipo": "novedad",
+      "empresas": ["transversal", "finanzas"],
+      "titulo": "Dispatch en Claude Cowork queda retirado; los datos se pueden guardar al menos 30 días",
+      "resumen": "Dispatch se retira para todos los planes: ya no se pueden enviar mensajes y sus tareas programadas dejan de ejecutarse en el ordenador. Cowork puede ejecutarse en la nube. La memoria, los chats y la lista de tareas no se trasladan solos: se pueden descargar desde Ajustes > Aplicación de escritorio, al menos 30 días, si la organización lo permite.",
+      "fecha": "2026-12-11",
+      "fuente": { "url": "https://claude.com/changelog/dispatch-is-now-retired", "nombre": "Claude · Changelog", "oficial": true },
+      "tags": ["cowork", "dispatch", "escritorio"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {
+        "juez": "juez-llm-v1",
+        "fecha": "2026-12-14",
+        "notas": "Por qué encaja: transversal, afecta a la app de escritorio del plan Teams; finanzas, Cowork es una herramienta de agentes para tareas financieras."
+      }
+    },
     {
       "id": "2026-12-10-claude-duet-disponible",
       "tipo": "novedad",
