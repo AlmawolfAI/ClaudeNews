@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-11-19",
+  "comprobado": "2026-12-11",
   "ventanaHoras": 72,
   "maxItemsDia": 5,
   "fuentes": [
@@ -179,6 +179,42 @@
       "audiencias": [
         "woztell"
       ]
+    },
+    {
+      "id": "m365-copilot-release-notes",
+      "nombre": "Microsoft 365 Copilot · Release notes",
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes",
+      "oficial": true,
+      "audiencias": [
+        "finanzas",
+        "woztell",
+        "valnatir"
+      ],
+      "notas": "Lado de Microsoft: modelos de Anthropic (Claude) en Copilot, Excel, Word, Outlook y Teams. Solo entra lo que mencione Claude o Anthropic."
+    },
+    {
+      "id": "m365-copilot-blog",
+      "nombre": "Microsoft 365 Copilot · Blog (Tech Community)",
+      "url": "https://techcommunity.microsoft.com/category/microsoft365copilot/blog/microsoft365copilotblog",
+      "oficial": true,
+      "audiencias": [
+        "finanzas",
+        "woztell",
+        "valnatir"
+      ],
+      "notas": "Solo entradas que mencionen Claude o Anthropic."
+    },
+    {
+      "id": "m365-blog",
+      "nombre": "Microsoft 365 · Blog",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/blog/",
+      "oficial": true,
+      "audiencias": [
+        "finanzas",
+        "woztell",
+        "valnatir"
+      ],
+      "notas": "Bloquea curl (403): abrir con WebFetch. Solo entradas que mencionen Claude o Anthropic."
     }
   ],
   "busquedas": {
@@ -196,7 +232,8 @@
       "Claude WhatsApp Cloud API MCP",
       "Claude Meta WhatsApp connector",
       "Claude WhatsApp chatbot agent",
-      "Anthropic Meta WhatsApp Business"
+      "Anthropic Meta WhatsApp Business",
+      "Claude Microsoft Teams"
     ],
     "finanzas": [
       "Claude Zoho Books",
@@ -204,7 +241,17 @@
       "Claude Excel",
       "Claude spreadsheets finance",
       "Claude Cowork finance",
-      "Claude PDF Word"
+      "Claude PDF Word",
+      "Anthropic Claude Microsoft 365 Copilot Excel",
+      "Claude for Excel Microsoft 365"
+    ],
+    "valnatir": [
+      "Claude enterprise security admin controls",
+      "Claude audit logs compliance",
+      "Claude data sensitivity labels",
+      "Claude Microsoft Teams connector",
+      "Claude WhatsApp Business governance",
+      "Claude regulated industries data protection"
     ],
     "transversal": [
       "Claude Team plan new features",

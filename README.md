@@ -1,6 +1,6 @@
 # ClaudeNews
 
-Portal de novedades de Claude para las empresas del grupo AlmaWolf (fase 1: **Sagitaz**, **Woztell**, **Finanzas** y contenido **Transversal**). Sitio estático publicado con GitHub Pages.
+Portal de novedades de Claude para las empresas del grupo AlmaWolf (**Sagitaz**, **Woztell**, **Finanzas**, **Valnatir** y contenido **Transversal**). Sitio estático publicado con GitHub Pages.
 
 - **URL:** https://almawolflab.github.io/ClaudeNews/
 - **Acceso:** con contraseña (pídela al equipo de AlmaWolf Lab).
@@ -54,10 +54,10 @@ ClaudeNews/
 - **Ediciones.** `data/editions.json` define periodos (`desde`–`hasta`). Un ítem pertenece a la edición cuyo rango contiene su `fecha`. Por defecto se muestra la más reciente; si hay varias, aparecen **pestañas de edición** bajo la portada, con el número de novedades de cada mes. Mientras la edición más reciente tenga menos de 6 novedades, un aviso enlaza a la anterior.
 - **Secciones** (diseño «Index»): portada · destacada + novedades · casos de uso · cronología · recursos · contacto.
   - La **destacada** es el ítem más reciente con `"featured": true`.
-  - Los ítems `tipo: "caso"` van a **Cómo se podría aplicar**; el resto, a **Novedades**.
+  - Los casos de uso salen de `data/casos.json` (formato v2) y van a **Cómo se podría aplicar**; las novedades, de `data/items.json`.
   - **Recursos** solo muestra las tarjetas con `url`.
 - **Filtros** empresa × tipo combinables, reflejados en la URL (`?empresa=sagitaz&tipo=video`). Se puede compartir el enlace ya filtrado. Si no hay resultados, se muestra un estado vacío.
-  - Al filtrar por **Sagitaz, Woztell o Finanzas** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.
+  - Al filtrar por **Sagitaz, Woztell, Finanzas o Valnatir** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.
 - **Videos** de YouTube: se abren en un modal (`youtube-nocookie.com`).
 - **Proponer un caso:** activa el modo comentarios (`⌥ + C` o el botón ✍️), que envía la nota al webhook del Lab.
 
@@ -68,7 +68,7 @@ Lo normal es que el contenido llegue solo por el explorador (ver "Pipeline"). Pa
 1. Copia el ejemplo del tipo que corresponda desde `templates/examples/` a `data/drafts/AAAA-MM-DD-slug.json`.
 2. Rellena los campos. Reglas:
    - `id` = nombre del archivo sin `.json` (`AAAA-MM-DD-slug`), único.
-   - `empresas`: `sagitaz`, `woztell`, `finanzas`, `transversal`.
+   - `empresas`: `sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`.
    - `tipo`: `novedad`, `video`, `docs`, `caso`, `repo` (cada uno tiene campos propios; ver el schema).
    - **No inventes URLs.** Si falta, pon `null` y avisa en el PR.
    - En `validacion.notas`, explica **por qué encaja** con la empresa asignada.
@@ -83,7 +83,7 @@ Para abrir una edición nueva, añade una entrada a `ediciones` en `data/edition
 Explorador (diario) ──► Juez ──► PR con JSON ──► validate-pr.yml ──► merge = aprobación ──► GitHub Pages
 ```
 
-1. **Explorador** (`agents/explorador.md`): rutina de Claude Code en la nube, **lunes a viernes a las 06:00 UTC** (07:00 en Madrid en invierno, 08:00 en verano). Busca en `agents/fuentes.json` novedades de las últimas 72 h que crucen Claude con los usos del grupo (Sagitaz ↔ Zoho, Woztell ↔ Meta/WhatsApp/ADS, Finanzas ↔ Zoho Books/Billing/ofimática/Cowork, Transversal ↔ plan Teams). Máximo 5 ítems al día; los lunes, como mucho 1 caso de uso (máx. 3 por edición). Si cambia de mes, crea la edición nueva. No repite nada publicado, en un PR abierto o en un PR cerrado sin merge.
+1. **Explorador** (`agents/explorador.md`): rutina de Claude Code en la nube, **lunes a viernes a las 06:00 UTC** (07:00 en Madrid en invierno, 08:00 en verano). Busca en `agents/fuentes.json` novedades de las últimas 72 h que crucen Claude con los usos del grupo (Sagitaz ↔ Zoho, Woztell ↔ Meta/WhatsApp/ADS, Finanzas ↔ Zoho Books/Billing/Microsoft 365/Cowork, Transversal ↔ plan Teams). Máximo 5 ítems al día; los lunes, como mucho 1 caso de uso (máx. 3 por edición). Si cambia de mes, crea la edición nueva. No repite nada publicado, en un PR abierto o en un PR cerrado sin merge.
 2. **Juez** (`agents/juez.md`): subagente independiente que solo ve el JSON y la fuente. Aprueba o rechaza con criterios fijos; lo rechazado se lista en el PR con el motivo.
 3. **PR:** rama `explorador/AAAA-MM-DD`, etiqueta `explorador`. Añade los ítems directamente a `data/items.json`. Si un día no hay nada relevante, no abre PR. **Como mucho hay un PR del explorador abierto:** si el de días anteriores sigue sin mergear, añade las novedades a ese mismo PR (así no chocan entre sí).
 4. **Validación:** la GitHub Action ejecuta `scripts/validate.js`.

@@ -20,9 +20,10 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 | `empresas` | Qué hace | Interesa si la novedad trata de… |
 |------------|----------|-----------------------------------|
 | `sagitaz` | Implementa y consulta la Suite Zoho (CRM/ERP) | Claude + Zoho (CRM, Projects, WorkDrive, Catalyst, conectores/MCP); skills, plugins y repos útiles para consultores; proyectos compartidos; marketing digital |
-| `woztell` | Proveedor de servicios y proyectos sobre la **API oficial de WhatsApp Business de Meta** (su vertical principal) | Claude + **WhatsApp Business Platform / Cloud API de Meta**: conectores o MCP de WhatsApp, agentes y chatbots de Claude sobre WhatsApp, novedades de Meta para mensajería empresarial que afecten a Claude. **No** aplican CRMs (HubSpot, Salesforce), Zapier ni marketing genérico salvo que traten directamente de WhatsApp |
-| `finanzas` | Contabilidad del grupo (área interna) | Claude + Zoho Books / Billing; ofimática (Excel, Word, PDF); Cowork y agentes para tareas financieras |
-| `transversal` | Todo el grupo usa el plan Teams | Funciones del plan Teams: proyectos, memoria, administración, seguridad, app de escritorio |
+| `woztell` | Proveedor de servicios y proyectos sobre la **API oficial de WhatsApp Business de Meta** (su vertical principal) | Claude + **WhatsApp Business Platform / Cloud API de Meta**: conectores o MCP de WhatsApp, agentes y chatbots de Claude sobre WhatsApp, novedades de Meta para mensajería empresarial que afecten a Claude. **No** aplican CRMs (HubSpot, Salesforce), Zapier ni marketing genérico salvo que traten directamente de WhatsApp. También **Claude Design** (lo usa para sus campañas) y Claude + Microsoft Teams |
+| `finanzas` | Contabilidad del grupo (área interna) | Claude + Zoho Books / Billing; **Microsoft 365** (Claude en Excel, Word y Outlook, conector de Microsoft 365, Claude en Microsoft 365 Copilot); ofimática (PDF); Cowork y agentes para tareas financieras |
+| `valnatir` | Plataforma de gobernanza conversacional en tiempo real (antes Ciudadano Conversacional): audita, anonimiza y protege flujos sensibles en la mensajería corporativa (WhatsApp, Teams, Telegram), con cifrado post-cuántico; sectores regulados | Claude + gobernanza, seguridad, privacidad y cumplimiento en mensajería y en el uso de IA: protección de datos sensibles, clasificación y etiquetas de sensibilidad, integraciones con WhatsApp Business o Microsoft Teams. Los controles de administración de Team y Enterprise le interesan sobre todo como referencia para sus clientes regulados. *Criterios pendientes de validar con el validador de Valnatir.* |
+| `transversal` | Lo que sirve a todo el grupo, sobre todo funciones del plan Team de Almawolf | Funciones del plan Teams: proyectos, memoria, administración, seguridad, app de escritorio |
 
 **Descarta:** IA genérica sin relación con Claude; funciones de Claude sin uso claro en el grupo; rumores o filtraciones; contenido de pago o tras login; cualquier cosa interna o confidencial (el repo es **público**).
 
@@ -38,17 +39,17 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 ## 3 · Búsqueda
 
 - Ventana: novedades publicadas en las **últimas `ventanaHoras` (72 h)**.
-- **Lanza 5 subagentes a la vez** (obligatorio, en paralelo): 4 de búsqueda (uno por audiencia) y 1 de **fuentes y catálogos**.
+- **Lanza 6 subagentes a la vez** (obligatorio, en paralelo): 5 de búsqueda (uno por audiencia) y 1 de **fuentes y catálogos**.
 - **Subagente de fuentes y catálogos:** le pasas la ventana de fechas, la tabla del paso 1 y la lista completa de `fuentes` y `catalogos` de `agents/fuentes.json`.
   - Abre **cada una** de las `fuentes` (todas, no una muestra). Empieza por `claude-product-updates`.
   - Ejecuta los dos comandos de `catalogos` (paso 3b).
   - Las fuentes de YouTube son feeds RSS: lee cada `<entry>` (`<published>`, `<title>`, `<link>`, `<yt:videoId>`).
   - Devuelve **una línea por fuente y por catálogo** con su resultado: "sin novedades en la ventana", "N candidatos" (con URL abierta, fecha y por qué encaja) o "no cargó (motivo)". Si un dominio no resuelve (bloqueado en la red de la nube), lo anota y sigue con las demás.
-- **Subagentes de búsqueda:** uno por audiencia (`sagitaz`, `woztell`, `finanzas`, `transversal`). A cada uno le pasas la ventana de fechas, la fila de su audiencia de la tabla del paso 1 y **todas** sus `busquedas`. Cada subagente:
+- **Subagentes de búsqueda:** uno por audiencia (`sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`). A cada uno le pasas la ventana de fechas, la fila de su audiencia de la tabla del paso 1 y **todas** sus `busquedas`. Cada subagente:
   - ejecuta **cada una** de sus búsquedas, sin saltarse ninguna (puede añadir el mes y el año a la consulta);
   - abre los resultados que parezcan de la ventana y devuelve solo candidatos con **URL abierta, fecha de publicación y por qué encaja**, o "sin novedades";
   - devuelve también la lista de búsquedas ejecutadas.
-- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 17"** y **"búsquedas: N de 23"** (con los totales reales de `fuentes.json`).
+- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 20"** y **"búsquedas: N de 32"** (con los totales reales de `fuentes.json`).
 - **Fuente principal: `claude-product-updates`.** Es el feed oficial de novedades de producto de Claude; revísalo siempre primero. `claude-best-practices` y `claude-webinars` son guías y formación oficiales.
 
 ### 3b · Catálogos oficiales (`catalogos` en `fuentes.json`)
@@ -68,14 +69,18 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 Cumple `templates/item.schema.json` al pie de la letra (`additionalProperties: false`):
 
 - `id`: `AAAA-MM-DD-slug` con la **fecha de la novedad** y un slug corto en minúsculas.
-- `tipo`: `novedad` (anuncio/función/conector nuevo), `video`, `docs` (guía o documentación; `formato`: `guia`/`enlace`/`pdf`), `repo`. (`caso` solo en el paso 6.)
+- `tipo`: `novedad` (anuncio/función/conector nuevo), `video`, `docs` (guía o documentación; `formato`: `guia`/`enlace`/`pdf`), `repo`. (Los casos de uso no son ítems: ver el paso 6.)
   - **Formación** (cursos y tutoriales de Academy, webinars): `docs` con `formato: "enlace"` y el tag `formacion`. En webinars en directo, pon la fecha y hora de la sesión en el `resumen`.
 - `empresas`: solo las que de verdad encajan.
 - `titulo` (≤ 140) y `resumen` (≤ 400): en español, fieles a la fuente, sin adjetivos de marketing ni datos que la fuente no diga.
 - `fecha`: la de publicación de la fuente.
 - `fuente`: `{ url, nombre, oficial }` (`oficial: true` si es Anthropic o el fabricante de la herramienta).
 - `tags`: 1–4, minúsculas con guiones.
-- `featured`: `false`, salvo que sea claramente lo más relevante del mes **y** la edición aún no tenga destacada.
+- `featured` y `destacadoDesde` (**destacada que se renueva**, como mucho una por edición):
+  - **Cada lunes** elige como destacada el ítem más relevante de los **últimos 14 días** de la edición (publicados o de hoy): pon `featured: true` y `destacadoDesde: <hoy>` en él y `featured: false` en la destacada anterior (quítale también `destacadoDesde`).
+  - **Entre semana** solo la cambia si llega algo claramente más importante (un modelo nuevo, un cambio del plan Teams con fecha concreta) y lo justifica en la descripción del PR.
+  - **Criterios, por orden:** afecta a todo el grupo (plan Teams) > afecta a una fecha o acción concreta > fuente oficial > número de empresas a las que aplica > más reciente.
+  - En el resto de casos, `featured: false`.
 - `puntos` (opcional, solo si `featured`): hasta 3 frases de "qué cambia para nosotros".
 - `estado`: `"aprobado"` (el merge del PR es la aprobación real).
 - `validacion`: `{ "juez": "juez-llm-v1", "fecha": "<hoy>", "notas": "Por qué encaja: …" }` — en `notas`, una frase por empresa asignada.
@@ -90,11 +95,13 @@ Lanza un **subagente independiente** con la herramienta Agent. Pásale **solo**:
 
 ## 6 · Casos de uso (solo los lunes)
 
-Si hoy es lunes y la edición actual tiene menos de 3 ítems `tipo: "caso"`:
+Los casos **no van en `data/items.json`**: van en `data/casos.json` con el formato v2 (`templates/caso.schema.json`, ejemplo en `templates/examples/caso-v2.json`). Los casos principales los escribe el ideador en local (`agents/ideador.md`); tú solo completas.
 
-- Elige **una** novedad ya publicada en `data/items.json` (o aprobada hoy) que no tenga caso asociado.
-- Cruza esa novedad con un proceso real del grupo (tabla del paso 1). Escribe **un** ítem `tipo: "caso"` con `empresa`, `novedadBase` (título de la novedad), `porQueEncaja`, `primerPaso` (prueba pequeña y concreta), `esfuerzo` (`bajo`/`medio`/`alto`) e `impacto`. `fuente.url` = la URL de la novedad base.
-- Es una **sugerencia**: no presentes como hecho nada que no esté en la fuente o en la tabla del paso 1.
+Si hoy es lunes y la edición actual tiene **menos de 8 casos** en `data/casos.json` (cuenta los que tienen su `fecha` dentro de la edición):
+
+- Elige **una** novedad ya publicada en `data/items.json` (o aprobada hoy) que no aparezca en el `novedadIds` de ningún caso.
+- Cruza esa novedad con un proceso real de una empresa (tabla del paso 1) y añade **un** caso a `casos` (orden por `fecha` descendente) con: `id` `AAAA-MM-DD-caso-slug`, `titulo`, `resumen`, `fecha` (hoy), `empresas`, `novedadIds`, `procesoActual`, `implementacion`, `conectores` (solo `zoho` está activo; si hace falta otro, dilo en `implementacion` como «hoy no activo»), `primerPaso` (prueba pequeña con datos ficticios o anonimizados), `esfuerzo` (`bajo`/`medio`/`alto`), `impacto`, `estado: "idea"`, `origen: "explorador"`, `referencia: null` y `validacion` con `validador` «Validador de <empresa>», `fecha: null`, `conforme: null`, `notas: ""`.
+- Es una **sugerencia**: no presentes como hecho nada que no esté en la fuente o en la tabla del paso 1. Ningún nombre de cliente, sociedad ni persona.
 - También pasa por el juez.
 
 ## 7 · Ediciones
@@ -107,10 +114,10 @@ Para cada ítem aprobado, comprueba que su `fecha` cae en alguna edición de `da
 
 1. Si no queda **ningún** ítem aprobado: no crees rama ni PR. Termina con el informe (paso 9).
 2. **¿Ya hay un PR del explorador abierto?** Búscalo: `gh api 'repos/almawolflab/ClaudeNews/pulls?state=open' --jq '.[] | select(.labels[].name == "explorador") | {number, head: .head.ref}'`.
-   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
+   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `casos.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
    - **Si no hay ninguno:** crea la rama `explorador/<hoy>` desde `origin/main`.
    - *Por qué:* dos PRs del explorador abiertos a la vez tocan las mismas líneas de `items.json`; al mergear uno, el otro queda en conflicto.
-3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
+3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/casos.json` según el paso 6, `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
 4. Ejecuta `node scripts/validate.js --offline` (schema, duplicados, destacada, `youtubeId`). Si da errores, corrige o **quita** el ítem que los cause y repite hasta **0 errores**; no abras el PR con errores. Las URLs no se comprueban aquí porque la validación `--offline` no hace red: ya las abriste tú en el paso 3 y la Action del PR las vuelve a comprobar desde GitHub.
 5. Commit: `contenido: N novedades (<hoy>)` con un cuerpo que liste los ids.
 6. Push y PR:
@@ -137,7 +144,7 @@ Descripción del PR (en Markdown):
 
 ## 9 · Informe final
 
-Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 17", "búsquedas: N de 23", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
+Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 20", "búsquedas: N de 32", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
 
 ## Reglas que no se rompen
 
