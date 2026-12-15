@@ -1,6 +1,48 @@
 {
-  "actualizado": "2026-12-14",
+  "actualizado": "2026-12-15",
   "items": [
+    {
+      "id": "2026-12-14-claude-design-integrado",
+      "tipo": "novedad",
+      "empresas": ["transversal"],
+      "titulo": "Claude Design pasa a estar integrado en Claude y claude.ai/design se cierra",
+      "resumen": "Claude Design se integra en Claude: se diseña desde cualquier chat, Claude Code o la página de Artifacts, en lienzo completo. Disponible en Free, Pro, Max, Ultra, Team y Enterprise. claude.ai/design se cerró el 14 de diciembre: hay que mover o descargar los proyectos antiguos antes de que se eliminen; los chats y comentarios no se trasladan.",
+      "fecha": "2026-12-14",
+      "fuente": {
+        "url": "https://claude.com/changelog/claude-design-built-into-claude",
+        "nombre": "Claude · Changelog",
+        "oficial": true
+      },
+      "tags": ["claude-design", "artifacts"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {
+        "juez": "juez-llm-v1",
+        "fecha": "2026-12-15",
+        "notas": "Por qué encaja: transversal, disponible en el plan Team y con una acción concreta (mover o descargar proyectos antiguos)."
+      }
+    },
+    {
+      "id": "2026-12-14-home-ajustes-organizacion",
+      "tipo": "novedad",
+      "empresas": ["transversal"],
+      "titulo": "Home en los ajustes de la organización, disponible en Team y Enterprise",
+      "resumen": "Home es una página de los ajustes de la organización que reúne en un solo lugar los próximos pasos recomendados para los administradores. Disponible de forma general en Team y Enterprise; se despliega desde el 14 de diciembre.",
+      "fecha": "2026-12-14",
+      "fuente": {
+        "url": "https://claude.com/changelog/home-in-organization-settings",
+        "nombre": "Claude · Changelog",
+        "oficial": true
+      },
+      "tags": ["administracion", "team"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {
+        "juez": "juez-llm-v1",
+        "fecha": "2026-12-15",
+        "notas": "Por qué encaja: transversal, administración del plan Team."
+      }
+    },
     {
       "id": "2026-12-11-dispatch-cowork-retirado",
       "tipo": "novedad",
