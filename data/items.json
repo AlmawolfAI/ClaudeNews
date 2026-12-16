@@ -29,6 +29,32 @@
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: transversal, función en beta incluida en el plan Team de Almawolf." }
     },
     {
+      "id": "2026-12-15-claude-code-seguridad-2-1-348",
+      "tipo": "novedad",
+      "empresas": ["valnatir"],
+      "titulo": "Claude Code 2.1.347 y 2.1.348: más protecciones en permisos, sandbox y credenciales",
+      "resumen": "La 2.1.347 (14 de diciembre) impide hacer rm de la carpeta personal, del disco entero o de carpetas de sistema (en Windows, la 2.1.348 solo cubre la carpeta personal en Git Bash). Ambas corrigen fallos de sandbox y permisos. Con ruptura en la 2.1.347: Bash(rm *) no cubre esos comandos si los ejecuta xargs y TLS rechaza certificados de confianza no marcados como CA.",
+      "fecha": "2026-12-15",
+      "fuente": { "url": "https://code.claude.com/docs/en/changelog", "nombre": "Claude Code · Changelog", "oficial": true },
+      "tags": ["claude-code", "seguridad", "sandbox"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: valnatir, endurecimiento de permisos, sandbox y credenciales de Claude Code para desarrollar software seguro." }
+    },
+    {
+      "id": "2026-12-15-ssh-claude-desktop-disponible",
+      "tipo": "novedad",
+      "empresas": ["valnatir", "transversal"],
+      "titulo": "Sesiones SSH en Claude Desktop, ya disponibles para todos los planes de pago incluido Team",
+      "resumen": "Desde la pestaña Code de Claude Desktop se puede ejecutar Claude Code en una máquina remota propia (Linux, macOS o Windows) con «Add SSH connection» en el selector de entorno. Disponible en Pro, Max, Ultra, Team y Enterprise. Claude inicia sesión y ejecuta comandos como el usuario, por lo que solo debe usarse en máquinas de confianza.",
+      "fecha": "2026-12-15",
+      "fuente": { "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available", "nombre": "Claude · Changelog", "oficial": true },
+      "tags": ["claude-code", "escritorio", "team"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: valnatir, Claude Code remoto sobre máquinas propias con aviso de seguridad; transversal, disponible en el plan Team." }
+    },
+    {
       "id": "2026-12-14-video-skills-excel-finanzas",
       "tipo": "video",
       "empresas": ["finanzas"],
@@ -83,6 +109,20 @@
         "fecha": "2026-12-15",
         "notas": "Por qué encaja: transversal, administración del plan Team."
       }
+    },
+    {
+      "id": "2026-12-14-guia-infraestructura-agentes",
+      "tipo": "docs",
+      "empresas": ["finanzas", "sagitaz"],
+      "titulo": "Guía de Anthropic: la infraestructura, no el agente, retrasa los proyectos de agentes",
+      "resumen": "Propone una pila de 7 componentes (acceso al backend, casos de prueba, pasarela MCP, runtime, observabilidad, evals y CI/CD) y una tabla de 8 peticiones para la primera semana. El ejemplo hipotético es un agente de cuentas a pagar que investiga excepciones de facturas. Cita una encuesta a 15 ingenieros: 14 dijeron que la infraestructura no estaba lista al empezar.",
+      "fecha": "2026-12-14",
+      "fuente": { "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build", "nombre": "Claude · Best practices", "oficial": true },
+      "formato": "guia",
+      "tags": ["agentes", "mcp", "guia"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: finanzas, ejemplo de agente de cuentas a pagar; sagitaz, infraestructura y MCP para agentes de consultoría." }
     },
     {
       "id": "2026-12-11-dispatch-cowork-retirado",
