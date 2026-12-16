@@ -696,6 +696,36 @@
       ],
       "veredicto": "rechazado",
       "motivo": "La ayuda oficial se contradice sobre la función de la que depende todo el caso, y el generador con IA de Creator ya parte de un documento y crea también informes y flujos, que por MCP habría que terminar a mano."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-15-caso-tareas-largas-maquina-propia",
+      "accion": "nuevo",
+      "titulo": "Dejar trabajando a Claude Code en una máquina propia del equipo, sin el portátil encendido",
+      "empresas": [
+        "valnatir"
+      ],
+      "novedadIds": [
+        "2026-12-15-ssh-claude-desktop-disponible"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Nace de la novedad, declara los límites (seis horas, conectores, secretos copiados) y la prueba es pequeña y sin datos reales."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-accesos-cliente-primera-semana",
+      "accion": "nuevo",
+      "titulo": "Pedir al cliente en la primera semana los accesos y pruebas que necesita un chatbot con IA",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-14-guia-infraestructura-agentes"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Pedir pronto los accesos de integración es práctica habitual sin la guía, y cinco peticiones fijas caben en una plantilla sin necesidad de una skill."
     }
   ]
 }
