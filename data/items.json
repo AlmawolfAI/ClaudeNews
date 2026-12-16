@@ -1,6 +1,19 @@
 {
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-16",
   "items": [
+    {
+      "id": "2026-12-15-voz-claude-code",
+      "tipo": "novedad",
+      "empresas": ["transversal"],
+      "titulo": "Conversaciones de voz en Claude Code (beta) para Pro, Max, Ultra y Team",
+      "resumen": "Claude Code permite mantener una conversación de voz con Claude en web y escritorio: se elige «Talk to Claude» dentro de una sesión y Claude atiende las peticiones, ejecuta las tareas y responde con los resultados. Funciona en sesiones en la nube y locales. Está en beta en los planes Pro, Max, Ultra y Team.",
+      "fecha": "2026-12-15",
+      "fuente": { "url": "https://claude.com/changelog/voice-conversations-in-claude-code", "nombre": "Claude · Changelog", "oficial": true },
+      "tags": ["claude-code", "voz", "team"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: transversal, función en beta incluida en el plan Team de Almawolf." }
+    },
     {
       "id": "2026-12-14-claude-design-integrado",
       "tipo": "novedad",
