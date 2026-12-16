@@ -1,128 +1,62 @@
 # ClaudeNews
 
-Portal de novedades de Claude para las empresas del grupo AlmaWolf (**Sagitaz**, **Woztell**, **Finanzas**, **Valnatir** y contenido **Transversal**). Sitio estático publicado con GitHub Pages.
+Un portal que cuenta qué hay de nuevo en Claude y para qué le puede servir a cada equipo de un grupo de empresas.
 
-- **URL:** https://almawolflab.github.io/ClaudeNews/
-- **Acceso:** con contraseña (pídela al equipo de AlmaWolf Lab).
-- **Stack:** HTML + CSS + JavaScript (módulos ES), sin frameworks ni build.
+**Web:** https://almawolflab.github.io/ClaudeNews/ · pide la contraseña al equipo de AlmaWolf Lab.
 
-> ⚠️ El repositorio es **público**. La contraseña es solo una barrera de cortesía: el código y los JSON se pueden leer sin pasar por ella. **No publiques nada interno o confidencial.**
+## Qué encontrarás
 
-## Estructura
+- **Novedades:** funciones nuevas, vídeos, guías y repositorios sobre Claude, explicados en pocas líneas y con enlace a la fuente.
+- **Casos de uso:** ideas concretas que salen de esas novedades, con un primer paso para probarlas. Son ideas para evaluar, no compromisos.
+- **Ediciones:** el contenido se agrupa por meses.
+- **Filtros:** por empresa y por tipo de contenido. El enlace guarda el filtro, así que puedes compartirlo.
 
-```
-ClaudeNews/
-├── index.html                 # Plantilla: estructura vacía, sin textos de contenido
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css         # Tokens del sistema de diseño de AlmaWolf Lab
-│   │   ├── base.css           # Reset, tipografía, botones, utilidades
-│   │   └── components.css     # Gate, header, hero, filtros, tarjetas, modal…
-│   ├── js/
-│   │   ├── app.js             # Entrada: gate → datos → render → eventos
-│   │   ├── gate.js            # Gate de contraseña (SHA-256)
-│   │   ├── data.js            # Carga de data/*.json y consultas
-│   │   ├── filters.js         # Filtros empresa × tipo ↔ URL
-│   │   ├── render.js          # Pintado de secciones
-│   │   ├── modal.js           # Modal de video (YouTube)
-│   │   ├── taxonomy.js        # Empresas y tipos (= enums del schema)
-│   │   ├── dom.js · icons.js · format.js
-│   │   └── review-config.js   # Config del modo comentarios
-│   └── img/
-├── vendor/web-review-mode.js  # Modo comentarios (copiado de AlmaWolf Lab)
-├── data/
-│   ├── editions.json          # Textos del sitio + ediciones (periodos)
-│   ├── items.json             # SOLO ítems aprobados (lo que se publica)
-│   └── drafts/                # Propuestas pendientes (un JSON por ítem)
-├── templates/
-│   ├── item.schema.json       # JSON Schema de un ítem
-│   ├── editions.schema.json   # JSON Schema de editions.json
-│   └── examples/              # Un ejemplo válido por tipo
-├── agents/
-│   ├── explorador.md          # Prompt del explorador diario
-│   ├── juez.md                # Prompt del juez (subagente independiente)
-│   ├── fuentes.json           # Fuentes, catálogos, búsquedas por audiencia y límites
-│   └── estado/catalogo.json   # Última lista vista de cursos/tutoriales de Claude Academy
-├── scripts/
-│   ├── validate.js            # Validación (schema, duplicados, URLs, destacada, youtubeId)
-│   └── catalogos.js           # Novedades del Marketplace (por fecha) y de Academy (por diferencia)
-└── .github/workflows/validate-pr.yml
+¿Tienes una idea? Pulsa **Proponer un caso** en la web.
+
+## Cómo se actualiza
+
+Cada mañana laborable, unos agentes de Claude preparan el contenido y una persona lo aprueba.
+
+```mermaid
+flowchart LR
+    A[Explorador<br>busca novedades] --> B[Juez<br>comprueba la fuente]
+    B --> C[Ideador<br>propone casos de uso]
+    C --> D[Juez de casos<br>descarta lo que no aporta]
+    D --> E[Pull request]
+    E --> F[Una persona<br>lo aprueba]
+    F --> G[Web]
 ```
 
-## Cómo funciona la página
+- Si no hay nada relevante, ese día no se propone nada.
+- No hay un número fijo de casos: se publican los que merecen la pena.
+- Nada llega a la web sin que una persona acepte la propuesta.
 
-- **Ediciones.** `data/editions.json` define periodos (`desde`–`hasta`). Un ítem pertenece a la edición cuyo rango contiene su `fecha`. Por defecto se muestra la más reciente; si hay varias, aparecen **pestañas de edición** bajo la portada, con el número de novedades de cada mes. Mientras la edición más reciente tenga menos de 6 novedades, un aviso enlaza a la anterior.
-- **Secciones** (diseño «Index»): portada · destacada + novedades · casos de uso · cronología · recursos · contacto.
-  - La **destacada** es el ítem más reciente con `"featured": true`.
-  - Los casos de uso salen de `data/casos.json` (formato v2) y van a **Cómo se podría aplicar**; las novedades, de `data/items.json`.
-  - **Recursos** solo muestra las tarjetas con `url`.
-- **Filtros** empresa × tipo combinables, reflejados en la URL (`?empresa=sagitaz&tipo=video`). Se puede compartir el enlace ya filtrado. Si no hay resultados, se muestra un estado vacío.
-  - Al filtrar por **Sagitaz, Woztell, Finanzas o Valnatir** también aparece lo **Transversal** (lo que vale para todo el grupo). El filtro **Transversal** muestra solo lo común.
-- **Videos** de YouTube: se abren en un modal (`youtube-nocookie.com`).
-- **Proponer un caso:** activa el modo comentarios (`⌥ + C` o el botón ✍️), que envía la nota al webhook del Lab.
+## Revisar una propuesta
 
-## Cómo añadir contenido a mano
+Las propuestas llegan como *pull requests* con la etiqueta `explorador`.
 
-Lo normal es que el contenido llegue solo por el explorador (ver "Pipeline"). Para añadir algo a mano:
+| Quiero… | Qué hago |
+|---|---|
+| Publicarlo todo | Fusionar la propuesta (*merge*) |
+| Quitar una novedad | Borrarla de `data/items.json` en esa rama y fusionar |
+| Quitar un caso de uso | Borrarlo de `data/casos.json` en esa rama y fusionar |
+| Rechazarlo todo | Cerrar la propuesta sin fusionar: no se vuelve a proponer |
 
-1. Copia el ejemplo del tipo que corresponda desde `templates/examples/` a `data/drafts/AAAA-MM-DD-slug.json`.
-2. Rellena los campos. Reglas:
-   - `id` = nombre del archivo sin `.json` (`AAAA-MM-DD-slug`), único.
-   - `empresas`: `sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`.
-   - `tipo`: `novedad`, `video`, `docs`, `caso`, `repo` (cada uno tiene campos propios; ver el schema).
-   - **No inventes URLs.** Si falta, pon `null` y avisa en el PR.
-   - En `validacion.notas`, explica **por qué encaja** con la empresa asignada.
-3. Ejecuta `node scripts/validate.js`.
-4. Abre un PR. Al aprobarlo, el ítem pasa a `data/items.json` con `"estado": "aprobado"` (y se borra de `drafts/`).
-
-Para abrir una edición nueva, añade una entrada a `ediciones` en `data/editions.json`.
-
-## Pipeline de contenido
-
-```
-Explorador (diario) ──► Juez ──► Ideador ──► Juez de casos ──► PR con JSON ──► validate-pr.yml ──► merge = aprobación ──► GitHub Pages
-```
-
-1. **Explorador** (`agents/explorador.md`): rutina de Claude Code en la nube, **lunes a viernes a las 07:00 de Madrid**. Busca en `agents/fuentes.json` novedades de las últimas 72 h (14 días para YouTube, Zoho, Microsoft y Meta) que crucen Claude con los usos del grupo (Sagitaz ↔ Zoho, Woztell ↔ Meta/WhatsApp/ADS, Finanzas ↔ Zoho Books/Billing/Microsoft 365/Cowork, Transversal ↔ plan Teams). Máximo 5 ítems al día. Si cambia de mes, crea la edición nueva. No repite nada publicado, en un PR abierto o en un PR cerrado sin merge.
-2. **Juez** (`agents/juez.md`): subagente independiente que solo ve el JSON y la fuente. Aprueba o rechaza con criterios fijos; lo rechazado se lista en el PR con el motivo.
-3. **Ideador** (`agents/ideador.md`) y **juez de casos** (`agents/juez-casos.md`): los días que entra alguna novedad, el ideador analiza **la edición completa** junto con a qué se dedica cada empresa (`agents/empresas.md`) y propone casos de uso nuevos, refuerza los que hay o retira los que ya no valen. Su juez aprueba o rechaza. **Sin cupos**: puede no salir ninguno. Lo juzgado queda en `agents/estado/casos-evaluados.json`. Leen los archivos del repo, no la web publicada. El contexto interno del grupo va en un bloque `<contexto_privado>` de la instrucción de la rutina, nunca en el repo.
-4. **PR:** rama `explorador/AAAA-MM-DD`, etiqueta `explorador`. Añade los ítems directamente a `data/items.json`. Si un día no hay nada relevante, no abre PR. **Como mucho hay un PR del explorador abierto:** si el de días anteriores sigue sin mergear, añade las novedades a ese mismo PR (así no chocan entre sí).
-5. **Validación:** la GitHub Action ejecuta `scripts/validate.js`.
-6. **Aprobación humana:** el merge del PR es la aprobación. Para quitar un ítem, bórralo en la rama antes del merge. **Cerrar sin merge = rechazado**: no se vuelve a proponer.
-7. **Publicación:** Pages sirve `main` y la página lee los JSON. No hay que tocar el HTML.
-
-Para cambiar qué busca el explorador, edita `agents/fuentes.json` o `agents/explorador.md`: la rutina los lee del repo en cada ejecución.
-
-Criterios de relevancia completos: issue 001 en `almawolf-lab/issues/` (repo Corpus Method).
-
-## GitHub Issues
-
-Las **Issues de este repo son solo para desarrollo** (bugs, mejoras del sitio). Las propuestas de contenido llegan por el modo comentarios de la web o como PR.
-
-## Desarrollo local
+## Verlo en tu ordenador
 
 ```bash
 python3 -m http.server 8000
-# → http://localhost:8000
 ```
 
-Hace falta servir por HTTP (no `file://`) porque la página usa `fetch` y módulos ES.
+Abre http://localhost:8000.
 
-```bash
-node scripts/validate.js            # todo, incluidas URLs
-node scripts/validate.js --offline  # sin red
-```
+## Antes de publicar nada
 
-## Si un PR tiene conflictos
+Este repositorio es **público** y la contraseña de la web es solo una cortesía: cualquiera puede leer los archivos. **No subas información interna**, ni nombres de clientes o de personas.
 
-Pasa cuando se mergea algo en `main` mientras otro PR que toca los mismos datos sigue abierto. Se resuelve así:
+## Más información
 
-```bash
-git fetch origin
-git checkout -B <rama-del-pr> origin/<rama-del-pr>
-git merge origin/main
-node scripts/combinar.js     # une items.json, catalogo.json y editions.json sin perder nada
-git commit --no-edit
-node scripts/validate.js --offline
-git push origin <rama-del-pr>
-```
+- [Guía técnica](docs/guia-tecnica.md): estructura, datos, agentes y solución de problemas.
+- [Instrucciones de los agentes](agents/): qué buscan y con qué criterios deciden.
+
+Las *issues* de este repositorio son solo para errores y mejoras de la web.
