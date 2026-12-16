@@ -6,7 +6,7 @@ Escribe todo en **español**. No preguntes nada: nadie te va a responder. Si alg
 
 ## 0 · Contexto (léelo antes de buscar)
 
-- `CLAUDE.md` y `README.md` — reglas del repo.
+- `CLAUDE.md` y `docs/guia-tecnica.md` — reglas del repo.
 - `templates/item.schema.json` y `templates/examples/*.json` — formato exacto de un ítem.
 - `data/items.json` — lo ya publicado.
 - `data/editions.json` — ediciones (periodos mensuales).
