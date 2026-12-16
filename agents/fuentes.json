@@ -246,12 +246,12 @@
       "Claude for Excel Microsoft 365"
     ],
     "valnatir": [
-      "Claude enterprise security admin controls",
-      "Claude audit logs compliance",
-      "Claude data sensitivity labels",
-      "Claude Microsoft Teams connector",
-      "Claude WhatsApp Business governance",
-      "Claude regulated industries data protection"
+      "Claude Code security review",
+      "Claude secure software development",
+      "Claude Code sandbox permissions security",
+      "Claude cryptography post-quantum",
+      "Claude vulnerability detection code",
+      "Claude encrypted messaging privacy"
     ],
     "transversal": [
       "Claude Team plan new features",
