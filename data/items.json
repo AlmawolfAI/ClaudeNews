@@ -401,7 +401,7 @@
       "tipo": "novedad",
       "empresas": ["transversal", "sagitaz"],
       "titulo": "Los proyectos de Claude pasan a beta en los planes Team y Enterprise",
-      "resumen": "Cada proyecto nuevo tiene un chat principal que reparte el trabajo en hilos paralelos. Lo activa un propietario en Organization settings. Los proyectos nuevos son privados: no se comparten con otros miembros. Los anteriores pasan a «classic projects» y siguen funcionando.",
+      "resumen": "Cada proyecto nuevo tiene un chat principal que reparte el trabajo en hilos paralelos. En Team empiezan a activarse por defecto el 17 de diciembre, salvo que un propietario elija antes «Keep disabled» en Organization settings > Projects; en Enterprise siguen desactivados. Son privados: no se comparten con otros miembros. Los anteriores pasan a «classic projects».",
       "fecha": "2026-11-30",
       "fuente": {
         "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",

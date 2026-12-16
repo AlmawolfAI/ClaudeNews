@@ -206,6 +206,105 @@
       }
     },
     {
+      "id": "2026-12-07-caso-conciliacion-periodos-cerrados",
+      "titulo": "Medir la conciliación con Claude repitiendo periodos que ya están cerrados",
+      "resumen": "Antes de confiar más trabajo a la conciliación con Claude, se le pasan periodos ya cerrados y se compara su resultado con el que validó Finanzas. Así se sabe qué diferencias encuentra, cuáles se le escapan y dónde hace falta siempre una persona.",
+      "fecha": "2026-12-07",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion"
+      ],
+      "procesoActual": "Finanzas lleva la contabilidad de todo el grupo y ya concilia con ayuda de Claude. Cómo se comprueba hoy la calidad de ese resultado, y si se mide, está por confirmar.",
+      "implementacion": "La guía da el método: acordar antes los aciertos exigidos y los errores que nunca pueden ocurrir (por ejemplo, dar por cuadrado algo que no cuadra), reunir casos reales con su respuesta y repetirlos tras cada cambio. Finanzas guardaría los datos de varios periodos tal como estaban antes de corregirlos, con el resultado validado y su motivo, y apartaría uno para la prueba final. Claude concilia sin ver la solución y se agrupan los fallos por causa. Después, un periodo en paralelo: Claude propone y nadie usa su resultado hasta compararlo. Se repite al cambiar la skill o el modelo. Por confirmar: si se pueden recuperar los datos previos a las correcciones.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": null,
+      "primerPaso": "Crear un periodo ficticio con 100 apuntes y diez diferencias puestas a propósito, con la solución en un archivo aparte. Conciliarlo tres veces y anotar qué encuentra, qué se le escapa y si el resultado cambia entre intentos.",
+      "esfuerzo": "medio",
+      "impacto": "Saber con datos qué se puede delegar y qué debe revisar siempre una persona; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "conciliacion",
+        "evaluacion",
+        "skills"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-07-caso-elegir-que-automatizar",
+      "titulo": "Elegir qué automatizar a partir de lo que los equipos cuentan de su trabajo",
+      "resumen": "Claude agrupa las tareas repetitivas y los bloqueos que mencionan los equipos y los pasa por el filtro de la guía de Anthropic: si conviene un agente, basta algo más simple o es mejor esperar. El resultado es una lista corta para decidir.",
+      "fecha": "2026-12-07",
+      "empresas": [
+        "transversal"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion"
+      ],
+      "procesoActual": "El grupo ya recoge de forma periódica lo que los equipos cuentan sobre su trabajo para mejorar procesos internos. Cómo se decide después qué automatizar está por confirmar.",
+      "implementacion": "La guía aporta el filtro en dos pasos. Primero, si la tarea pide un agente: varios pasos, criterio, resultado comprobable y volumen suficiente; si sigue reglas fijas, basta código o un producto existente. Después, si está lista: proceso escrito, acceso a los datos, una persona responsable y revisión de seguridad. Una skill aplica esas preguntas a los temas repetidos y propone construir, esperar, redirigir o dejar en lista. Claude agrupa, pero el volumen y el valor los confirma cada equipo. Solo deben entrar textos agregados y sin nombres: el fin es mejorar procesos, no evaluar a personas. Por confirmar: cómo se exportan esos datos y qué se ha informado a la plantilla.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Inventar 40 comentarios de cuatro equipos con seis problemas repetidos, dos de ellos solubles con una regla sencilla. Pasar la skill y comparar su lista con la que haría una persona de cada empresa.",
+      "esfuerzo": "bajo",
+      "impacto": "Automatizaciones elegidas por necesidad real y menos agentes donde basta algo simple; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "procesos",
+        "priorizacion",
+        "skills"
+      ],
+      "validacion": {
+        "validador": "Sponsor",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-07-caso-examen-skills-requisitos",
+      "titulo": "Examinar las skills de requisitos con proyectos ya entregados antes de cada cambio",
+      "resumen": "Con proyectos terminados y anonimizados se prepara un examen para el plugin de requisitos: qué debía detectar y qué no podía inventar. Cada cambio de las skills o del modelo se prueba con él antes de que llegue a los consultores.",
+      "fecha": "2026-12-07",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion",
+        "2026-11-11-plugin-ders-dercas"
+      ],
+      "procesoActual": "Sagitaz implanta la Suite Zoho y sus consultores disponen de un plugin propio para los documentos de requisitos. Cómo se prueban hoy los cambios del plugin está por confirmar.",
+      "implementacion": "El plugin es lo que se examina y la guía de Anthropic aporta el método. De cada proyecto se guardan la transcripción de partida, los documentos aprobados y lo que se corrigió después. Los consultores escriben la rúbrica: requisitos olvidados, requisitos inventados y funciones dadas por viables que no lo eran, con más peso para lo que sale caro corregir. Claude puntúa y una persona revisa una muestra. Cada corrección de un consultor se añade como caso nuevo y algunos proyectos se reservan para no ajustar las skills solo al examen. Límites: cada pasada completa gasta uso y hace falta permiso para usar material de clientes. Por confirmar: cuántos proyectos conservan todo el recorrido.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Escribir dos transcripciones ficticias con diez requisitos, dos contradicciones y una petición inviable en cada una. Pasar el plugin tres veces y comparar con la lista correcta hecha por un consultor.",
+      "esfuerzo": "medio",
+      "impacto": "Mejoras del plugin sin empeorar lo que ya funcionaba y menos requisitos corregidos tarde; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "skills",
+        "evaluacion",
+        "requisitos"
+      ],
+      "validacion": {
+        "validador": "Validador de Sagitaz",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
       "id": "2026-12-04-caso-funciones-crm-heredado",
       "titulo": "Entender las funciones de un CRM de Zoho heredado antes de tocarlo",
       "resumen": "Cuando un cliente llega con un CRM ya personalizado, Claude Code lee sus funciones, explica qué hace cada una y qué campos usa, y prepara un inventario. Así se sabe qué puede romperse antes de cambiar algo.",
@@ -239,6 +338,78 @@
       ],
       "validacion": {
         "validador": "Validador de Sagitaz",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-04-caso-funciones-desde-requisitos",
+      "titulo": "Programar las funciones a medida del CRM desde los requisitos aprobados y probarlas con sus criterios",
+      "resumen": "Cuando un requisito no se resuelve con la configuración estándar, Claude Code escribe la función de Zoho CRM a partir del documento aprobado, la deja en un CRM de pruebas y prepara los casos con los que el consultor la comprueba.",
+      "fecha": "2026-12-04",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-04-zoho-kaizen-271-funciones-ia"
+      ],
+      "procesoActual": "Sagitaz convierte las necesidades del cliente en requisitos y configura con ellos Zoho CRM, en parte con skills propias. Cómo se programan hoy las funciones a medida está por confirmar.",
+      "implementacion": "La guía de Zoho muestra a un agente que crea, modifica y despliega funciones con Zoho MCP y la skill zoho-crm, y dice que sirve con Claude Code. Añade a la configuración la parte que exige código. Claude recibe un requisito con sus criterios de aceptación, escribe la función en Deluge y una tabla de pruebas: casos que deben cumplirse, casos que no y datos vacíos. El consultor revisa el código antes de desplegar, solo en el CRM de pruebas, y anota el resultado junto al requisito. El paso a producción queda fuera y lo hace una persona. Por confirmar: que Zoho MCP se conecte a un sandbox (la ayuda no lo menciona; si no, haría falta una organización de pruebas) y quién mantiene el código.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": null,
+      "primerPaso": "En un CRM de pruebas, redactar un requisito ficticio de descuentos por sector con cinco criterios. Pedir la función y sus pruebas, revisarla entre dos consultores y ejecutar los cinco casos.",
+      "esfuerzo": "medio",
+      "impacto": "Funciones ligadas a lo que aprobó el cliente y con pruebas desde el primer día; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "zoho",
+        "claude-code",
+        "requisitos"
+      ],
+      "validacion": {
+        "validador": "Validador de Sagitaz",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-11-30-caso-conciliar-empresas-en-paralelo",
+      "titulo": "Conciliar varias empresas a la vez, con un hilo de Claude para cada una",
+      "resumen": "Finanzas hace un solo encargo y el proyecto abre un hilo por empresa, todos con las mismas reglas. Al terminar, reúne las diferencias sin explicar en una lista única, ordenada por importe, para que una persona las resuelva.",
+      "fecha": "2026-11-30",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-11-30-proyectos-beta-team"
+      ],
+      "procesoActual": "Finanzas lleva la contabilidad de todas las empresas del grupo con Zoho Books y ya concilia con ayuda de Claude. Si hoy lo hace empresa por empresa está por confirmar.",
+      "implementacion": "Los proyectos nuevos (beta) reparten un encargo en hilos paralelos que comparten instrucciones y memoria. Las reglas comunes van en las instrucciones; las excepciones aceptadas, en la memoria, que los hilos en la nube leen al empezar el periodo siguiente. Cada hilo usa el conector de Zoho o archivos subidos, lleva una sola empresa y entrega cuadrado, pendiente y dudoso. El chat principal junta los pendientes. Los hilos no registran apuntes. Límites: un propietario debe permitirlo, junto con las sesiones en la nube; es de una sola persona y gasta más uso. Las skills se activan en la cuenta, no solo en el ordenador. Por confirmar: que el conector distinga bien cada organización de Zoho Books.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": {
+        "empresa": "Campfire",
+        "descripcion": "Su programa de contabilidad usa Claude para leer extractos bancarios y detectar discrepancias en la conciliación.",
+        "url": "https://claude.com/customers/campfire"
+      },
+      "primerPaso": "Con tres empresas ficticias y cinco diferencias puestas en cada una, lanzar el encargo con archivos subidos. Comprobar que ningún hilo mezcla datos y comparar tiempo y uso con hacerlo una a una.",
+      "esfuerzo": "medio",
+      "impacto": "Conciliaciones con las mismas reglas y una sola lista de pendientes para todo el grupo; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "proyectos",
+        "conciliacion",
+        "cierre"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
         "fecha": null,
         "conforme": null,
         "notas": ""

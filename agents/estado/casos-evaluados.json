@@ -544,6 +544,158 @@
       ],
       "veredicto": "aprobado",
       "motivo": "El vídeo aporta un método de trabajo que mejora el caso; se quita la exportación a PNG, que la ayuda oficial no recoge y que también figura en el caso ya publicado, y se aclara que la demostración usa la versión anterior."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-07-caso-conciliacion-periodos-cerrados",
+      "accion": "nuevo",
+      "titulo": "Medir la conciliación con Claude repitiendo periodos que ya están cerrados",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Añade a una conciliación ya en marcha una medida de calidad que sale de la guía, y los periodos cerrados y validados son una buena respuesta de referencia."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-07-caso-examen-skills-requisitos",
+      "accion": "nuevo",
+      "titulo": "Examinar las skills de requisitos con proyectos ya entregados antes de cada cambio",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion",
+        "2026-11-11-plugin-ders-dercas"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El plugin es lo que se examina y la guía da el método: aporta un control de calidad que no consta hoy y evita que un cambio empeore lo que ya funcionaba."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-07-caso-resumenes-whatsapp-fiables",
+      "accion": "nuevo",
+      "titulo": "Comprobar que los resúmenes de WhatsApp no pierden compromisos con el cliente",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "La fuente lo sostiene, pero repite para la misma empresa, con la misma guía y casi los mismos pasos, el caso publicado 2026-12-07-caso-banco-pruebas-chatbots; cambiar el texto evaluado no basta para un caso aparte."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-07-caso-elegir-que-automatizar",
+      "accion": "nuevo",
+      "titulo": "Elegir qué automatizar a partir de lo que los equipos cuentan de su trabajo",
+      "empresas": [
+        "transversal"
+      ],
+      "novedadIds": [
+        "2026-12-07-guia-agentes-de-idea-a-produccion"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El filtro sale entero de la guía, sirve igual a todas las empresas y convierte información que ya se recoge en una decisión; exige textos agregados y sin nombres, y eso debe mantenerse."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-04-caso-funciones-desde-requisitos",
+      "accion": "nuevo",
+      "titulo": "Programar las funciones a medida del CRM desde los requisitos aprobados y probarlas con sus criterios",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-04-zoho-kaizen-271-funciones-ia"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Añade la parte de código que la configuración no cubre y no repite el caso del CRM heredado, que trata de entender funciones ya hechas; se quita una afirmación sobre la ayuda de Zoho que no he encontrado en ella."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-30-caso-conciliar-empresas-en-paralelo",
+      "accion": "nuevo",
+      "titulo": "Conciliar varias empresas a la vez, con un hilo de Claude para cada una",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-11-30-proyectos-beta-team"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El reparto por empresa con reglas comunes nace de la novedad y encaja con quien lleva la contabilidad de varias; si el conector no distingue organizaciones, sigue siendo viable con archivos subidos."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-24-caso-asistente-interno-en-claude",
+      "accion": "nuevo",
+      "titulo": "Consultar el asistente interno desde Claude, con guías incluidas y confirmación antes de guardar",
+      "empresas": [
+        "transversal"
+      ],
+      "novedadIds": [
+        "2026-11-24-skills-sobre-mcp"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Lo central, consultar y añadir datos desde Claude con un servidor MCP propio, ya era posible sin la novedad; las guías y la confirmación son un añadido que no compensa el esfuerzo alto y el riesgo de exponer información de empleados."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-anuncios-desde-dudas-reales",
+      "accion": "nuevo",
+      "titulo": "Anuncios que responden a las dudas que los clientes plantean por WhatsApp",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-14-claude-design-integrado"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Agrupar dudas y diseñar un anuncio para cada una ya se podía hacer en dos pasos, y la novedad solo ahorra cambiar de sitio; además, no consta que haya resúmenes de las conversaciones de cada anunciante, que son los que harían falta."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-25-caso-cambios-tras-puesta-en-marcha",
+      "accion": "nuevo",
+      "titulo": "Atender los cambios pequeños tras la puesta en marcha con vista previa y comprobación",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-17-video-zoho-mcp-administradores-crm",
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Para cambios pequeños, que un consultor hace en poco tiempo en el propio Zoho, exige dos servidores con permisos distintos, que un propietario los añada a Claude y autenticarse en el CRM de cada cliente: complica algo que hoy es sencillo."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-16-caso-requisitos-a-creator",
+      "accion": "nuevo",
+      "titulo": "Montar en Zoho Creator lo que el análisis de viabilidad deja fuera del CRM",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-16-video-zoho-creator-mcp"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "La ayuda oficial se contradice sobre la función de la que depende todo el caso, y el generador con IA de Creator ya parte de un documento y crea también informes y flujos, que por MCP habría que terminar a mano."
     }
   ]
 }
