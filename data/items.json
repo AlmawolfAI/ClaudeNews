@@ -154,7 +154,8 @@
       "fecha": "2026-12-09",
       "fuente": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor", "nombre": "Microsoft Learn", "oficial": true },
       "tags": ["microsoft-365", "copilot", "privacidad"],
-      "featured": false,
+      "featured": true,
+      "destacadoDesde": "2026-12-16",
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "El blog es del 5 de noviembre, con nota del 9 de diciembre, y no recoge el flex routing ni la opción que conservan quienes ya tenían Claude; Microsoft Learn sí confirma todo, con fecha 9 de diciembre. Se quita woztell: no trata de WhatsApp." }
     },

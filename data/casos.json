@@ -389,7 +389,7 @@
         "2026-11-30-proyectos-beta-team"
       ],
       "procesoActual": "Finanzas lleva la contabilidad de todas las empresas del grupo con Zoho Books y ya concilia con ayuda de Claude. Si hoy lo hace empresa por empresa está por confirmar.",
-      "implementacion": "Los proyectos nuevos (beta) reparten un encargo en hilos paralelos que comparten instrucciones y memoria. Las reglas comunes van en las instrucciones; las excepciones aceptadas, en la memoria, que los hilos en la nube leen al empezar el periodo siguiente. Cada hilo usa el conector de Zoho o archivos subidos, lleva una sola empresa y entrega cuadrado, pendiente y dudoso. El chat principal junta los pendientes. Los hilos no registran apuntes. Límites: un propietario debe permitirlo, junto con las sesiones en la nube; es de una sola persona y gasta más uso. Las skills se activan en la cuenta, no solo en el ordenador. Por confirmar: que el conector distinga bien cada organización de Zoho Books.",
+      "implementacion": "Los proyectos nuevos (beta) reparten un encargo en hilos paralelos que comparten instrucciones y memoria. Las reglas comunes van en las instrucciones; las excepciones aceptadas, en la memoria, que los hilos en la nube leen al empezar el periodo siguiente. Cada hilo usa el conector de Zoho o archivos subidos, lleva una sola empresa y entrega cuadrado, pendiente y dudoso. El chat principal junta los pendientes. Los hilos no registran apuntes. Límites: en Team llega el 17 de diciembre y pide sesiones en la nube; es de una sola persona y gasta más uso. Las skills se activan en la cuenta, no solo en el ordenador. Por confirmar: que el conector distinga bien cada organización de Zoho Books.",
       "conectores": [
         "zoho"
       ],
@@ -427,7 +427,7 @@
         "2026-11-30-proyectos-beta-team"
       ],
       "procesoActual": "Woztell crea chatbots y soluciones de atención y venta por WhatsApp. Si revisa las conversaciones después de la entrega, y con qué frecuencia, está por confirmar.",
-      "implementacion": "En los proyectos nuevos (beta) se suben los archivos y se hace el encargo en el chat principal, que lo reparte en hilos: primero el que busca los atascos y, con su resultado, los de respuestas e informe. El anuncio pone un ejemplo similar: subir una exportación de tickets y pedir los 10 errores de integración más comunes, que quedan en el proyecto para los hilos siguientes. Con un proyecto por chatbot, cada revisión parte de lo decidido en la anterior. Límites: un propietario debe activarlo, es de una sola persona y gasta más uso que un chat. Antes de subir nada hay que quitar los datos personales y tener el permiso del cliente. Por confirmar: en qué formato se exportan las conversaciones.",
+      "implementacion": "En los proyectos nuevos (beta) se suben los archivos y se hace el encargo en el chat principal, que lo reparte en hilos: primero el que busca los atascos y, con su resultado, los de respuestas e informe. El anuncio pone un ejemplo similar con tickets: pedir los 10 errores más comunes, que quedan en el proyecto para los hilos siguientes. Con un proyecto por chatbot, cada revisión parte de lo decidido en la anterior. Límites: en Team se activa el 17 de diciembre; es de una sola persona y gasta más uso que un chat. Antes de subir nada hay que quitar los datos personales y tener el permiso del cliente. Por confirmar: en qué formato se exportan las conversaciones.",
       "conectores": [],
       "referencia": {
         "empresa": "Chatbase",
@@ -463,7 +463,7 @@
         "2026-11-30-proyectos-beta-team"
       ],
       "procesoActual": "Sagitaz migra a Zoho los datos de los sistemas anteriores de sus clientes. Eso obliga a decidir a qué campo va cada dato y a detectar duplicados y errores. Cómo se reparte hoy ese trabajo está por confirmar.",
-      "implementacion": "En los proyectos nuevos (beta), el chat principal reparte el trabajo en hilos que parten de las mismas instrucciones. Los hilos en la nube leen la memoria al empezar: por eso se cierra primero el módulo de cuentas y sus reglas llegan a los demás, ya en paralelo. Los hilos leen los archivos subidos y, con el conector de Zoho CRM, los módulos y campos de destino. Cada uno entrega su mapeo y sus dudas en un archivo, que se reúnen en una hoja para el cliente. La carga final la hace y la valida el consultor. Límites: un propietario debe activar los proyectos, no se comparten con otros miembros (lo lleva una persona) y gastan más uso que un chat. Con datos reales, hace falta permiso del cliente.",
+      "implementacion": "En los proyectos nuevos (beta), el chat principal reparte el trabajo en hilos que parten de las mismas instrucciones. Los hilos en la nube leen la memoria al empezar: por eso se cierra primero el módulo de cuentas y sus reglas llegan a los demás, ya en paralelo. Los hilos leen los archivos subidos y, con el conector de Zoho CRM, los módulos y campos de destino. Cada uno entrega su mapeo y sus dudas en un archivo, que se reúnen en una hoja para el cliente. La carga final la hace y la valida el consultor. Límites: en Team se activan desde el 17 de diciembre; no se comparten con otros miembros (lo lleva una persona) y gastan más uso que un chat. Con datos reales, hace falta permiso del cliente.",
       "conectores": [
         "zoho"
       ],
