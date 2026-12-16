@@ -1,5 +1,5 @@
 {
-  "comprobado": "2026-12-11",
+  "comprobado": "2026-12-16",
   "ventanaHoras": 72,
   "maxItemsDia": 5,
   "fuentes": [
@@ -128,7 +128,8 @@
       "audiencias": [
         "transversal"
       ],
-      "notas": "Feed RSS del canal (más fiable que la página). Cada <entry> trae <published>, <link href=\"https://www.youtube.com/watch?v=…\"> y <yt:videoId>: el youtubeId sale de ahí."
+      "notas": "Feed RSS del canal (más fiable que la página). Cada <entry> trae <published>, <link href=\"https://www.youtube.com/watch?v=…\"> y <yt:videoId>: el youtubeId sale de ahí.",
+      "ventana": "terceros"
     },
     {
       "id": "youtube-claude",
@@ -138,38 +139,46 @@
       "audiencias": [
         "transversal",
         "finanzas",
-        "woztell"
+        "woztell",
+        "sagitaz",
+        "valnatir"
       ],
-      "notas": "Feed RSS del canal (más fiable que la página). Cada <entry> trae <published>, <link href=\"https://www.youtube.com/watch?v=…\"> y <yt:videoId>: el youtubeId sale de ahí."
+      "notas": "Feed RSS del canal (más fiable que la página). Cada <entry> trae <published>, <link href=\"https://www.youtube.com/watch?v=…\"> y <yt:videoId>: el youtubeId sale de ahí.",
+      "ventana": "terceros"
     },
     {
-      "id": "zoho-mcp",
-      "nombre": "Zoho MCP",
-      "url": "https://www.zoho.com/mcp/",
+      "id": "zoho-crm-comunidad",
+      "nombre": "Zoho CRM · Comunidad de desarrolladores",
+      "url": "https://help.zoho.com/portal/en/community/zoho-crm/zoho-crm-developer",
       "oficial": true,
       "audiencias": [
         "sagitaz",
         "finanzas"
-      ]
+      ],
+      "ventana": "terceros",
+      "notas": "Serie semanal Kaizen y anuncios de Zoho MCP. Interesa lo que trate de MCP, Claude o agentes de IA."
     },
     {
       "id": "zoho-blog",
-      "nombre": "Blog de Zoho",
-      "url": "https://blogs.zoho.com/",
+      "nombre": "Zoho · Blog (etiqueta MCP)",
+      "url": "https://www.zoho.com/blog/tag/mcp/feed",
       "oficial": true,
       "audiencias": [
         "sagitaz",
         "finanzas"
-      ]
+      ],
+      "ventana": "terceros",
+      "notas": "RSS de lo que Zoho publica sobre MCP."
     },
     {
       "id": "whatsapp-changelog",
       "nombre": "WhatsApp Business Platform · Changelog",
-      "url": "https://developers.facebook.com/docs/whatsapp/business-platform/changelog",
+      "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/changelog",
       "oficial": true,
       "audiencias": [
         "woztell"
-      ]
+      ],
+      "ventana": "terceros"
     },
     {
       "id": "whatsapp-business-blog",
@@ -178,43 +187,96 @@
       "oficial": true,
       "audiencias": [
         "woztell"
-      ]
+      ],
+      "ventana": "terceros"
     },
     {
       "id": "m365-copilot-release-notes",
       "nombre": "Microsoft 365 Copilot · Release notes",
-      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/release-notes",
+      "url": "https://learn.microsoft.com/en-us/copilot/improve/release-notes",
       "oficial": true,
       "audiencias": [
         "finanzas",
         "woztell",
         "valnatir"
       ],
-      "notas": "Lado de Microsoft: modelos de Anthropic (Claude) en Copilot, Excel, Word, Outlook y Teams. Solo entra lo que mencione Claude o Anthropic."
+      "notas": "Lado de Microsoft: modelos de Anthropic (Claude) en Copilot, Excel, Word, Outlook y Teams. Solo entra lo que mencione Claude o Anthropic.",
+      "ventana": "terceros"
     },
     {
       "id": "m365-copilot-blog",
       "nombre": "Microsoft 365 Copilot · Blog (Tech Community)",
-      "url": "https://techcommunity.microsoft.com/category/microsoft365copilot/blog/microsoft365copilotblog",
+      "url": "https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=microsoft-copilot-blog",
       "oficial": true,
       "audiencias": [
         "finanzas",
         "woztell",
         "valnatir"
       ],
-      "notas": "Solo entradas que mencionen Claude o Anthropic."
+      "notas": "RSS. Solo entradas que mencionen Claude o Anthropic.",
+      "ventana": "terceros"
     },
     {
       "id": "m365-blog",
-      "nombre": "Microsoft 365 · Blog",
-      "url": "https://www.microsoft.com/en-us/microsoft-365/blog/",
+      "nombre": "Microsoft Copilot · Blog",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/feed/",
       "oficial": true,
       "audiencias": [
         "finanzas",
         "woztell",
         "valnatir"
       ],
-      "notas": "Bloquea curl (403): abrir con WebFetch. Solo entradas que mencionen Claude o Anthropic."
+      "notas": "RSS. Solo entradas que mencionen Claude o Anthropic.",
+      "ventana": "terceros"
+    },
+    {
+      "id": "youtube-zoho",
+      "nombre": "YouTube · Zoho",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLImLUyuH9hJwTGdn4N68rg",
+      "oficial": true,
+      "audiencias": [
+        "sagitaz",
+        "finanzas"
+      ],
+      "notas": "Solo vídeos cuyo título o descripción nombre Claude, Anthropic o MCP.",
+      "ventana": "terceros"
+    },
+    {
+      "id": "youtube-zoho-creator",
+      "nombre": "YouTube · Zoho Creator",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNpo79_o9RsIvt9s-nXnVAA",
+      "oficial": true,
+      "audiencias": [
+        "sagitaz"
+      ],
+      "notas": "Solo vídeos cuyo título o descripción nombre Claude, Anthropic o MCP.",
+      "ventana": "terceros"
+    },
+    {
+      "id": "youtube-microsoft-mechanics",
+      "nombre": "YouTube · Microsoft Mechanics",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJ9905MRHxwLZ2jeNQGIWxA",
+      "oficial": true,
+      "audiencias": [
+        "finanzas",
+        "woztell",
+        "valnatir"
+      ],
+      "notas": "Solo vídeos cuyo título o descripción nombre Claude, Anthropic o MCP.",
+      "ventana": "terceros"
+    },
+    {
+      "id": "copilot-subprocesador-anthropic",
+      "nombre": "Microsoft Copilot · Anthropic como subprocesador",
+      "url": "https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor",
+      "oficial": true,
+      "audiencias": [
+        "finanzas",
+        "woztell",
+        "transversal"
+      ],
+      "ventana": "terceros",
+      "notas": "Página viva: mira la fecha de actualización. Dice qué modelos de Claude hay en Copilot y si se procesan en la UE."
     }
   ],
   "busquedas": {
@@ -259,6 +321,14 @@
       "Claude memory",
       "Claude desktop app update",
       "Claude admin controls"
+    ],
+    "videos": [
+      "site:youtube.com Claude Zoho CRM MCP tutorial",
+      "site:youtube.com Claude Excel finance tutorial",
+      "site:youtube.com Claude Design marketing campaign",
+      "site:youtube.com Claude WhatsApp agente",
+      "site:youtube.com Claude Code security",
+      "tutorial Claude español empresas youtube"
     ]
   },
   "catalogos": [
@@ -289,5 +359,6 @@
       "comando": "node scripts/catalogos.js academy",
       "notas": "Sin fechas: se compara con agents/estado/catalogo.json. Lo nuevo → tipo docs (formato enlace), tag formacion."
     }
-  ]
+  ],
+  "ventanaHorasTerceros": 336
 }

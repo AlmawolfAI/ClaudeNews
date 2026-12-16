@@ -11,7 +11,8 @@ Escribe todo en **español**. No preguntes nada: nadie te va a responder. Si alg
 - `data/items.json` — lo ya publicado.
 - `data/editions.json` — ediciones (periodos mensuales).
 - `agents/fuentes.json` — fuentes, búsquedas por audiencia, ventana y máximo diario.
-- `agents/juez.md` — criterios del juez.
+- `agents/juez.md` — criterios del juez de novedades.
+- `agents/ideador.md`, `agents/juez-casos.md` y `agents/empresas.md` — casos de uso (paso 6).
 
 ## 1 · Audiencias y qué les interesa
 
@@ -38,18 +39,26 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
 
 ## 3 · Búsqueda
 
-- Ventana: novedades publicadas en las **últimas `ventanaHoras` (72 h)**.
-- **Lanza 6 subagentes a la vez** (obligatorio, en paralelo): 5 de búsqueda (uno por audiencia) y 1 de **fuentes y catálogos**.
+- **Dos ventanas:**
+  - **Anthropic** (claude.com, anthropic.com, ayuda, documentación, GitHub): últimas `ventanaHoras` (72 h).
+  - **Todo lo demás y YouTube** (fuentes con `"ventana": "terceros"` y resultados de búsqueda que no sean de Anthropic): últimas `ventanaHorasTerceros` (14 días). Publican menos sobre Claude y el buscador tarda días en recogerlo.
+- **No te quedes solo con Anthropic.** Interesa igual lo que Zoho, Microsoft, Meta o un buen tutorial cuenten sobre Claude. También lo que cambie cómo se usa Claude con esas herramientas (p. ej. el Zoho MCP), aunque no lo nombren.
+- **Lanza 7 subagentes a la vez** (obligatorio, en paralelo): 5 de búsqueda (uno por audiencia), 1 de **fuentes y catálogos** y 1 de **vídeos**.
 - **Subagente de fuentes y catálogos:** le pasas la ventana de fechas, la tabla del paso 1 y la lista completa de `fuentes` y `catalogos` de `agents/fuentes.json`.
   - Abre **cada una** de las `fuentes` (todas, no una muestra). Empieza por `claude-product-updates`.
   - Ejecuta los dos comandos de `catalogos` (paso 3b).
   - Las fuentes de YouTube son feeds RSS: lee cada `<entry>` (`<published>`, `<title>`, `<link>`, `<yt:videoId>`).
   - Devuelve **una línea por fuente y por catálogo** con su resultado: "sin novedades en la ventana", "N candidatos" (con URL abierta, fecha y por qué encaja) o "no cargó (motivo)". Si un dominio no resuelve (bloqueado en la red de la nube), lo anota y sigue con las demás.
+- **Subagente de vídeos:** lee todas las fuentes de YouTube de `fuentes.json` y ejecuta las `busquedas.videos`.
+  - **El feed basta como fuente:** trae título, fecha, id y descripción (`<media:description>`). No hace falta abrir la página del vídeo ni verlo. Si da 503, reinténtalo hasta 3 veces.
+  - Para un vídeo que venga de una búsqueda, comprueba título y canal en `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json`, y la fecha y la descripción en el feed de su canal o en la página. Sin fecha o sin descripción, no vale.
+  - Vale si **enseña a hacer algo** aplicable a una de las empresas. Fuera anuncios, cortos promocionales, entrevistas e historias de marca. De terceros, solo canales identificables y sin que el vídeo sea sobre todo venta de un curso.
+  - A igual utilidad, prefiere el oficial y el que esté en español. Indica el idioma en el `resumen` («En inglés.»).
 - **Subagentes de búsqueda:** uno por audiencia (`sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`). A cada uno le pasas la ventana de fechas, la fila de su audiencia de la tabla del paso 1 y **todas** sus `busquedas`. Cada subagente:
   - ejecuta **cada una** de sus búsquedas, sin saltarse ninguna (puede añadir el mes y el año a la consulta);
   - abre los resultados que parezcan de la ventana y devuelve solo candidatos con **URL abierta, fecha de publicación y por qué encaja**, o "sin novedades";
   - devuelve también la lista de búsquedas ejecutadas.
-- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 20"** y **"búsquedas: N de 32"** (con los totales reales de `fuentes.json`).
+- Que una audiencia o una fuente no tenga resultados es normal; saltarse búsquedas o fuentes no. En el informe pon **"fuentes: N de 24"** y **"búsquedas: N de 38"** (con los totales reales de `fuentes.json`).
 - **Fuente principal: `claude-product-updates`.** Es el feed oficial de novedades de producto de Claude; revísalo siempre primero. `claude-best-practices` y `claude-webinars` son guías y formación oficiales.
 
 ### 3b · Catálogos oficiales (`catalogos` en `fuentes.json`)
@@ -60,9 +69,9 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
   - Si no hay PR ese día, no lo guardes: se volverán a evaluar mañana.
 - Si un comando falla (cambio de formato de la página), anótalo en el informe y sigue.
 - **Abre cada página** candidata. Solo cuenta lo que hayas leído en la propia página: fecha de publicación, qué es, a quién afecta.
-- Para videos de YouTube: el `youtubeId` sale de la URL que has abierto (`watch?v=XXXXXXXXXXX`), nunca de memoria.
+- Para videos de YouTube: el `youtubeId` sale del feed, de oembed o de la URL que has abierto, nunca de memoria. `resumen`: solo lo que diga la descripción.
 - Para repos: `repoUrl` = `https://github.com/owner/repo` que hayas abierto; `licencia` = la que muestre el repo (SPDX) o `null`.
-- Quédate como mucho con **`maxItemsDia` (5)** candidatos. Prioriza: oficial > afecta a más audiencias > más reciente.
+- Quédate como mucho con **`maxItemsDia` (5)** candidatos. Prioriza: útil para una empresa concreta > oficial > afecta a más audiencias > más reciente. Si hay candidatos buenos de fuera de Anthropic o en vídeo, **no los dejes fuera todos** por llenar el cupo con el changelog.
 
 ## 4 · Redacción de cada ítem
 
@@ -72,9 +81,9 @@ Cumple `templates/item.schema.json` al pie de la letra (`additionalProperties: f
 - `tipo`: `novedad` (anuncio/función/conector nuevo), `video`, `docs` (guía o documentación; `formato`: `guia`/`enlace`/`pdf`), `repo`. (Los casos de uso no son ítems: ver el paso 6.)
   - **Formación** (cursos y tutoriales de Academy, webinars): `docs` con `formato: "enlace"` y el tag `formacion`. En webinars en directo, pon la fecha y hora de la sesión en el `resumen`.
 - `empresas`: solo las que de verdad encajan.
-- `titulo` (≤ 140) y `resumen` (≤ 400): en español, fieles a la fuente, sin adjetivos de marketing ni datos que la fuente no diga.
+- `titulo` (≤ 140) y `resumen` (≤ 400): en español, fieles a la fuente, sin adjetivos de marketing ni datos que la fuente no diga. El resumen dice los **límites** que marque la fuente: en qué planes está, si viene desactivado, quién lo activa, si no se comparte o si no está en el EEE.
 - `fecha`: la de publicación de la fuente.
-- `fuente`: `{ url, nombre, oficial }` (`oficial: true` si es Anthropic o el fabricante de la herramienta).
+- `fuente`: `{ url, nombre, oficial }`, con la **página propia** de esa novedad (p. ej. `claude.com/changelog/<entrada>`), nunca un índice o una lista general si existe la propia; (`oficial: true` si es Anthropic o el fabricante de la herramienta).
 - `tags`: 1–4, minúsculas con guiones.
 - `featured` y `destacadoDesde` (**destacada que se renueva**, como mucho una por edición):
   - **Cada lunes** elige como destacada el ítem más relevante de los **últimos 14 días** de la edición (publicados o de hoy): pon `featured: true` y `destacadoDesde: <hoy>` en él y `featured: false` en la destacada anterior (quítale también `destacadoDesde`).
@@ -93,17 +102,23 @@ Lanza un **subagente independiente** con la herramienta Agent. Pásale **solo**:
 - `aprobado` → entra en el PR (con las correcciones de empresas o resumen que indique el juez).
 - `rechazado` → no entra; se lista en la descripción del PR con el motivo.
 
-## 6 · Casos de uso (solo los lunes)
+## 6 · Casos de uso: ideador y su juez
 
-Los casos **no van en `data/items.json`**: van en `data/casos.json` con el formato v2 (`templates/caso.schema.json`, ejemplo en `templates/examples/caso-v2.json`). Los casos principales los escribe el ideador en local (`agents/ideador.md`); tú solo completas.
+Los casos van en `data/casos.json`, no en `data/items.json`. **Tú no los escribes**: los propone el ideador y los filtra su juez.
 
-Si hoy es lunes y la edición actual tiene **menos de 8 casos** en `data/casos.json` (cuenta los que tienen su `fecha` dentro de la edición):
+**Cuándo:** solo si hoy ha quedado algún ítem aprobado. Haz antes el paso 7 y los puntos 2 y 3 del paso 8 (rama, e ítems ya escritos en `data/items.json`), para que el ideador lea la edición completa. Repite lo siguiente por cada edición en la que caiga un ítem de hoy:
 
-- Elige **una** novedad ya publicada en `data/items.json` (o aprobada hoy) que no aparezca en el `novedadIds` de ningún caso.
-- Cruza esa novedad con un proceso real de una empresa (tabla del paso 1) y añade **un** caso a `casos` (orden por `fecha` descendente) con: `id` `AAAA-MM-DD-caso-slug`, `titulo`, `resumen`, `fecha` (hoy), `empresas`, `novedadIds`, `procesoActual`, `implementacion`, `conectores` (solo `zoho` está activo; si hace falta otro, dilo en `implementacion` como «hoy no activo»), `primerPaso` (prueba pequeña con datos ficticios o anonimizados), `esfuerzo` (`bajo`/`medio`/`alto`), `impacto`, `estado: "idea"`, `origen: "explorador"`, `referencia: null` y `validacion` con `validador` «Validador de <empresa>», `fecha: null`, `conforme: null`, `notas: ""`.
-- **Primero la novedad, después la empresa**: escribe qué permite hacer ahora que antes no se podía y a quién le sirve por a qué se dedica. Si al quitar la novedad la idea se sostiene igual, o si serviría a cualquier empresa, **no añadas ningún caso** y dilo en el informe. No uses como base el plugin DERS/DERCAS ni las conciliaciones de Finanzas: ya están en marcha. Comprueba en la fuente que la función está disponible y no se ha revertido después.
-- Es una **sugerencia**: no presentes como hecho nada que no esté en la fuente o en la tabla del paso 1. Ningún nombre de cliente, sociedad ni persona.
-- También pasa por el juez.
+1. **Ideador:** lanza un subagente independiente con la herramienta Agent y `model: "opus"`. Dile solo que lea y siga `agents/ideador.md`, y la edición (`id`, `desde`, `hasta`). No le sugieras ideas ni cuántos casos esperas. Si devuelve cero propuestas, pasa al punto 4.
+2. **Juez de casos:** lanza **otro** subagente, también con `model: "opus"`. Dile que lea y siga `agents/juez-casos.md` y pásale solo la lista `propuestas`, sin las descartadas ni ningún razonamiento. Si tu instrucción inicial trae un bloque `<contexto_privado>`, pásaselo también, entero y **solo a él**: no al ideador ni a los demás subagentes. Nada de ese bloque puede aparecer en archivos, commits, PR ni en el informe.
+3. **Aplica el veredicto** en `data/casos.json` (orden por `fecha` descendente, `actualizado` = hoy):
+   - `nuevo` aprobado → añádelo con las correcciones del juez;
+   - `reforzar` aprobado → sustituye el caso con ese `id`;
+   - `retirar` aprobado → bórralo;
+   - `rechazado` → no se toca nada.
+   Nunca cambies un caso con `validacion.conforme` distinto de `null` o `estado` distinto de `idea`.
+4. **Deja constancia** en `agents/estado/casos-evaluados.json`: por cada propuesta juzgada, añade a `ideas` `{ "fecha": "<hoy>", "edicion", "id", "accion", "titulo", "empresas", "novedadIds", "veredicto", "motivo" }`, y pon `actualizado` = hoy. Así no se vuelve a proponer lo mismo cada día.
+
+**No hay cupo de casos**: cero es un resultado normal. Si el ideador o el juez fallan, sigue con el PR de novedades sin casos y anótalo en el informe.
 
 ## 7 · Ediciones
 
@@ -115,10 +130,10 @@ Para cada ítem aprobado, comprueba que su `fecha` cae en alguna edición de `da
 
 1. Si no queda **ningún** ítem aprobado: no crees rama ni PR. Termina con el informe (paso 9).
 2. **¿Ya hay un PR del explorador abierto?** Búscalo: `gh api 'repos/almawolflab/ClaudeNews/pulls?state=open' --jq '.[] | select(.labels[].name == "explorador") | {number, head: .head.ref}'`.
-   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `casos.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
+   - **Si hay uno abierto: no abras otro.** Trabaja en su rama: `git fetch origin && git checkout -B <rama> origin/<rama> && git merge origin/main`. Si el merge da conflicto en los datos, ejecuta `node scripts/combinar.js` (une `items.json`, `casos.json`, `casos-evaluados.json`, `catalogo.json` y `editions.json` sin perder nada) y termina con `git commit --no-edit`. Si queda algún otro archivo en conflicto, no lo resuelvas: anótalo en el informe y no hagas push.
    - **Si no hay ninguno:** crea la rama `explorador/<hoy>` desde `origin/main`.
    - *Por qué:* dos PRs del explorador abiertos a la vez tocan las mismas líneas de `items.json`; al mergear uno, el otro queda en conflicto.
-3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/casos.json` según el paso 6, `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
+3. Añade los ítems a `data/items.json` → `items` (orden por `fecha` descendente) y pon `actualizado` = hoy. **No toques** HTML, CSS, JS, schemas ni otros archivos (salvo `data/casos.json` y `agents/estado/casos-evaluados.json` según el paso 6, `data/editions.json` si el paso 7 lo pide y `agents/estado/catalogo.json` según el paso 3b).
 4. Ejecuta `node scripts/validate.js --offline` (schema, duplicados, destacada, `youtubeId`). Si da errores, corrige o **quita** el ítem que los cause y repite hasta **0 errores**; no abras el PR con errores. Las URLs no se comprueban aquí porque la validación `--offline` no hace red: ya las abriste tú en el paso 3 y la Action del PR las vuelve a comprobar desde GitHub.
 5. Commit: `contenido: N novedades (<hoy>)` con un cuerpo que liste los ids.
 6. Push y PR:
@@ -137,19 +152,29 @@ Descripción del PR (en Markdown):
 ### Descartados por el juez
 - <título> — <url> — <motivo>
 
+### Casos de uso (edición <id>)
+| Acción | Caso | Empresas | Novedades en que se basa | Por qué |
+|--------|------|----------|--------------------------|---------|
+| nuevo / reforzado / retirado | … | … | … | … |
+
+**Conviene hacer:** los `avisos` del ideador, si hay.
+
+Rechazados por el juez de casos: <título> — <motivo>. Si no hay ninguno, «El ideador no propuso casos».
+
 ### Cómo revisar
 - Merge = se publica.
 - Para quitar un ítem: bórralo de `data/items.json` en esta rama antes del merge.
+- Para quitar un caso: bórralo de `data/casos.json`. No se volverá a proponer.
 - Cerrar sin merge = todo rechazado; no se volverá a proponer.
 ```
 
 ## 9 · Informe final
 
-Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 20", "búsquedas: N de 32", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
+Termina con un resumen corto: fecha, **cobertura** ("fuentes: N de 24", "búsquedas: N de 38", catálogos; y cada fuente y cada búsqueda por audiencia con su resultado: "sin novedades en la ventana", "N candidatos" o "no cargó"), candidatos, aprobados, descartados (con motivo), **casos de uso** (propuestos, aprobados, rechazados con motivo, o por qué no se lanzó el ideador), enlace al PR o "sin PR: no hubo novedades relevantes", y cualquier problema (fuente caída, `gh` no disponible…).
 
 ## Reglas que no se rompen
 
 - Español. Nada interno o confidencial. Ninguna contraseña ni secreto en archivos, commits o PR.
 - Ninguna URL ni `youtubeId` inventado.
-- Como mucho 5 ítems por día y 1 caso por semana.
+- Como mucho 5 ítems por día. Los casos de uso no tienen mínimo ni máximo.
 - **Como mucho un PR del explorador abierto a la vez** (si ya hay uno, se añade a ese). Nunca hagas push a `main` ni merge.

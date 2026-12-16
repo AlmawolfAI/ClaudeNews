@@ -80,15 +80,16 @@ Para abrir una edición nueva, añade una entrada a `ediciones` en `data/edition
 ## Pipeline de contenido
 
 ```
-Explorador (diario) ──► Juez ──► PR con JSON ──► validate-pr.yml ──► merge = aprobación ──► GitHub Pages
+Explorador (diario) ──► Juez ──► Ideador ──► Juez de casos ──► PR con JSON ──► validate-pr.yml ──► merge = aprobación ──► GitHub Pages
 ```
 
-1. **Explorador** (`agents/explorador.md`): rutina de Claude Code en la nube, **lunes a viernes a las 06:00 UTC** (07:00 en Madrid en invierno, 08:00 en verano). Busca en `agents/fuentes.json` novedades de las últimas 72 h que crucen Claude con los usos del grupo (Sagitaz ↔ Zoho, Woztell ↔ Meta/WhatsApp/ADS, Finanzas ↔ Zoho Books/Billing/Microsoft 365/Cowork, Transversal ↔ plan Teams). Máximo 5 ítems al día; los lunes, como mucho 1 caso de uso (máx. 3 por edición). Si cambia de mes, crea la edición nueva. No repite nada publicado, en un PR abierto o en un PR cerrado sin merge.
+1. **Explorador** (`agents/explorador.md`): rutina de Claude Code en la nube, **lunes a viernes a las 07:00 de Madrid**. Busca en `agents/fuentes.json` novedades de las últimas 72 h que crucen Claude con los usos del grupo (Sagitaz ↔ Zoho, Woztell ↔ Meta/WhatsApp/ADS, Finanzas ↔ Zoho Books/Billing/Microsoft 365/Cowork, Transversal ↔ plan Teams). Máximo 5 ítems al día. Si cambia de mes, crea la edición nueva. No repite nada publicado, en un PR abierto o en un PR cerrado sin merge.
 2. **Juez** (`agents/juez.md`): subagente independiente que solo ve el JSON y la fuente. Aprueba o rechaza con criterios fijos; lo rechazado se lista en el PR con el motivo.
-3. **PR:** rama `explorador/AAAA-MM-DD`, etiqueta `explorador`. Añade los ítems directamente a `data/items.json`. Si un día no hay nada relevante, no abre PR. **Como mucho hay un PR del explorador abierto:** si el de días anteriores sigue sin mergear, añade las novedades a ese mismo PR (así no chocan entre sí).
-4. **Validación:** la GitHub Action ejecuta `scripts/validate.js`.
-5. **Aprobación humana:** el merge del PR es la aprobación. Para quitar un ítem, bórralo en la rama antes del merge. **Cerrar sin merge = rechazado**: no se vuelve a proponer.
-6. **Publicación:** Pages sirve `main` y la página lee los JSON. No hay que tocar el HTML.
+3. **Ideador** (`agents/ideador.md`) y **juez de casos** (`agents/juez-casos.md`): los días que entra alguna novedad, el ideador analiza **la edición completa** junto con a qué se dedica cada empresa (`agents/empresas.md`) y propone casos de uso nuevos, refuerza los que hay o retira los que ya no valen. Su juez aprueba o rechaza. **Sin cupos**: puede no salir ninguno. Lo juzgado queda en `agents/estado/casos-evaluados.json`. Leen los archivos del repo, no la web publicada.
+4. **PR:** rama `explorador/AAAA-MM-DD`, etiqueta `explorador`. Añade los ítems directamente a `data/items.json`. Si un día no hay nada relevante, no abre PR. **Como mucho hay un PR del explorador abierto:** si el de días anteriores sigue sin mergear, añade las novedades a ese mismo PR (así no chocan entre sí).
+5. **Validación:** la GitHub Action ejecuta `scripts/validate.js`.
+6. **Aprobación humana:** el merge del PR es la aprobación. Para quitar un ítem, bórralo en la rama antes del merge. **Cerrar sin merge = rechazado**: no se vuelve a proponer.
+7. **Publicación:** Pages sirve `main` y la página lee los JSON. No hay que tocar el HTML.
 
 Para cambiar qué busca el explorador, edita `agents/fuentes.json` o `agents/explorador.md`: la rutina los lee del repo en cada ejecución.
 

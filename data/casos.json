@@ -5,9 +5,73 @@
   ],
   "casos": [
     {
-      "id": "2026-12-14-caso-prototipo-pantallas-crm-design",
-      "titulo": "Boceto navegable de las pantallas de un CRM a medida, hecho en el mismo chat donde se prepara la reunión con el cliente",
-      "resumen": "Con Claude Design dentro de Claude, la persona consultora pasa de sus notas a un boceto de las pantallas que propone (ficha, formulario, portal) sin salir de la conversación, y lo enseña al cliente antes de configurar nada en Zoho.",
+      "id": "2026-12-14-caso-campana-comentada-por-cliente",
+      "titulo": "Propuestas visuales de campaña con la marca del cliente y comentarios sobre el propio diseño",
+      "resumen": "Del briefing de una campaña salen en el mismo chat varias propuestas de anuncio con la marca del cliente. El cliente comenta encima del diseño y una persona de Woztell pide a Claude que aplique los cambios, sin pasar versiones por correo.",
+      "fecha": "2026-12-14",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-14-claude-design-integrado"
+      ],
+      "procesoActual": "Woztell diseña y planifica campañas de anuncios y trabaja con Claude Design.",
+      "implementacion": "Claude Design ya se usa desde cualquier chat: el briefing, los textos y el diseño quedan juntos. Se crea un sistema de diseño por marca (beta) y se pide una serie de anuncios en un lienzo. Se invita al cliente por correo como Commenter: necesita cuenta de Claude, no puede pedir cambios a Claude y no recibe avisos. Alguien de Woztell revisa los comentarios y pide a Claude que los aplique; si no los lee bien, se pegan en el chat. Las piezas se exportan en PNG o PDF, o se envían a Canva. La publicación sigue fuera de Claude. Por confirmar: si cada cliente acepta crear una cuenta y los tamaños de cada plataforma, que la fuente no detalla.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Inventar una marca y un briefing, crear su sistema de diseño y pedir tres propuestas de anuncio. Invitar como Commenter a alguien con una cuenta de fuera de la organización y completar una ronda de cambios.",
+      "esfuerzo": "bajo",
+      "impacto": "Rondas de revisión más cortas y cambios mejor entendidos; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "claude-design",
+        "campanas",
+        "artifacts"
+      ],
+      "validacion": {
+        "validador": "Validador de Woztell",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-14-caso-pantallas-chat-componentes-reales",
+      "titulo": "Diseñar las pantallas nuevas del chat con sus componentes reales y pasarlas a código",
+      "resumen": "Las pantallas nuevas se exploran en un lienzo con los componentes reales del producto, en tamaño móvil y escritorio. La versión elegida se programa en la misma herramienta.",
+      "fecha": "2026-12-14",
+      "empresas": [
+        "valnatir"
+      ],
+      "novedadIds": [
+        "2026-12-14-claude-design-integrado"
+      ],
+      "procesoActual": "Valnatir desarrolla y vende su propio chat seguro, una webapp responsive.",
+      "implementacion": "Claude Design ya se puede abrir desde Claude Code. /design-sync publica los componentes del repositorio como sistema de diseño (beta) y /design crea las pantallas en un lienzo que se retoca a mano. Elegida una versión, se pasa a Claude Code para llevarla al código. /design-sync es para sistemas en React y pide una sesión local y Claude Code 2.1.334 o posterior; la primera vez puede tardar horas en un repositorio grande. Los archivos se publican en claude.ai: conviene sincronizar solo la interfaz, nunca el código de cifrado. Por confirmar: si la webapp usa React; si no, se puede crear un sistema solo con colores, tipografía y normas, sin los componentes reales.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Sincronizar cinco componentes sencillos desde una rama de prueba, pedir tres variantes de una pantalla de ajustes en móvil y escritorio con textos ficticios, y programar una.",
+      "esfuerzo": "medio",
+      "impacto": "Pantallas coherentes con el producto y menos rehacer entre diseño y código; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "claude-design",
+        "claude-code",
+        "frontend"
+      ],
+      "validacion": {
+        "validador": "Validador de Valnatir",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-14-caso-prototipo-pantallas-zoho",
+      "titulo": "Prototipo de las pantallas a medida antes de construirlas en Zoho",
+      "resumen": "Antes de desarrollar una pantalla o un portal a medida, se crea en el chat un prototipo navegable. El cliente lo prueba y comenta encima, y lo acordado sirve de referencia para construir.",
       "fecha": "2026-12-14",
       "empresas": [
         "sagitaz"
@@ -15,24 +79,19 @@
       "novedadIds": [
         "2026-12-14-claude-design-integrado"
       ],
-      "procesoActual": "Sagitaz implanta Zoho CRM y construye CRM y ERP a medida para sus clientes. Por confirmar con Sagitaz: si hoy se enseña al cliente algún boceto de las pantallas antes de configurarlas.",
-      "implementacion": "La persona consultora abre un chat con sus notas (sin datos del cliente), describe quién usará la pantalla y para qué, y pide a Claude un diseño en lienzo completo con dos alternativas. Las ajusta en la misma conversación y las enseña compartiendo pantalla en la videollamada; los cambios que pide el cliente se hacen en el momento. El boceto es una referencia visual: no configura Zoho, y hay que comprobar que lo dibujado se puede hacer en Zoho antes de enseñarlo. Claude Design está en todos los planes y no necesita conectores.",
+      "procesoActual": "Sagitaz implanta CRM y ERP de Zoho y los construye a medida para cada cliente, con herramientas como Zoho CRM y Catalyst.",
+      "implementacion": "Con Claude Design dentro de Claude se pide el prototipo desde el chat donde están los requisitos, o desde Claude Code con /design. Solo compensa en pantallas a medida: las estándar del CRM se enseñan antes en el propio Zoho. Un sistema de diseño (beta) con aspecto parecido a Zoho ayuda a no prometer lo que la plataforma no permite. El cliente entra invitado por correo como Commenter (necesita cuenta de Claude) y el consultor traslada sus comentarios a Claude. Lo aprobado se pasa a Claude Code para la interfaz en Catalyst. No sustituye a los documentos de requisitos. Por confirmar: cómo se validan hoy las pantallas con el cliente.",
       "conectores": [],
-      "referencia": {
-        "empresa": "Tribe AI",
-        "descripcion": "Empresa que crea productos de IA para otras compañías: en una visita de dos días a un cliente dedicó el primero a los requisitos y por la noche construyó con Claude un prototipo funcional de lo que el cliente había descrito.",
-        "url": "https://claude.com/customers/tribe-ai"
-      },
-      "primerPaso": "Con un cliente ficticio, pedir a Claude la ficha de cliente y el formulario de alta de un CRM, y revisar con dos personas consultoras si el boceto se entiende y si se podría configurar en Zoho.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: el cliente corrige sobre algo que ve y llegan menos cambios después de configurar; por validar.",
+      "referencia": null,
+      "primerPaso": "Con una empresa ficticia, crear el prototipo de un portal de clientes a medida con dos pantallas. Pedir a dos personas del equipo que hagan de cliente, comenten encima y revisen qué partes se pueden construir de verdad en Catalyst.",
+      "esfuerzo": "medio",
+      "impacto": "Malentendidos sobre las pantallas detectados antes de construir; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
         "claude-design",
         "prototipos",
-        "zoho-crm",
-        "consultoria"
+        "zoho"
       ],
       "validacion": {
         "validador": "Validador de Sagitaz",
@@ -42,165 +101,9 @@
       }
     },
     {
-      "id": "2026-12-14-caso-pantallas-mensajeria-segura-design",
-      "titulo": "Diseñar desde Claude Code las pantallas de seguridad del chat de Valnatir, en móvil, tableta y escritorio, antes de programarlas",
-      "resumen": "Con Claude Design disponible dentro de Claude Code, Valnatir compara versiones de las pantallas donde la persona usuaria decide sobre su seguridad (por ejemplo, comprobar un contacto) en varios tamaños, y pasa la elegida a código en la misma herramienta.",
-      "fecha": "2026-12-14",
-      "empresas": [
-        "valnatir"
-      ],
-      "novedadIds": [
-        "2026-12-14-claude-design-integrado"
-      ],
-      "procesoActual": "Valnatir está desarrollando un chat seguro con cifrado resistente a computación cuántica, en forma de webapp responsive: la misma pantalla tiene que quedar clara en un móvil y en un escritorio. Por confirmar con Valnatir: cómo diseña y prueba hoy sus pantallas.",
-      "implementacion": "Desde una sesión de Claude Code, el equipo pide tres versiones de una pantalla (por ejemplo, comprobar la identidad de un contacto), con sus textos y errores, en ancho de móvil, tableta y escritorio. Las prueba con personas ajenas al equipo, elige una y pide a Claude Code que la programe siguiendo el diseño. Después se comprueba en varios navegadores y tamaños que ningún aviso se corta ni queda oculto. Claude trabaja solo sobre la interfaz: el cifrado queda fuera y una persona revisa cada cambio. Claude Design está en todos los planes; no necesita conectores.",
-      "conectores": [],
-      "referencia": {
-        "empresa": "Juno",
-        "descripcion": "Equipo de dos personas que empezó la interfaz de su app en Claude Design con una guía de tipografías, estructura y colores: Claude propone unos diez diseños, eligen uno, lo afinan a mano y usan Claude Code para probar y corregir la app.",
-        "url": "https://claude.com/customers/juno"
-      },
-      "primerPaso": "Elegir una sola pantalla, describirla sin detalles internos, pedir tres versiones en móvil y escritorio y enseñarlas a cinco personas que no la conozcan para ver cuál entienden mejor en cada tamaño.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: avisos de seguridad que se entienden en cualquier dispositivo y menos rediseños con la pantalla ya programada; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "claude-design",
-        "claude-code",
-        "webapp",
-        "responsive",
-        "mensajeria-segura"
-      ],
-      "validacion": {
-        "validador": "Validador de Valnatir",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-12-09-caso-explore-herramientas-grupo",
-      "titulo": "Catálogo de herramientas internas en Explore: artefactos que Sagitaz y Finanzas publican y reutilizan",
-      "resumen": "Que las personas de Sagitaz y Finanzas publiquen en Explore, con «Show on Explore», artefactos útiles para sus compañeros (checklists, calculadoras, plantillas) sin datos confidenciales, para que el resto los copie con «Make your own» en lugar de rehacerlos.",
-      "fecha": "2026-12-09",
-      "empresas": [
-        "sagitaz",
-        "finanzas"
-      ],
-      "novedadIds": [
-        "2026-12-09-explore-artefactos-beta",
-        "2026-11-24-artifacts-como-apps"
-      ],
-      "procesoActual": "En Sagitaz, varias personas consultoras implantan Zoho CRM en proyectos parecidos entre sí; Finanzas prepara hojas y cálculos de apoyo para la contabilidad del grupo. Lo que alguien construye con Claude se queda en su conversación si no lo comparte.",
-      "implementacion": "Explore (beta, activado por defecto en Team) muestra los artefactos compartidos con la empresa que mantienen «Show on Explore». Sagitaz publica, por ejemplo, una checklist de puesta en marcha de un CRM; Finanzas, una calculadora sencilla de apoyo contable. Cada persona usa el original o crea su copia privada y la adapta. Los más usados se pueden instalar como app en el ordenador (beta). Regla: nada de datos de clientes ni contables, porque la copia puede incluir archivos y datos guardados del original. Requiere el plan Team.",
-      "conectores": [],
-      "referencia": {
-        "empresa": "Klaviyo",
-        "descripcion": "Los equipos de Klaviyo han creado miles de artefactos (paneles, calculadoras internas, guías) y usan Explore para encontrar las herramientas de otros equipos y crear sus propias versiones.",
-        "url": "https://claude.com/blog/explore-artifacts"
-      },
-      "primerPaso": "Publicar en Explore una checklist de Sagitaz y una calculadora de Finanzas, ambas sin datos reales, pedir a dos personas que hagan su copia y recoger en una semana qué les ha servido.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: menos trabajo repetido entre personas consultoras y entre empresas; por validar según cuántas copias se hagan.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "explore",
-        "artefactos",
-        "plan-team",
-        "reutilizacion"
-      ],
-      "validacion": {
-        "validador": "Sponsor",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-12-09-caso-agente-facturas-vencidas",
-      "titulo": "Agente que sigue cada factura vencida de principio a fin y deja preparado el recordatorio para que Finanzas lo envíe",
-      "resumen": "Siguiendo el patrón del webinar de Rogo (disparador, estado, herramientas e intervención humana), un agente en Cowork detecta las facturas que vencen, recuerda en qué punto está cada una y prepara el siguiente aviso; una persona decide si se envía.",
-      "fecha": "2026-12-09",
-      "empresas": [
-        "finanzas"
-      ],
-      "novedadIds": [
-        "2026-12-09-webinar-agentes-finanzas-rogo",
-        "2026-12-07-guia-agentes-de-idea-a-produccion"
-      ],
-      "procesoActual": "Finanzas lleva la contabilidad del grupo con Zoho Books y Zoho Billing. Por confirmar con Finanzas: quién revisa hoy las facturas vencidas, cada cuánto y cómo se reclaman.",
-      "implementacion": "Disparador: una tarea programada diaria de Cowork busca facturas vencidas con el conector de Zoho (activo); solo ve la cuenta conectada; falta confirmar Billing. Estado: una hoja anota por factura el último aviso, la respuesta y el siguiente paso, para que el agente siga donde lo dejó y no repita avisos. Herramientas: lee la factura y redacta el recordatorio según su antigüedad. Intervención humana: tarea en modo Manual y escritura de Zoho bloqueada; Finanzas revisa la lista y decide. Como pide la guía de Anthropic, antes se fijan los errores inaceptables (reclamar algo ya pagado) y se prueba en paralelo al proceso actual.",
-      "conectores": [
-        "zoho"
-      ],
-      "referencia": {
-        "empresa": "ABC Legal",
-        "descripcion": "Su equipo de finanzas tiene un agente que lee el correo con el aviso de pago de un cliente, prepara el fichero para aplicarlo en su contabilidad y lo importa solo después de que una persona lo aprueba con un clic.",
-        "url": "https://claude.com/resources/articles/how-abc-legal-turned-every-employee-into-a-builder-with-claude-managed-agents"
-      },
-      "primerPaso": "Con una lista ficticia de diez facturas en distintas situaciones (vencida, pagada, en disputa), ejecutar la tarea tres días seguidos cambiando algún dato y comprobar si recuerda el estado y no reclama lo que no debe.",
-      "esfuerzo": "medio",
-      "impacto": "Hipótesis: ninguna factura vencida se queda sin seguimiento y Finanzas dedica su tiempo a decidir; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "agentes",
-        "cowork",
-        "tareas-programadas",
-        "zoho-books",
-        "facturas"
-      ],
-      "validacion": {
-        "validador": "Validador de Finanzas",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-12-08-caso-tareas-cifrado-claude-code",
-      "titulo": "Qué tareas de cifrado encargar a Claude en el chat seguro de Valnatir y cuáles dejar fuera tras las nuevas salvaguardas",
-      "resumen": "Valnatir reparte su trabajo de cifrado en tres grupos (encargar a Claude, encargar sabiendo que puede bloquearse y no encargar) y empieza por lo que la novedad no pretende restringir: integrar cifrado en la webapp y buscar fallos en ese código.",
-      "fecha": "2026-12-08",
-      "empresas": [
-        "valnatir"
-      ],
-      "novedadIds": [
-        "2026-12-08-salvaguardas-criptoanalisis"
-      ],
-      "procesoActual": "Valnatir está desarrollando un chat seguro con cifrado resistente a computación cuántica, en forma de webapp responsive. Por confirmar con Valnatir: si se apoya en cifrado ya estandarizado o también diseña partes propias, y si usa Claude en ese código.",
-      "implementacion": "El responsable técnico deja la lista en las instrucciones del repositorio que lee Claude Code. Encargar: añadir cifrado a la app, buscar fallos en ese código y corregir cifrados obsoletos o semillas aleatorias débiles. Puede bloquearse: diseñar criptografía nueva o la matemática relacionada. No encargar: buscar formas nuevas de romper cifrado de uso amplio, incluidos sus sustitutos post-cuánticos, ni de atacar el diseño de protocolos de comunicación segura. Si se bloquea una tarea permitida, se anota, se reporta con /feedback y la hace una persona. Claude no sustituye la revisión de una persona experta en criptografía. Sin conectores.",
-      "conectores": [],
-      "referencia": {
-        "empresa": "TrueNAS",
-        "descripcion": "En un cambio del código de cifrado de su software de código abierto, la revisión de código de Claude detectó un fallo que ya existía al lado: un error de tipos que borraba sin avisar la caché de claves en cada sincronización.",
-        "url": "https://claude.com/resources/articles/code-review"
-      },
-      "primerPaso": "En un repositorio de prueba, sin código del producto, integrar una librería de cifrado pública, introducir tres fallos conocidos (por ejemplo, una semilla débil) y pedir a Claude Code que los encuentre; anotar cuáles detecta y si algo se bloquea.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: el equipo aprovecha Claude para encontrar fallos de cifrado y no se topa con bloqueos a mitad de una tarea; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "claude-code",
-        "criptografia",
-        "revision-de-codigo",
-        "seguridad",
-        "webapp"
-      ],
-      "validacion": {
-        "validador": "Validador de Valnatir",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-12-07-caso-metodo-agentes-chatbots-whatsapp",
-      "titulo": "Aplicar el método de Anthropic «de la idea a producción» a los chatbots de WhatsApp que Woztell entrega",
-      "resumen": "Woztell adapta la guía de Anthropic (priorizar el caso, construir con evals, probar en modo sombra, aprobar el lanzamiento y mantener) como plantilla de sus proyectos cerrados de chatbots sobre la API de WhatsApp Business, con un conjunto de conversaciones de prueba por proyecto.",
+      "id": "2026-12-07-caso-banco-pruebas-chatbots",
+      "titulo": "Banco de pruebas para chatbots de WhatsApp antes de ponerlos en marcha",
+      "resumen": "Antes de publicar un chatbot, se acuerdan con el cliente los criterios y los errores graves. Claude simula conversaciones, puntúa las respuestas y señala los fallos. Después, el bot se prueba en paralelo sin contestar a nadie.",
       "fecha": "2026-12-07",
       "empresas": [
         "woztell"
@@ -208,25 +111,23 @@
       "novedadIds": [
         "2026-12-07-guia-agentes-de-idea-a-produccion"
       ],
-      "procesoActual": "Woztell vende proyectos o paquetes cerrados de chatbots y automatizaciones de atención y ventas sobre la API oficial de WhatsApp Business de Meta. Por confirmar con Woztell: cómo se prueba y se da por listo cada bot.",
-      "implementacion": "Una skill de Claude que convierte las cinco fases de la guía en la plantilla del proyecto: ficha del caso de uso, criterios de aceptación y un conjunto de conversaciones de prueba (preguntas frecuentes, casos límite, paso a un agente humano). Con Claude Code se automatiza la ejecución de esas pruebas contra el bot en un número de pruebas de la API de WhatsApp y se resume qué falla. Antes del lanzamiento, el bot responde en modo sombra y el equipo compara. No usa el conector de WhatsApp en Claude (no activo). Solo necesita Claude Code; no requiere Cowork ni el plan Team.",
+      "procesoActual": "Woztell crea chatbots y soluciones de atención y venta por WhatsApp para sus clientes, en proyectos o paquetes cerrados.",
+      "implementacion": "La guía de Anthropic da el método: criterios fijados antes de construir, casos con su respuesta correcta, corrección de fallos por grupos y modo sombra. Una skill lo convertiría en plantilla: Claude genera conversaciones, las pasa por el bot en pruebas y puntúa con la rúbrica acordada. En modo sombra, el bot propone la respuesta y contesta una persona. Compensa en bots que redactan con IA; en los de menú fijo bastan pruebas normales. La guía desaconseja depender de datos inventados tras el prototipo: harían falta casos reales anonimizados y con permiso del cliente. Por confirmar: cómo se conecta Claude al entorno de pruebas del bot y qué pruebas se hacen hoy.",
       "conectores": [],
       "referencia": {
-        "empresa": "Vambe",
-        "descripcion": "Startup chilena que automatiza conversaciones de venta y cualificación de leads dentro de WhatsApp e Instagram con agentes basados en Claude, usados por concesionarios, clínicas, comercios y colegios.",
-        "url": "https://claude.com/customers/vambe"
+        "empresa": "Sendbird",
+        "descripcion": "Su equipo creó con Claude Code una herramienta que genera conversaciones a partir de un perfil y un escenario, y valida con ella el agente de cada cliente antes de producción.",
+        "url": "https://claude.com/customers/sendbird"
       },
-      "primerPaso": "Tomar un chatbot ya entregado, escribir con Claude unas decenas de conversaciones de prueba con datos ficticios y pasarlas contra el número de pruebas para ver qué detecta.",
+      "primerPaso": "Con un chatbot de demostración y un negocio ficticio, escribir veinte conversaciones con su respuesta esperada y tres errores graves. Pasar las respuestas a Claude para que las puntúe y comparar con la nota de una persona.",
       "esfuerzo": "medio",
-      "impacto": "Hipótesis: menos sorpresas tras el lanzamiento y entregas más homogéneas entre proyectos; por validar en un proyecto real.",
+      "impacto": "Fallos detectados antes de llegar al usuario final y una entrega con criterios acordados; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
         "agentes",
-        "evals",
-        "whatsapp-business",
-        "skills",
-        "claude-code"
+        "evaluacion",
+        "whatsapp"
       ],
       "validacion": {
         "validador": "Validador de Woztell",
@@ -236,33 +137,33 @@
       }
     },
     {
-      "id": "2026-12-04-caso-modelo-esfuerzo-woztell",
-      "titulo": "Tabla de modelo y esfuerzo por tarea para aprovechar el uso de Claude en Woztell",
-      "resumen": "Woztell fija, con el tutorial de Claude Academy, qué modelo y qué nivel de esfuerzo usa en cada tarea (campañas, propuestas de paquetes cerrados, pruebas de chatbots), para mantener la calidad donde importa sin gastar el uso de más.",
-      "fecha": "2026-12-04",
+      "id": "2026-11-30-caso-mejora-continua-chatbots",
+      "titulo": "Revisar las conversaciones de un chatbot para encontrar qué no sabe responder",
+      "resumen": "Woztell sube a un proyecto de Claude las conversaciones anonimizadas de un chatbot. Un hilo busca dónde se atasca la gente, otro redacta respuestas nuevas y otro prepara el informe de mejoras para el cliente.",
+      "fecha": "2026-11-30",
       "empresas": [
         "woztell"
       ],
       "novedadIds": [
-        "2026-12-04-tutorial-elegir-modelo"
+        "2026-11-30-proyectos-beta-team"
       ],
-      "procesoActual": "Woztell diseña campañas de anuncios apoyándose en IA (con Claude Design) y vende proyectos o paquetes cerrados de chatbots y automatizaciones sobre la API de WhatsApp Business. Por confirmar con Woztell: cómo elige hoy el modelo y el esfuerzo.",
-      "implementacion": "Siguiendo el tutorial: empezar con Opus, bajar primero el esfuerzo para ahorrar uso, pasar a Sonnet si Opus sobra y probar Fable solo si Opus no llega ni subiendo el esfuerzo, cambiando un ajuste cada vez. Woztell deja en las instrucciones de un proyecto de Claude una tabla por tarea: copys y planes de campaña, texto de propuestas de paquetes, conversaciones de prueba de chatbots con Claude Code. La tabla se revisa cuando cambia un modelo. Sin conectores.",
+      "procesoActual": "Woztell crea chatbots y soluciones de atención y venta por WhatsApp. Si revisa las conversaciones después de la entrega, y con qué frecuencia, está por confirmar.",
+      "implementacion": "En los proyectos nuevos (beta) se suben los archivos y se hace el encargo en el chat principal, que lo reparte en hilos: primero el que busca los atascos y, con su resultado, los de respuestas e informe. El anuncio pone un ejemplo similar: subir una exportación de tickets y pedir los 10 errores de integración más comunes, que quedan en el proyecto para los hilos siguientes. Con un proyecto por chatbot, cada revisión parte de lo decidido en la anterior. Límites: un propietario debe activarlo, es de una sola persona y gasta más uso que un chat. Antes de subir nada hay que quitar los datos personales y tener el permiso del cliente. Por confirmar: en qué formato se exportan las conversaciones.",
       "conectores": [],
       "referencia": {
-        "empresa": "ChatPlace",
-        "descripcion": "Plataforma para creadores que automatiza contenido y conversaciones de Instagram con Claude en una arquitectura por niveles: Sonnet para la experiencia principal, Haiku para enrutar intenciones y subagentes y Opus para el razonamiento más complejo.",
-        "url": "https://claude.com/customers/chatplace"
+        "empresa": "Chatbase",
+        "descripcion": "Su plataforma de atención con Claude, también en WhatsApp, permite detectar problemas que se repiten y llegar a los tickets relacionados para entender la causa.",
+        "url": "https://claude.com/customers/chatbase"
       },
-      "primerPaso": "Hacer la misma tarea (los copys de una campaña ya cerrada, con datos anonimizados) con Opus en esfuerzo bajo y alto y con Sonnet, y comparar resultado y uso consumido para rellenar la primera fila de la tabla.",
+      "primerPaso": "Generar 100 conversaciones ficticias con cinco fallos puestos a propósito, pedir al proyecto las causas más repetidas y las respuestas propuestas, y comprobar cuántos fallos encuentra.",
       "esfuerzo": "bajo",
-      "impacto": "Hipótesis: el uso disponible de Claude llega para más tareas sin perder calidad en las piezas de campaña; por validar.",
+      "impacto": "Chatbots que mejoran tras la entrega y una base para ofrecer mantenimiento; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
-        "modelos",
-        "esfuerzo",
-        "campanas-anuncios"
+        "proyectos",
+        "chatbots",
+        "atencion"
       ],
       "validacion": {
         "validador": "Validador de Woztell",
@@ -272,80 +173,34 @@
       }
     },
     {
-      "id": "2026-11-24-caso-politica-conectores-mcp",
-      "titulo": "Lista única de conectores y servidores MCP permitidos para Sagitaz y Finanzas, aplicada también en Chat y Cowork",
-      "resumen": "Definir qué conectores y qué servidores MCP locales se pueden usar, y aplicarlo con allowedMcpServers y deniedMcpServers, que pueden regir también en Chat y Cowork con desktopMcpServersListScope en all; decidir además si se habilitan las skills publicadas por servidores MCP.",
-      "fecha": "2026-11-24",
-      "empresas": [
-        "sagitaz",
-        "finanzas"
-      ],
-      "novedadIds": [
-        "2026-11-17-desktop-v6-6395-0",
-        "2026-11-24-skills-sobre-mcp"
-      ],
-      "procesoActual": "Sagitaz trabaja con los CRM de sus clientes y Finanzas con la contabilidad del grupo, ambos con datos delicados. El único conector activo es Zoho. Por confirmar: si existe ya una lista común de qué servidores MCP locales puede añadir cada persona en su equipo.",
-      "implementacion": "El propietario de la organización de Claude redacta la lista: conectores remotos permitidos (hoy, Zoho), que se gestionan en Connectors, y servidores MCP locales permitidos, si los hay; el resto, denegados. Los locales se aplican con allowedMcpServers y deniedMcpServers en los ajustes gestionados de cada equipo, con desktopMcpServersListScope en all; en macOS, los ajustes de usuario se ignoran si existen los de máquina, así que hay que moverlos antes. Decide también si habilita las skills sobre MCP (beta) y comprueba si se pueden limitar a servidores aprobados. Requiere el plan Team.",
-      "conectores": [
-        "zoho"
-      ],
-      "referencia": {
-        "empresa": "Ramp",
-        "descripcion": "Ramp y Webflow, entre otras, despliegan la autorización gestionada de conectores MCP: el administrador elige qué conectores se habilitan para la organización y los empleados acceden según sus grupos.",
-        "url": "https://claude.com/blog/enterprise-managed-auth"
-      },
-      "primerPaso": "Redactar la lista y probar los ajustes en dos equipos (una persona de Sagitaz y otra de Finanzas) durante una semana: comprobar que Zoho sigue funcionando y que un servidor no aprobado queda bloqueado.",
-      "esfuerzo": "medio",
-      "impacto": "Hipótesis: menos riesgo de conectar datos de clientes o contables a servidores no revisados y una configuración igual en todo el grupo.",
-      "estado": "idea",
-      "origen": "ideador-v1",
-      "tags": [
-        "administracion",
-        "mcp",
-        "claude-desktop",
-        "gobernanza",
-        "conectores",
-        "plan-team"
-      ],
-      "validacion": {
-        "validador": "Sponsor",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-11-24-caso-crm-cliente-mcp-con-skills",
-      "titulo": "Entregar el CRM a medida con su propio manual para Claude: un servidor MCP con skills que explican cómo trabaja ese cliente",
-      "resumen": "Para clientes que ya usan Claude, Sagitaz añade a la implantación un servidor MCP con las herramientas del CRM y unas skills que explican sus módulos, etapas y reglas; antes de un cambio delicado, el servidor pide confirmación.",
-      "fecha": "2026-11-24",
+      "id": "2026-11-30-caso-migracion-hilos-por-modulo",
+      "titulo": "Preparar una migración a Zoho con un hilo de Claude por módulo",
+      "resumen": "El consultor sube las exportaciones del sistema antiguo a un proyecto de Claude. Cada hilo prepara un módulo (cuentas, contactos, productos…) y propone el mapeo de campos en una hoja que el cliente revisa.",
+      "fecha": "2026-11-30",
       "empresas": [
         "sagitaz"
       ],
       "novedadIds": [
-        "2026-11-24-skills-sobre-mcp"
+        "2026-11-30-proyectos-beta-team"
       ],
-      "procesoActual": "Sagitaz implanta Zoho CRM a medida, lo integra con otros sistemas y forma a los equipos de sus clientes. Cada CRM queda distinto: un asistente de IA conectado a él ve los campos, pero no sabe cómo los usa esa empresa.",
-      "implementacion": "Sagitaz prepara un servidor MCP propio con pocas herramientas (consultar, crear y actualizar registros) y dos o tres skills: qué significa cada etapa, cómo se da de alta una oportunidad, qué no se toca. Al actualizar el servidor se actualizan las skills, sin que el cliente instale nada. Con elicitation, el servidor pide confirmación antes de borrar o cambiar datos en bloque. Requiere un conector propio, hoy no activo, que el cliente use Claude y, en el plan Team, que un administrador habilite las skills sobre MCP (beta). Por confirmar: quién lo desarrolla, dónde se aloja (p. ej., Catalyst) y si la confirmación previa (elicitation) ya está disponible.",
+      "procesoActual": "Sagitaz migra a Zoho los datos de los sistemas anteriores de sus clientes. Eso obliga a decidir a qué campo va cada dato y a detectar duplicados y errores. Cómo se reparte hoy ese trabajo está por confirmar.",
+      "implementacion": "En los proyectos nuevos (beta), el chat principal reparte el trabajo en hilos que parten de las mismas instrucciones. Los hilos en la nube leen la memoria al empezar: por eso se cierra primero el módulo de cuentas y sus reglas llegan a los demás, ya en paralelo. Los hilos leen los archivos subidos y, con el conector de Zoho CRM, los módulos y campos de destino. Cada uno entrega su mapeo y sus dudas en un archivo, que se reúnen en una hoja para el cliente. La carga final la hace y la valida el consultor. Límites: un propietario debe activar los proyectos, no se comparten con otros miembros (lo lleva una persona) y gastan más uso que un chat. Con datos reales, hace falta permiso del cliente.",
       "conectores": [
-        "mcp-propio"
+        "zoho"
       ],
       "referencia": {
-        "empresa": "Shopify",
-        "descripcion": "Publica skills junto a las herramientas de su servidor MCP para que Claude ayude a cada comercio a diseñar y actualizar su tienda online de principio a fin.",
-        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+        "empresa": "Caylent",
+        "descripcion": "Consultora de nube que usa cientos de instancias de Claude en paralelo para migrar bases de datos de sus clientes.",
+        "url": "https://claude.com/customers/caylent"
       },
-      "primerPaso": "En un CRM de pruebas con datos ficticios, publicar una sola skill («cómo se registra una oportunidad aquí») y comparar cómo responde Claude a cinco peticiones habituales con ella y sin ella.",
-      "esfuerzo": "alto",
-      "impacto": "Hipótesis: un servicio nuevo para clientes que usan Claude y menos dudas de uso tras la implantación; por validar.",
+      "primerPaso": "Con tres archivos CSV ficticios (cuentas, contactos y productos, con duplicados puestos a propósito) y un CRM de pruebas, pedir el mapeo por módulo y revisar cuántos errores detecta.",
+      "esfuerzo": "medio",
+      "impacto": "Mapeos más rápidos y coherentes entre módulos, con las dudas reunidas para el cliente; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
-        "mcp",
-        "skills",
-        "zoho-crm",
-        "integraciones",
-        "formacion"
+        "proyectos",
+        "migracion"
       ],
       "validacion": {
         "validador": "Validador de Sagitaz",
@@ -355,9 +210,47 @@
       }
     },
     {
-      "id": "2026-11-23-caso-claude-code-guardarrailes-mensajeria-segura",
-      "titulo": "Claude Code con guardarraíles para desarrollar la webapp de chat seguro de Valnatir",
-      "resumen": "Aplicar la guía de Anthropic para proteger agentes de programación (permisos, hooks, sandbox, salidas de red y servidores MCP permitidos) al desarrollo de un chat web con cifrado post-cuántico, donde un error con las claves o una dependencia insegura tiene consecuencias.",
+      "id": "2026-11-24-caso-mcp-whatsapp-clientes",
+      "titulo": "Servidor MCP de Woztell para que sus clientes gestionen WhatsApp desde Claude",
+      "resumen": "Woztell ofrece a sus clientes un conector propio con skills de buenas prácticas: redactar plantillas, preparar un envío o revisar una automatización. Antes de enviar nada, el servidor pide confirmación.",
+      "fecha": "2026-11-24",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-11-24-skills-sobre-mcp"
+      ],
+      "procesoActual": "Woztell es proveedor oficial de la API de WhatsApp Business y vende chatbots, automatizaciones y soluciones de atención y venta, en proyectos o paquetes cerrados. No consta que tenga hoy un conector para Claude.",
+      "implementacion": "El servidor expone acciones sobre la API de WhatsApp. Con Skills over MCP (beta) añade skills, por ejemplo cómo escribir una plantilla, que se actualizan sin que el cliente instale nada. Con elicitation, se detiene y muestra destinatarios y coste antes de un envío; con tasks, un envío largo sigue en segundo plano. En Team, un administrador debe activar las skills; en Enterprise aún no están, y tasks y elicitation se están desplegando. El MCP oficial de Meta es para desarrollo y pruebas, no para envíos a escala, y otros proveedores, como Wati, ya tienen el suyo: el valor estaría en las skills y la confirmación. Por confirmar: alojamiento, permisos y demanda. El conector hoy no está activo.",
+      "conectores": [
+        "woztell"
+      ],
+      "referencia": {
+        "empresa": "Shopify",
+        "descripcion": "Publica skills en su servidor MCP para que Claude ayude a diseñar y actualizar la tienda de un comerciante de principio a fin.",
+        "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+      },
+      "primerPaso": "Con un número de prueba y contactos ficticios, montar un servidor con una herramienta de plantillas, una skill de redacción y una confirmación previa al envío. Enseñarlo a dos personas del equipo.",
+      "esfuerzo": "alto",
+      "impacto": "Un producto nuevo para los clientes de Woztell que ya usan Claude, con control antes de cada envío; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "mcp",
+        "whatsapp",
+        "producto"
+      ],
+      "validacion": {
+        "validador": "Validador de Woztell",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-11-23-caso-claude-code-blindado",
+      "titulo": "Blindar Claude Code para desarrollar el chat sin exponer claves ni secretos",
+      "resumen": "Valnatir convierte la guía oficial de seguridad en una configuración propia: Claude Code trabaja aislado, no puede leer claves, solo se conecta a sitios aprobados y pide permiso en lo irreversible.",
       "fecha": "2026-11-23",
       "empresas": [
         "valnatir"
@@ -365,25 +258,23 @@
       "novedadIds": [
         "2026-11-23-guia-seguridad-agentes-codigo"
       ],
-      "procesoActual": "Valnatir está desarrollando su propio producto de chat seguro con cifrado resistente a computación cuántica: una webapp responsive que se usa desde el navegador en cualquier dispositivo. Por confirmar con Valnatir: cómo revisa y prueba hoy el código y si ya usa Claude Code.",
-      "implementacion": "El responsable técnico define reglas que prohíben leer claves y credenciales, hooks que bloquean commits con secretos y un sandbox con pocas salidas de red. Como una webapp suele apoyarse en paquetes de terceros, las dependencias se fijan por versión. Todo cambio en ellas o en el cifrado pasa por una revisión de seguridad y lo aprueba una persona. allowedMcpServers y deniedMcpServers, con desktopMcpServersListScope en all, limitan también los MCP locales en Chat y Cowork.",
+      "procesoActual": "Valnatir desarrolla un chat con cifrado resistente a computación cuántica y tiene conocimiento técnico para securizar sistemas. Una clave filtrada afectaría a la confianza en el producto. Cómo tiene configurado hoy Claude Code está por confirmar.",
+      "implementacion": "La guía separa controles de juicio y límites fijos. Con ella se prepara una configuración común: sandbox obligatorio, reglas que deniegan leer las rutas de claves, lista cerrada de dominios (con regla aparte para WebFetch, que la lista no cubre) y hooks que bloquean confirmar secretos, también si el hook falla. Piden aprobación humana los cambios en producción y la rotación de credenciales. Después se ataca a propósito: instrucciones ocultas en una dependencia o una web para ver si algo sale. Límites: el sandbox funciona en macOS, Linux y WSL2, no en Windows nativo; SSO, RBAC y la API de auditoría que cita la guía son solo de Enterprise y quedan fuera. Ningún control lo evita todo.",
       "conectores": [],
       "referencia": {
-        "empresa": "Pictet",
-        "descripcion": "Gestora suiza de patrimonios y activos que desplegó Claude y Claude Code tras trabajar con sus equipos de riesgos, seguridad de la información y protección de datos, con límites claros sobre dónde se guardan los datos.",
-        "url": "https://claude.com/customers/pictet"
+        "empresa": "Stripe",
+        "descripcion": "Ejecuta Claude Code en máquinas virtuales aisladas y desechables, una por tarea, sin acceso a datos ni servicios de producción.",
+        "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents"
       },
-      "primerPaso": "Durante una semana, probar las reglas y dos o tres hooks en una webapp de prueba con claves falsas: pedir a Claude Code que las lea, las suba o añada un paquete no aprobado, y anotar qué se bloquea y qué se escapa.",
+      "primerPaso": "En un repositorio de prueba con claves falsas, aplicar la configuración y lanzar cinco intentos de fuga (leer la clave, enviarla fuera, confirmarla en Git…). Anotar cuáles se bloquean y cuáles no.",
       "esfuerzo": "medio",
-      "impacto": "Hipótesis: usar Claude Code en un producto de seguridad con límites fijos, sin depender solo del criterio del modelo; por validar.",
+      "impacto": "Menor riesgo de filtrar claves al programar con agentes; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
         "claude-code",
         "seguridad",
-        "hooks",
-        "sandbox",
-        "webapp"
+        "secretos"
       ],
       "validacion": {
         "validador": "Validador de Valnatir",
@@ -393,73 +284,66 @@
       }
     },
     {
-      "id": "2026-11-10-caso-plan-campanas-sheets-design-woztell",
-      "titulo": "Plan de cada campaña en Claude Sheets y pizarra del recorrido del cliente, como base de las piezas que Woztell crea en Claude Design",
-      "resumen": "Woztell ordena cada campaña de anuncios en un proyecto de Claude: el plan de medios en Claude Sheets y el recorrido del cliente desde el anuncio en una pizarra; de cada fila del plan sale el encargo que ya hace en Claude Design.",
-      "fecha": "2026-11-10",
+      "id": "2026-11-23-caso-revision-codigo-cifrado",
+      "titulo": "Revisión automática del chat seguro, con personas obligatorias en el código de cifrado",
+      "resumen": "Claude revisa cada cambio del chat y ayuda a corregirlo. Una política escrita en el repositorio exige siempre a dos personas si se toca el cifrado, las claves o el acceso, y pide menos en textos o estilos.",
+      "fecha": "2026-11-23",
       "empresas": [
-        "woztell"
+        "valnatir"
       ],
       "novedadIds": [
-        "2026-11-10-sheets-whiteboards-data"
+        "2026-11-23-claude-ship"
       ],
-      "procesoActual": "Woztell diseña y planifica sus campañas de anuncios apoyándose en IA y ya usa Claude Design para crearlas. Por confirmar con Woztell: cómo ordena hoy el plan de cada campaña (piezas, canales, fechas, mensajes).",
-      "implementacion": "Un proyecto de Claude con las instrucciones del equipo (formato del brief, tono por tipo de cliente, criterios de un buen anuncio). Claude Sheets (beta, en los planes de pago) reúne el plan (pieza, canal, fechas, mensaje) y se exporta a .xlsx; una pizarra resume el recorrido del cliente desde el anuncio. Cada fila del plan se convierte en el encargo para Claude Design. Sin conectores.",
-      "conectores": [],
+      "procesoActual": "Valnatir desarrolla y vende su propio chat seguro con cifrado resistente a computación cuántica, una webapp. Cómo revisa y aprueba hoy los cambios de código, y si lo aloja en GitHub, está por confirmar.",
+      "implementacion": "Code Review analiza cada pull request. PR Steward (beta) trabaja en fallos de pruebas y comentarios, sin aprobar ni fusionar. Claude Approvals (beta) lee la política del repositorio, que fija por carpeta cuántas personas aprueban y dónde puede aprobar Claude: en cifrado, nunca. La política debe excluir al autor, que si no cuenta como persona, y nombrar Code Review para que siga siendo automático. Se empieza en modo observación, que no bloquea pero se factura; después se hace obligatoria en GitHub. Requisitos: repositorio en GitHub (conexión hoy no activa), un administrador y créditos de uso. Hay límites de gasto para Code Review y PR Steward. No sustituye una auditoría criptográfica.",
+      "conectores": [
+        "github"
+      ],
       "referencia": {
-        "empresa": "Advolve",
-        "descripcion": "Plataforma de publicidad automatizada que usa Claude como capa central de razonamiento: genera y evalúa cada capa de los anuncios a partir de anuncios anteriores que funcionaron, y configura, despliega y optimiza campañas en varias plataformas.",
-        "url": "https://claude.com/customers/advolve"
+        "empresa": "TrueNAS",
+        "descripcion": "En un cambio del cifrado ZFS, Code Review encontró un error previo que borraba en silencio la caché de claves de cifrado en cada sincronización.",
+        "url": "https://claude.com/resources/articles/code-review"
       },
-      "primerPaso": "Rehacer una campaña ya cerrada con un brief anonimizado: plan en Sheets, pizarra del recorrido y dos piezas en Claude Design a partir del plan, y compararlo con cómo se hizo.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: un plan único y revisable por campaña, del que salen encargos más claros para Claude Design; por validar con el equipo de campañas.",
+      "primerPaso": "En un repositorio de prueba sin código real, con una carpeta «cifrado» y otra «interfaz», abrir cuatro cambios con fallos puestos a propósito y la política en modo observación, con un límite de gasto bajo.",
+      "esfuerzo": "medio",
+      "impacto": "Fallos detectados antes y más atención humana en el código que protege los mensajes; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
-        "claude-sheets",
-        "whiteboards",
-        "claude-design",
-        "campanas-anuncios"
+        "claude-code",
+        "github",
+        "seguridad"
       ],
       "validacion": {
-        "validador": "Validador de Woztell",
+        "validador": "Validador de Valnatir",
         "fecha": null,
         "conforme": null,
         "notas": ""
       }
     },
     {
-      "id": "2026-11-10-caso-panel-seguimiento-clientes-claude-data",
-      "titulo": "Panel en Claude Data para decidir a qué cliente llamar después de la puesta en marcha, con métricas acordadas por el equipo",
-      "resumen": "Sagitaz crea en Claude Data un panel de sus clientes ya en marcha (último contacto, tareas abiertas, incidencias) con consultas certificadas, para que todo el equipo entienda lo mismo por «cliente que necesita atención».",
-      "fecha": "2026-11-10",
+      "id": "2026-11-20-caso-extraer-datos-programa-antiguo",
+      "titulo": "Sacar datos de un programa de escritorio antiguo que no permite exportar",
+      "resumen": "Cuando el cliente viene de un programa sin API ni exportación útil, Claude recorre sus pantallas, copia los registros a una tabla y deja marcados los dudosos, listos para preparar la migración a Zoho.",
+      "fecha": "2026-11-20",
       "empresas": [
         "sagitaz"
       ],
       "novedadIds": [
-        "2026-11-10-sheets-whiteboards-data"
+        "2026-11-20-computer-use-team-enterprise"
       ],
-      "procesoActual": "Sagitaz acompaña a sus clientes después de implantar Zoho CRM y trabaja en equipo, con varias personas consultoras. Usa Zoho CRM y Zoho Projects. Por confirmar con Sagitaz: cómo decide hoy a qué cliente conviene contactar.",
-      "implementacion": "Se pide en un chat: «panel de clientes en marcha, con días sin contacto y tareas abiertas». Claude Data lee los datos con el conector de Zoho (activo; hay que comprobar que sirve como fuente y que llega a CRM y Projects) y enseña la consulta que hay detrás de cada cifra. El equipo acuerda qué es «necesita atención» y un propietario certifica esa consulta (beta), de modo que los paneles nuevos puedan reutilizarla con su distintivo. Antes de cada llamada, la persona consultora abre el panel y pide a Claude un resumen. Solo lectura: no cambia nada en Zoho.",
-      "conectores": [
-        "zoho"
-      ],
-      "referencia": {
-        "empresa": "HubSpot",
-        "descripcion": "Su equipo de atención al cliente usa paneles en vivo en Claude, conectados a su CRM, para preparar cada llamada y ver a qué clientes conviene contactar después.",
-        "url": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors"
-      },
-      "primerPaso": "Con una cuenta de pruebas de Zoho y diez clientes ficticios, crear un panel con tres métricas, revisar la consulta de cada una y comprobar a mano que las cifras coinciden.",
+      "procesoActual": "Sagitaz migra a Zoho datos de los sistemas anteriores de sus clientes. Con qué frecuencia aparecen programas de escritorio sin exportación útil, y cómo se resuelven hoy, está por confirmar.",
+      "implementacion": "Con computer use (beta), Claude ve la pantalla y trabaja en las aplicaciones que la persona aprueba en Claude Desktop para Mac o Windows. Abre ficha a ficha, pasa los campos a un CSV y anota lo que no lee bien; el consultor compara una muestra con el original. Viene desactivado: lo activa un propietario, en Team para todos los usuarios, y puede limitarlo a una lista de aplicaciones. No hay aislamiento entre Claude y las aplicaciones, y las capturas se guardan con el chat. Por eso conviene un equipo dedicado, una copia del programa con un usuario de solo lectura y el permiso del cliente. Solo compensa si no se puede exportar ni leer la base de datos y el volumen es moderado.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Instalar en un equipo de pruebas un programa de gestión de escritorio con 30 fichas ficticias, pedir a Claude que las pase a CSV y medir tiempo y errores frente a hacerlo a mano.",
       "esfuerzo": "medio",
-      "impacto": "Hipótesis: se detecta antes al cliente que se está quedando sin atención y las llamadas se preparan en menos tiempo; por validar.",
+      "impacto": "Evitar el copiado manual en migraciones sin exportación disponible; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
-        "claude-data",
-        "zoho-crm",
-        "zoho-projects",
-        "seguimiento-clientes"
+        "computer-use",
+        "migracion"
       ],
       "validacion": {
         "validador": "Validador de Sagitaz",
@@ -469,9 +353,40 @@
       }
     },
     {
-      "id": "2026-11-10-caso-cifras-en-vivo-claude-data",
-      "titulo": "Compartir cifras al día con el resto del grupo sin dar acceso a la contabilidad, con los paneles en vivo de Claude Data",
-      "resumen": "Finanzas prepara en Claude Data un panel con las pocas cifras que otras áreas le piden y lo comparte en vivo: quien lo abre ve el dato actualizado, pero no entra en Zoho Books ni puede hacer otras consultas.",
+      "id": "2026-11-10-caso-flujo-chatbot-en-pizarra",
+      "titulo": "Diseñar el flujo de un chatbot con el cliente en una pizarra antes de construirlo",
+      "resumen": "Woztell y su cliente dibujan en Claude Whiteboards el recorrido del chatbot: mensajes, opciones y paso a una persona. Claude señala caminos sin salida y convierte la pizarra en el documento que se construye.",
+      "fecha": "2026-11-10",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-11-10-sheets-whiteboards-data"
+      ],
+      "procesoActual": "Woztell crea chatbots y automatizaciones de WhatsApp en proyectos o paquetes cerrados, donde cambiar el flujo a mitad de trabajo pesa más. Cómo acuerda hoy el flujo con el cliente está por confirmar.",
+      "implementacion": "Se describe o dicta el flujo y Claude lo dibuja con formas y flechas (beta). Seleccionando una zona se le pregunta solo por esa parte: qué pasa si el usuario no contesta o dónde falta el paso a una persona. El cliente entra por invitación de correo, si la organización las permite, con una cuenta de Claude de esa misma dirección. Con el flujo acordado, Claude convierte la pizarra en un documento con los mensajes y las condiciones, que una persona revisa antes de usarlo como alcance. Límites: Claude solo usa lo que hay en la pizarra, los invitados externos no pueden usar Claude en ella y como archivo solo se exporta a PNG. Construir el chatbot sigue siendo un paso aparte.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Dibujar el flujo de un chatbot ficticio de reservas con cinco caminos, pedir a Claude que busque huecos y pasar el documento a quien los construye para ver si le basta.",
+      "esfuerzo": "bajo",
+      "impacto": "Alcance más claro antes de construir y menos cambios a mitad de proyecto; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "whiteboards",
+        "chatbots"
+      ],
+      "validacion": {
+        "validador": "Validador de Woztell",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-11-10-caso-panel-cobros-en-vivo",
+      "titulo": "Panel de facturación y cobros que cada empresa consulta sin entrar en Zoho Books",
+      "resumen": "Finanzas crea con Claude Data un panel por empresa con lo facturado, lo cobrado y lo vencido, y lo comparte en vivo con quien la dirige. Esa persona ve cifras recientes sin acceso a Zoho Books y sin pedir un informe.",
       "fecha": "2026-11-10",
       "empresas": [
         "finanzas"
@@ -479,26 +394,25 @@
       "novedadIds": [
         "2026-11-10-sheets-whiteboards-data"
       ],
-      "procesoActual": "Finanzas es el área que lleva la contabilidad de todo el grupo, con Zoho Books y Excel. Por confirmar con Finanzas: qué cifras le piden otras áreas, con qué frecuencia y cómo las entrega hoy.",
-      "implementacion": "Finanzas pide el panel en un chat (por ejemplo, facturado del mes y pendiente de cobro) y Claude Data lo crea con el conector de Zoho (activo; hay que comprobar que sirve como fuente). Solo incluye los datos que están en la cuenta de Zoho Books conectada, y el panel debe decirlo. Finanzas revisa la consulta de cada cifra y activa el uso compartido en vivo (beta): los demás ven solo los resultados de esas consultas, con el acceso de Finanzas. Por eso, antes de compartir hay que revisar qué enseña cada gráfico y con quién se comparte. Quien lo abre necesita estar en la misma organización de Claude.",
+      "procesoActual": "Finanzas lleva la contabilidad de todo el grupo, incluidas facturación y cobros, con Zoho Books y Excel. Cómo y cada cuánto informa hoy a cada empresa está por confirmar.",
+      "implementacion": "Claude Data crea el panel con las facturas y los pagos que lee el conector de Zoho Books. Con «live sharing» (beta), los compañeros ven los resultados con la conexión de Finanzas, limitados a las consultas aprobadas, aunque no tengan acceso al origen. Las consultas certificadas (beta) fijan una única definición de «vencido» o «cobrado»; por defecto, solo un propietario puede certificarlas. Se actualiza al abrirlo, no por horario. Conviene un panel por empresa: quien lo recibe ve todo lo que muestra. Por confirmar: que Claude Data funcione bien con Zoho Books (la ayuda admite otras apps conectadas, pero no cita Zoho) y que los destinatarios estén en la misma organización de Claude.",
       "conectores": [
         "zoho"
       ],
       "referencia": {
-        "empresa": "Mothership Coffee Roasters",
-        "descripcion": "Cadena de seis cafeterías con las cifras repartidas entre la caja, QuickBooks, Slack y el correo: su fundadora las conectó a Claude y ahora dirige todos los locales desde una única vista.",
-        "url": "https://claude.com/resources/articles/claude-for-small-business-launches-new-workflows-integrations-and-training-programs"
+        "empresa": "Anthropic",
+        "descripcion": "Los analistas de su equipo de finanzas y estrategia crean con Claude paneles interactivos de previsión sin escribir SQL ni depender de ingeniería.",
+        "url": "https://claude.com/blog/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers"
       },
-      "primerPaso": "Crear un panel con dos cifras sobre una organización de pruebas de Zoho Books, compartirlo con una persona sin acceso a ella y comprobar que ve el dato, que se actualiza y que no puede consultar nada más.",
-      "esfuerzo": "bajo",
-      "impacto": "Hipótesis: menos peticiones sueltas de cifras a Finanzas y todo el mundo mira el mismo dato; por validar.",
+      "primerPaso": "Crear una organización de prueba en Zoho Books con unas 20 facturas ficticias, montar un panel con tres cifras y compartirlo en vivo con una persona sin acceso a Books. Comprobar que las cifras cuadran y que no ve nada más.",
+      "esfuerzo": "medio",
+      "impacto": "Menos informes a petición y una sola versión de las cifras de cobro para cada empresa; por validar.",
       "estado": "idea",
-      "origen": "ideador-v1",
+      "origen": "ideador-v2",
       "tags": [
         "claude-data",
-        "zoho-books",
-        "paneles",
-        "permisos"
+        "cobros",
+        "paneles"
       ],
       "validacion": {
         "validador": "Validador de Finanzas",

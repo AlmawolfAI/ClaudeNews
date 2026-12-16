@@ -2,6 +2,20 @@
   "actualizado": "2026-12-16",
   "items": [
     {
+      "id": "2026-12-15-video-conectar-microsoft-365",
+      "tipo": "video",
+      "empresas": ["finanzas", "transversal"],
+      "titulo": "Vídeo: conectar Claude a Microsoft 365 con los permisos bien puestos",
+      "resumen": "Consentimiento de administrador, asignación de usuarios, permisos recortados, escritura en «preguntar siempre» y acceso condicional. Incluye un script de auditoría de solo lectura y otro que aplica cambios; el autor avisa de que este último no está verificado en laboratorio y pide revisarlo antes de usarlo. En inglés.",
+      "fecha": "2026-12-15",
+      "fuente": { "url": "https://www.youtube.com/watch?v=Rp6ZTj5lPJM", "nombre": "YouTube · OneAdminArmyHQ", "oficial": false },
+      "tags": ["microsoft-365", "administracion"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "Rp6ZTj5lPJM",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha, canal y pasos coinciden con la descripción. Se añade el aviso del repositorio enlazado sobre el script que aplica cambios." }
+    },
+    {
       "id": "2026-12-15-voz-claude-code",
       "tipo": "novedad",
       "empresas": ["transversal"],
@@ -13,6 +27,20 @@
       "featured": false,
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Por qué encaja: transversal, función en beta incluida en el plan Team de Almawolf." }
+    },
+    {
+      "id": "2026-12-14-video-skills-excel-finanzas",
+      "tipo": "video",
+      "empresas": ["finanzas"],
+      "titulo": "Vídeo: skills de Claude en Excel para finanzas",
+      "resumen": "Cómo instalar Claude en Excel, qué tener en cuenta con los datos y qué skills usar para desviaciones de presupuesto, revisión del libro mayor, estados financieros y previsión de caja. Enseña a crear una propia. En inglés.",
+      "fecha": "2026-12-14",
+      "fuente": { "url": "https://www.youtube.com/watch?v=_3lyIH5feSg", "nombre": "YouTube · Nicolas Boucher", "oficial": false },
+      "tags": ["excel", "skills", "finanzas"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "_3lyIH5feSg",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha y canal coinciden, y los capítulos respaldan todo el resumen. Promociona una masterclass, pero el contenido es práctico y encaja con Finanzas (Claude en Excel)." }
     },
     {
       "id": "2026-12-14-claude-design-integrado",
@@ -74,6 +102,33 @@
       }
     },
     {
+      "id": "2026-12-10-copilot-conectores-work-iq",
+      "tipo": "novedad",
+      "empresas": ["finanzas"],
+      "titulo": "Los conectores de Microsoft Copilot se pueden usar desde Claude",
+      "resumen": "Un conector configurado en Copilot puede usarse desde Claude y otros entornos mediante las API de Work IQ. Un administrador global debe activar Work IQ, que requiere un plan de facturación por uso con una suscripción de Azure, y no todos los conectores participan. El anuncio no aclara en qué regiones está disponible.",
+      "fecha": "2026-12-10",
+      "fuente": { "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/microsoft-copilot-connectors-update-november-2026/4580344", "nombre": "Microsoft · Tech Community", "oficial": true },
+      "tags": ["microsoft-365", "conectores", "mcp"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha y mención de Claude confirmadas; los límites constan en la documentación de Microsoft Learn. Se añade el requisito de facturación por uso, que el resumen daba por no aclarado. Se quita woztell: no trata de WhatsApp." }
+    },
+    {
+      "id": "2026-12-10-video-code-review",
+      "tipo": "video",
+      "empresas": ["valnatir"],
+      "titulo": "Vídeo: cómo funciona Claude Code Review",
+      "resumen": "Las responsables del equipo de Code Review explican cómo enseñaron a un agente qué es una buena revisión de código, cómo hicieron fiables sus avisos y cómo empezar. Disponible en Team y Enterprise; avisan de que puede pasar por alto fallos. En inglés.",
+      "fecha": "2026-12-10",
+      "fuente": { "url": "https://www.youtube.com/watch?v=ghg9q7ptPtg", "nombre": "YouTube · Claude", "oficial": true },
+      "tags": ["claude-code", "code-review"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "ghg9q7ptPtg",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Vídeo oficial de Anthropic; título, canal, fecha (2026-12-10), planes y aviso de posibles fallos coinciden con la descripción. Encaja con Valnatir por la revisión de código." }
+    },
+    {
       "id": "2026-12-10-claude-duet-disponible",
       "tipo": "novedad",
       "empresas": ["transversal"],
@@ -89,6 +144,19 @@
         "fecha": "2026-12-11",
         "notas": "Por qué encaja: transversal, se activa por defecto en el plan Teams el 17 de diciembre y los propietarios controlan su activación."
       }
+    },
+    {
+      "id": "2026-12-09-copilot-claude-datos-ue",
+      "tipo": "novedad",
+      "empresas": ["finanzas", "transversal"],
+      "titulo": "Claude en Microsoft Copilot ya se puede procesar dentro de la UE",
+      "resumen": "Las organizaciones aptas de la UE y la AELC pueden usar Opus 5.5 y Sonnet 5.5 en Copilot dentro del EU Data Boundary; otros modelos de Claude, aún no. El administrador elige dónde se alojan. Quien activó Claude antes del 9 de diciembre sigue en «dentro y fuera de la UE» hasta que lo cambie. Con «flex routing» activo, los datos pueden salir en picos de demanda.",
+      "fecha": "2026-12-09",
+      "fuente": { "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor", "nombre": "Microsoft Learn", "oficial": true },
+      "tags": ["microsoft-365", "copilot", "privacidad"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "El blog es del 5 de noviembre, con nota del 9 de diciembre, y no recoge el flex routing ni la opción que conservan quienes ya tenían Claude; Microsoft Learn sí confirma todo, con fecha 9 de diciembre. Se quita woztell: no trata de WhatsApp." }
     },
     {
       "id": "2026-12-09-herramientas-escritura-microsoft-365",
@@ -204,6 +272,34 @@
       }
     },
     {
+      "id": "2026-12-04-zoho-kaizen-271-funciones-ia",
+      "tipo": "docs",
+      "empresas": ["sagitaz"],
+      "titulo": "Guía de Zoho: administrar funciones de Zoho CRM con un agente de IA",
+      "resumen": "Tutorial para entender, modificar y desplegar funciones de Zoho CRM con Zoho MCP y la skill zoho-crm. La demo usa GitHub Copilot, pero indica que también sirve con Claude Code. El agente puede modificar las funciones directamente en la organización; la guía pide probar los cambios con distintos tipos de cuenta.",
+      "fecha": "2026-12-04",
+      "fuente": { "url": "https://help.zoho.com/portal/en/community/topic/kaizen-271-your-ai-assistant-for-smarter-zoho-crm-administration", "nombre": "Zoho · Comunidad", "oficial": true },
+      "tags": ["zoho", "mcp", "claude-code"],
+      "featured": false,
+      "estado": "aprobado",
+      "formato": "guia",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha confirmada (4 de diciembre) y Claude Code citado en la fuente. Se corrige la última frase: la guía pide probar después de actualizar la función, no antes de aplicar los cambios." }
+    },
+    {
+      "id": "2026-12-04-video-claude-code-5-ajustes-seguridad",
+      "tipo": "video",
+      "empresas": ["valnatir"],
+      "titulo": "Vídeo: 5 ajustes de seguridad antes de que Claude Code toque datos reales",
+      "resumen": "Práctica con cinco controles: modo de permisos, protección de secretos, aprobaciones explícitas, sandbox y servidores MCP de confianza con registro de comandos. También muestra sus límites. En inglés.",
+      "fecha": "2026-12-04",
+      "fuente": { "url": "https://www.youtube.com/watch?v=gbnFIXsJ96Y", "nombre": "YouTube · Manifold AI Learning", "oficial": false },
+      "tags": ["claude-code", "seguridad"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "gbnFIXsJ96Y",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha, canal y los cinco controles coinciden. La descripción enlaza cursos de pago, pero el vídeo es una práctica aplicable de 40 minutos que también enseña los límites de cada control." }
+    },
+    {
       "id": "2026-12-04-tutorial-elegir-modelo",
       "tipo": "docs",
       "empresas": ["transversal"],
@@ -222,13 +318,41 @@
       }
     },
     {
+      "id": "2026-12-03-video-administrar-plan-team",
+      "tipo": "video",
+      "empresas": ["transversal"],
+      "titulo": "Vídeo: qué ajustar al configurar el plan Team de Claude",
+      "resumen": "Recorre la administración del plan Team: asientos, dominios e inicio de sesión único, límites de gasto, privacidad, roles, complementos de Office, skills y conectores. En inglés.",
+      "fecha": "2026-12-03",
+      "fuente": { "url": "https://www.youtube.com/watch?v=ggNkhinvtDQ", "nombre": "YouTube · Blake Harkness", "oficial": false },
+      "tags": ["administracion", "teams"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "ggNkhinvtDQ",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha y canal coinciden, y los capítulos respaldan el resumen. El autor vende servicios de configuración, pero el recorrido es práctico y trata el plan Team del grupo." }
+    },
+    {
+      "id": "2026-12-03-video-claude-design-campanas",
+      "tipo": "video",
+      "empresas": ["woztell"],
+      "titulo": "Vídeo: crear una campaña con Claude Design a partir de un sistema de diseño",
+      "resumen": "Una profesional de marketing sin perfil de diseño crea una campaña (presentación, página, carrusel y vídeo) a partir de un brief y un sistema de diseño. Cubre la exportación y los errores habituales. En inglés.",
+      "fecha": "2026-12-03",
+      "fuente": { "url": "https://www.youtube.com/watch?v=NW_DQpihdG0", "nombre": "YouTube · Chili Piper", "oficial": false },
+      "tags": ["claude-design", "campanas"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "NW_DQpihdG0",
+      "validacion": { "juez": "humano", "fecha": "2026-12-16", "notas": "Por qué encaja: Woztell usa Claude Design en sus campañas. El juez comprobó los datos; su criterio no recogía ese uso y se ha corregido." }
+    },
+    {
       "id": "2026-12-02-control-apps-moviles",
       "tipo": "novedad",
       "empresas": ["transversal"],
       "titulo": "Los propietarios de Team y Enterprise pueden restringir o bloquear el acceso desde las apps móviles de Claude",
       "resumen": "Los propietarios de planes Team y Enterprise pueden limitar o bloquear el acceso de su organización a Claude desde las apps móviles.",
       "fecha": "2026-12-02",
-      "fuente": { "url": "https://claude.com/changelog", "nombre": "Claude · Release notes", "oficial": true },
+      "fuente": { "url": "https://claude.com/changelog/control-claude-mobile-access", "nombre": "Claude · Release notes", "oficial": true },
       "tags": ["administracion", "teams", "seguridad"],
       "featured": false,
       "estado": "aprobado",
@@ -259,10 +383,10 @@
       "id": "2026-12-01-auto-connect-ga",
       "tipo": "novedad",
       "empresas": ["transversal"],
-      "titulo": "Claude auto-connect, ya disponible para todos",
-      "resumen": "Cuando un administrador activa auto-connect, los miembros con una cuenta que coincida se conectan a las apps compatibles en el primer uso, sin pantalla de inicio de sesión.",
+      "titulo": "Claude auto-connect, ya disponible en Team y Enterprise",
+      "resumen": "En organizaciones Team y Enterprise que cumplan los requisitos, cuando un administrador activa auto-connect, los miembros con una cuenta que coincida se conectan a las apps compatibles en el primer uso, sin pantalla de inicio de sesión.",
       "fecha": "2026-12-01",
-      "fuente": { "url": "https://claude.com/changelog", "nombre": "Claude · Release notes", "oficial": true },
+      "fuente": { "url": "https://claude.com/changelog/claude-auto-connect-is-generally-available", "nombre": "Claude · Release notes", "oficial": true },
       "tags": ["administracion", "conectores", "teams"],
       "featured": false,
       "estado": "aprobado",
@@ -277,7 +401,7 @@
       "tipo": "novedad",
       "empresas": ["transversal", "sagitaz"],
       "titulo": "Los proyectos de Claude pasan a beta en los planes Team y Enterprise",
-      "resumen": "Cada proyecto nuevo tiene un chat principal que reparte el trabajo en hilos paralelos. Un propietario lo activa en Organization settings; en Team se activa por defecto el 9 de diciembre salvo que elija «Keep disabled», y en Enterprise sigue desactivado. Los proyectos anteriores pasan a «classic projects».",
+      "resumen": "Cada proyecto nuevo tiene un chat principal que reparte el trabajo en hilos paralelos. Lo activa un propietario en Organization settings. Los proyectos nuevos son privados: no se comparten con otros miembros. Los anteriores pasan a «classic projects» y siguen funcionando.",
       "fecha": "2026-11-30",
       "fuente": {
         "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
@@ -292,6 +416,19 @@
         "fecha": "2026-12-01",
         "notas": "Por qué encaja: transversal, el plan Teams del grupo recibe la nueva versión de proyectos y el 9 de diciembre se activa por defecto. Sagitaz, afecta a cómo se organizan y comparten proyectos en equipos de consultoría."
       }
+    },
+    {
+      "id": "2026-11-25-zoho-mcp-progresivo",
+      "tipo": "novedad",
+      "empresas": ["sagitaz", "finanzas"],
+      "titulo": "Zoho MCP: servidor «progresivo» en el que la IA busca la herramienta que necesita",
+      "resumen": "En el servidor «progresivo» se eligen productos de Zoho en lugar de herramientas sueltas, y la IA busca la que necesita. Deja de aplicarse el límite de 300 herramientas y gasta menos contexto. Tiene tres niveles de permiso, comunes a todos los productos del servidor.",
+      "fecha": "2026-11-25",
+      "fuente": { "url": "https://help.zoho.com/portal/en/kb/mcp/getting-started/articles/progressive-zoho-mcp-server", "nombre": "Zoho · Ayuda", "oficial": true },
+      "tags": ["zoho", "mcp"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Contenido fiel. La fecha visible es la de actualización (25 de noviembre); el artículo se creó el 18. Se corrige el título porque quien elige la herramienta es el cliente de IA, no el servidor. Encaja con Finanzas por los ejemplos con Zoho Books." }
     },
     {
       "id": "2026-11-24-skills-sobre-mcp",
@@ -398,10 +535,10 @@
         "transversal"
       ],
       "titulo": "Computer use (beta) para los planes Team y Enterprise",
-      "resumen": "Claude puede ver la pantalla del usuario y trabajar en las aplicaciones de escritorio que este permita. Está en beta para los planes Team y Enterprise, con despliegue gradual. Funciona en la nueva experiencia de Claude Desktop y, al activar «Computer access», también en web y móvil.",
+      "resumen": "Claude puede ver la pantalla y trabajar en las aplicaciones de escritorio que cada persona permita, en Claude Desktop para Mac o Windows. Está en beta para Team y Enterprise y viene desactivado: lo activa un propietario de la organización.",
       "fecha": "2026-11-20",
       "fuente": {
-        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "url": "https://claude.com/changelog/computer-use-beta-team-enterprise",
         "nombre": "Claude · Release notes (apps, Teams, Cowork)",
         "oficial": true
       },
@@ -433,6 +570,20 @@
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-11-18", "notas": "Por qué encaja: transversal, repaso mensual de novedades y ajustes de administración." }
     },
     {
+      "id": "2026-11-17-video-zoho-mcp-administradores-crm",
+      "tipo": "video",
+      "empresas": ["sagitaz"],
+      "titulo": "Vídeo: Zoho MCP para administradores de Zoho CRM, con ChatGPT y Claude",
+      "resumen": "Crea un servidor Zoho MCP, elige herramientas y explica cómo conectarlo a ChatGPT, Claude web y Claude Desktop. La demo, hecha en ChatGPT, crea un módulo, registros, cambios masivos y un widget, con la pauta de inspeccionar, previsualizar, aprobar y verificar. En inglés, 54 minutos.",
+      "fecha": "2026-11-17",
+      "fuente": { "url": "https://www.youtube.com/watch?v=uTX8Dshxakc", "nombre": "YouTube · Go Biz IT", "oficial": false },
+      "tags": ["zoho", "mcp", "crm"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "uTX8Dshxakc",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha y canal coinciden y encaja con Sagitaz. El título decía «demo en Claude», pero según la transcripción la demo se hace en ChatGPT; de Claude solo se enseña la conexión. Aprobado solo con la corrección." }
+    },
+    {
       "id": "2026-11-17-desktop-v6-6395-0",
       "tipo": "novedad",
       "empresas": ["transversal"],
@@ -452,11 +603,25 @@
       "titulo": "Claude Desktop permite elegir un canal de versiones",
       "resumen": "Se puede elegir el canal de versiones de Claude Desktop: Stable (por defecto) recibe versiones con menos frecuencia y tras más pruebas; Latest recibe una nueva versión aproximadamente una vez al día.",
       "fecha": "2026-11-17",
-      "fuente": { "url": "https://support.claude.com/en/articles/12138966-release-notes", "nombre": "Claude · Release notes", "oficial": true },
+      "fuente": { "url": "https://claude.com/changelog/latest-release-channel-in-claude-desktop", "nombre": "Claude · Release notes", "oficial": true },
       "tags": ["desktop", "actualizaciones"],
       "featured": false,
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-11-18", "notas": "Por qué encaja: transversal, afecta a la app de escritorio que usa todo el grupo." }
+    },
+    {
+      "id": "2026-11-16-video-zoho-creator-mcp",
+      "tipo": "video",
+      "empresas": ["sagitaz"],
+      "titulo": "Vídeo: crear y modificar aplicaciones de Zoho Creator con MCP",
+      "resumen": "Fundamentos de MCP y demos con Claude y ChatGPT para crear y cambiar aplicaciones, formularios y campos de Zoho Creator en lenguaje natural. Trata autorización, permisos y límites de API. En inglés.",
+      "fecha": "2026-11-16",
+      "fuente": { "url": "https://www.youtube.com/watch?v=Tvzqd_mtZOs", "nombre": "YouTube · Zoho Creator", "oficial": true },
+      "tags": ["zoho", "mcp"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "Tvzqd_mtZOs",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Canal oficial de Zoho Creator y fecha correcta. La descripción no nombra Claude, pero la transcripción confirma que se conecta y se usa en las demos; se añade al resumen." }
     },
     {
       "id": "2026-11-12-claude-meetings",
@@ -554,6 +719,19 @@
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-11-18", "notas": "Por qué encaja: transversal, activado por defecto en Team. Finanzas, hojas de cálculo y ofimática. Sagitaz, pizarras exportables a Vani by Zoho." }
     },
     {
+      "id": "2026-11-09-fable-5-2-github-copilot",
+      "tipo": "novedad",
+      "empresas": ["valnatir"],
+      "titulo": "Claude Fable 5.2 en GitHub Copilot: ojo con la retención de código",
+      "resumen": "Disponible en Pro+, Max, Business y Enterprise; en Business y Enterprise viene desactivado y lo activa un administrador. Anthropic retiene las peticiones y respuestas para detectar usos dañinos y no las usa para entrenar. Algunas empresas aptas pueden usarlo sin retención, con una exención temporal hasta fin de año.",
+      "fecha": "2026-11-09",
+      "fuente": { "url": "https://blog.github.com/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/", "nombre": "GitHub · Changelog", "oficial": true },
+      "tags": ["github", "fable", "privacidad"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha, planes y retención coinciden con el changelog de GitHub. Se precisa que la exención es temporal. No duplica el lanzamiento de Fable 5.2: aquí la novedad es su uso y retención en Copilot." }
+    },
+    {
       "id": "2026-11-09-claude-fable-5-2",
       "tipo": "novedad",
       "empresas": ["transversal"],
@@ -565,6 +743,33 @@
       "featured": false,
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-11-18", "notas": "Por qué encaja: transversal, el modelo nuevo está disponible en los planes de pago, con uso extra por tiempo limitado." }
+    },
+    {
+      "id": "2026-11-04-video-colaborar-artefactos",
+      "tipo": "video",
+      "empresas": ["transversal"],
+      "titulo": "Vídeo: trabajar en equipo sobre artefactos de Claude",
+      "resumen": "Cómo compartir artefactos para editar documentos, seguimientos y paneles en equipo, con niveles de acceso y comentarios que Claude puede resolver. En inglés.",
+      "fecha": "2026-11-04",
+      "fuente": { "url": "https://www.youtube.com/watch?v=kJA3fQnntpY", "nombre": "YouTube · Claude", "oficial": true },
+      "tags": ["artifacts"],
+      "featured": false,
+      "estado": "aprobado",
+      "youtubeId": "kJA3fQnntpY",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Tutorial oficial breve; fecha, niveles de acceso y comentarios coinciden con la descripción. No duplica lo ya publicado sobre artefactos (Explore e instalación como apps)." }
+    },
+    {
+      "id": "2026-11-03-zoho-campaigns-mcp",
+      "tipo": "novedad",
+      "empresas": ["sagitaz"],
+      "titulo": "Zoho Campaigns se puede manejar desde Claude con Zoho MCP",
+      "resumen": "Permite gestionar campañas, contactos, segmentos e informes desde Claude y otros asistentes, con más de 80 herramientas en Campaigns 3.0 (algunas no están en la 2.0). Respeta los permisos del usuario y consume los límites de API.",
+      "fecha": "2026-11-03",
+      "fuente": { "url": "https://help.zoho.com/portal/en/community/topic/introducing-the-zoho-campaigns-mcp-server", "nombre": "Zoho · Comunidad", "oficial": true },
+      "tags": ["zoho", "mcp", "marketing"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-16", "notas": "Fecha confirmada (3 de noviembre). Herramientas, versiones, permisos y límites de API coinciden con el anuncio oficial. Encaja con Sagitaz por Zoho MCP y marketing." }
     }
   ]
 }
