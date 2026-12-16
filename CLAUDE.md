@@ -37,6 +37,7 @@ Tokens en `assets/css/tokens.css` (los del Lab: `--red`, `--navy`, `--bg`, `--wh
 |---------|--------------|
 | `data/editions.json` | `sitio` (textos de secciones, recursos, contacto, pie) + `ediciones` (periodos `desde`–`hasta`, hero, responsable) |
 | `data/items.json` | `actualizado` + `items` (solo `estado: "aprobado"`) |
+| `data/casos.json` | `conectoresActivos` + `casos` de uso (schema `templates/caso.schema.json`) |
 | `data/drafts/*.json` | un ítem por archivo, `estado: "borrador"` |
 
 Filtro de empresa (`assets/js/filters.js`, `matches`): Sagitaz, Woztell, Finanzas y Valnatir incluyen los ítems `transversal`; el filtro `transversal` muestra solo esos. Como mucho **una** destacada (`featured: true`) por edición.
@@ -52,7 +53,8 @@ Campos por tipo (ver `templates/item.schema.json`): `video` → `youtubeId`; `re
 Explorador diario → juez → PR que añade ítems a `data/items.json` → `validate-pr.yml` → merge de Gabriel = aprobación → Pages. Las GitHub Issues son solo para desarrollo. Spec: issue 003 en `almawolf-lab/issues/`.
 
 - `agents/explorador.md` — prompt completo del explorador. La rutina en la nube solo le dice "lee y sigue este archivo": **los cambios de comportamiento se hacen aquí**, no en la rutina.
-- `agents/juez.md` — prompt del juez (subagente independiente, criterios numerados, salida JSON).
+- `agents/juez.md` — prompt del juez de novedades (subagente independiente, criterios numerados, salida JSON).
+- `agents/ideador.md` + `agents/juez-casos.md` — casos de uso (`data/casos.json`): los lanza el explorador (paso 6) los días con novedades, sobre la edición completa y **sin cupos**. `agents/empresas.md` = a qué se dedica cada empresa (público: sin datos internos). `agents/estado/casos-evaluados.json` = ideas ya juzgadas.
 - `agents/fuentes.json` — fuentes (URLs comprobadas), búsquedas por audiencia, `ventanaHoras` y `maxItemsDia`. Fuente principal: `claude.com/resources/product-updates`. Además, `catalogos`:
   - **Claude Marketplace:** `node scripts/catalogos.js marketplace --desde AAAA-MM-DD` (usa el `addedAt` de cada conector).
   - **Claude Academy:** `node scripts/catalogos.js academy [--guardar]` (sin fechas: compara con `agents/estado/catalogo.json`).
@@ -60,4 +62,4 @@ Explorador diario → juez → PR que añade ítems a `data/items.json` → `val
 - PRs del explorador: etiqueta `explorador`. Cerrar sin merge = rechazado para siempre.
 - **Como mucho un PR del explorador abierto a la vez**: si hay uno, el explorador añade a esa rama. Conflictos de datos → `node scripts/combinar.js` durante el merge (ver README).
 - Ediciones en la web: pestañas bajo la portada (`renderEditionTabs`) y aviso de «edición recién empezada» (`renderEditionHint`, menos de 6 ítems).
-- Rutina: lunes a viernes, 06:00 UTC. Se gestiona en https://claude.ai/code/routines.
+- Rutina: lunes a viernes, 07:00 de Madrid. Se gestiona en https://claude.ai/code/routines.

@@ -157,7 +157,8 @@ if (editions && editionsSchema) {
 /* ── items.json + drafts ────────────────────────────────────────────────── */
 const seen = new Map(); // id → archivo
 const DAY = 86400000;
-const MAX_AGE_DAYS = 7;
+const MAX_AGE_DAYS = 7; // novedades de Anthropic
+const MAX_AGE_DAYS_TERCEROS = 14; // vídeos y otras fuentes
 
 /** youtubeId a partir de watch?v=, youtu.be/, /embed/ o /shorts/. */
 function youtubeIdFromUrl(url) {
@@ -182,7 +183,9 @@ function checkItem(item, where, { network = true } = {}) {
   }
   if (item?.fecha && item.validacion?.fecha && FORMATS.date(item.fecha) && FORMATS.date(item.validacion.fecha)) {
     const age = (Date.parse(item.validacion.fecha) - Date.parse(item.fecha)) / DAY;
-    if (age > MAX_AGE_DAYS) warnings.push(`${where} (${item.id}): la novedad tenía ${Math.round(age)} días al validarse (> ${MAX_AGE_DAYS})`);
+    const deAnthropic = item.tipo !== 'video' && /(^|\/\/|\.)(claude|anthropic)\.com\//.test(item.fuente?.url || '');
+    const max = deAnthropic ? MAX_AGE_DAYS : MAX_AGE_DAYS_TERCEROS;
+    if (age > max) warnings.push(`${where} (${item.id}): la novedad tenía ${Math.round(age)} días al validarse (> ${max})`);
   }
   if (item && item.id) {
     if (seen.has(item.id)) errors.push(`${where} → id duplicado "${item.id}" (ya en ${seen.get(item.id)})`);
@@ -280,7 +283,6 @@ if (fs.existsSync(casosPath) && casoSchema) {
       vistos.add(c.id);
       for (const n of c.novedadIds || [])
         if (!novedades.has(n)) errors.push(`${w} (${c.id}) → la novedad base "${n}" no está en data/items.json`);
-      if (c.origen === 'ideador-v1' && !c.referencia) errors.push(`${w} (${c.id}) → los casos del ideador necesitan "referencia" con fuente`);
       if (c.referencia?.url) urls.push({ url: c.referencia.url, where: `${w} (${c.id})` });
       if (c.fecha && eds.length && !eds.some((e) => c.fecha >= e.desde && (!e.hasta || c.fecha <= e.hasta)))
         warnings.push(`${w} (${c.id}): la fecha ${c.fecha} no cae en ninguna edición; no se mostrará`);
@@ -289,10 +291,6 @@ if (fs.existsSync(casosPath) && casoSchema) {
         for (const t of exclusiones) if (texto.includes(t.toLowerCase())) errors.push(`${w} (${c.id}) → contiene un término excluido (dato interno o cliente)`);
       }
     });
-    for (const e of eds) {
-      const n = (casosFile.casos || []).filter((c) => c?.fecha >= e.desde && (!e.hasta || c.fecha <= e.hasta)).length;
-      if (n && n < 8) warnings.push(`${where}: la edición "${e.id}" tiene ${n} casos (objetivo: 8)`);
-    }
   }
 }
 

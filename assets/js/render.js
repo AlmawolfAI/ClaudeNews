@@ -327,10 +327,14 @@ let verTodosCasos = false;
  * Pinta destacada, novedades, casos y cronología con los filtros aplicados.
  * ctx = { casosPorNovedad: Map, novedadesPorId: Map, conectoresActivos: Set }
  */
-export function renderContent(state, editionItems, ctx) {
+export function renderContent(state, editionItems, ctxBase) {
+  let ctx = ctxBase;
   const filtered = applyFilters(editionItems, state);
   const casos = filtered.filter((it) => it.tipo === 'caso');
   const feed = filtered.filter((it) => it.tipo !== 'caso');
+  // Cada novedad enlaza solo a los casos que el filtro deja a la vista.
+  const visible = new Set(casos.map((c) => c.id));
+  ctx = { ...ctx, casosPorNovedad: new Map([...ctx.casosPorNovedad].map(([n, ids]) => [n, ids.filter((id) => visible.has(id))])) };
 
   // Destacada que se renueva; si la edición (o el filtro) no tiene, la novedad oficial más reciente.
   let top = feed.find((it) => it.featured) ?? null;
@@ -348,7 +352,7 @@ export function renderContent(state, editionItems, ctx) {
   );
   const mas = $('#casos-more');
   mas.hidden = casos.length <= MAX_CASOS;
-  mount(mas, h('button', { type: 'button', class: 'btn btn-outline', onClick: () => { verTodosCasos = !verTodosCasos; renderContent(state, editionItems, ctx); } }, verTodosCasos ? 'Ver menos' : `Ver todos (${casos.length})`));
+  mount(mas, h('button', { type: 'button', class: 'btn btn-outline', onClick: () => { verTodosCasos = !verTodosCasos; renderContent(state, editionItems, ctxBase); } }, verTodosCasos ? 'Ver menos' : `Ver todos (${casos.length})`));
 
   mount($('#timeline'), feed.map(timelineRow));
 

@@ -34,7 +34,7 @@
       "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
     },
     "referencia": {
-      "description": "Empresa real que ya hace algo parecido con Claude, con fuente abierta. Obligatoria en los casos del ideador.",
+      "description": "Empresa real que ya hace algo parecido con Claude, con fuente abierta. null si no hay una buena.",
       "type": ["object", "null"],
       "additionalProperties": false,
       "required": ["empresa", "descripcion", "url"],
@@ -48,7 +48,7 @@
     "esfuerzo": { "type": "string", "enum": ["bajo", "medio", "alto"] },
     "impacto": { "description": "Hipótesis de impacto, sin cifras inventadas.", "type": "string", "minLength": 3, "maxLength": 200 },
     "estado": { "type": "string", "enum": ["idea", "evaluando", "piloto", "adoptado", "descartado"] },
-    "origen": { "description": "Quién lo propuso: ideador-v1 (instancia de casos) o explorador (casos anteriores, migrados).", "type": "string", "enum": ["ideador-v1", "explorador"] },
+    "origen": { "description": "Quién lo propuso: ideador-v2 (analiza la edición completa); ideador-v1 y explorador son anteriores.", "type": "string", "enum": ["ideador-v2", "ideador-v1", "explorador"] },
     "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } },
     "validacion": {
       "description": "Revisión del validador de la empresa (por papel, sin nombres).",
