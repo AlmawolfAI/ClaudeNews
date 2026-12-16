@@ -68,6 +68,7 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
   - **Si vas a abrir PR**, ejecuta también `node scripts/catalogos.js academy --guardar` y añade `agents/estado/catalogo.json` al commit, aunque ningún curso nuevo haya pasado el juez (así no se vuelven a evaluar).
   - Si no hay PR ese día, no lo guardes: se volverán a evaluar mañana.
 - Si un comando falla (cambio de formato de la página), anótalo en el informe y sigue.
+- Si un listado no muestra fechas (p. ej. la comunidad de Zoho), abre las 5 primeras publicaciones que traten de MCP, Claude o agentes de IA y mira la fecha dentro.
 - **Abre cada página** candidata. Solo cuenta lo que hayas leído en la propia página: fecha de publicación, qué es, a quién afecta.
 - Para videos de YouTube: el `youtubeId` sale del feed, de oembed o de la URL que has abierto, nunca de memoria. `resumen`: solo lo que diga la descripción.
 - Para repos: `repoUrl` = `https://github.com/owner/repo` que hayas abierto; `licencia` = la que muestre el repo (SPDX) o `null`.
@@ -97,7 +98,7 @@ Cumple `templates/item.schema.json` al pie de la letra (`additionalProperties: f
 
 ## 5 · Juez (obligatorio)
 
-Lanza un **subagente independiente** con la herramienta Agent. Pásale **solo**: el texto de `agents/juez.md` y, por cada candidato, el JSON y su URL. No le pases tu razonamiento. Pídele el veredicto en el formato que define `juez.md`.
+Lanza un **subagente independiente** con la herramienta Agent. Pásale **solo**: el texto de `agents/juez.md` y, por cada candidato, el JSON y su URL. En los vídeos, añade la URL del feed de su canal y la entrada tal cual (título, fecha y descripción): la página de YouTube no muestra esos datos sin navegador. No le pases tu razonamiento. Pídele el veredicto en el formato que define `juez.md`.
 
 - `aprobado` → entra en el PR (con las correcciones de empresas o resumen que indique el juez).
 - `rechazado` → no entra; se lista en la descripción del PR con el motivo.
