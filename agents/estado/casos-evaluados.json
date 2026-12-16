@@ -376,6 +376,174 @@
       ],
       "veredicto": "aprobado",
       "motivo": "Aplica el método de la guía al producto principal de Woztell, con una referencia que hace lo mismo. Cubre la fase previa al lanzamiento, distinta del caso ya publicado sobre conversaciones tras la entrega. Se aclara que compensa en bots con IA."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-25-caso-radiografia-crm-existente",
+      "accion": "nuevo",
+      "titulo": "Radiografía de un Zoho CRM ya en marcha antes de tocarlo",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Resuelve lo mismo que «Entender las funciones de un CRM de Zoho heredado antes de tocarlo», que es más concreto y cuya lectura de código sí consta en una guía de Zoho; se aprueba solo ese."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-25-caso-trabajo-sin-facturar",
+      "accion": "nuevo",
+      "titulo": "Detectar trabajo entregado que aún no se ha facturado",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Zoho ya puede crear la factura al ganar la venta y Zoho Books lista las horas sin facturar; es mejor configurar eso que buscar los olvidos cada mes, y la propuesta deja por confirmar qué cubre ya esa integración."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-16-caso-excel-a-app-creator",
+      "accion": "nuevo",
+      "titulo": "Convertir el Excel con el que trabaja un cliente en una aplicación de Zoho Creator",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-16-video-zoho-creator-mcp"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Zoho Creator ya crea la aplicación al importar el Excel, con un formulario por hoja, campos, relaciones y separación de tablas mezcladas; Claude añade un servidor y consumo de API para un resultado parecido."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-03-caso-revision-mensual-campaigns",
+      "accion": "nuevo",
+      "titulo": "Revisión mensual de las campañas de correo del cliente en Zoho Campaigns",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-03-zoho-campaigns-mcp"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Campaigns ya compara hasta cinco campañas y permite crear esos segmentos; la propuesta deja por confirmar qué aporta frente a sus informes, que es justo su valor, y exige un servidor por cliente."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-03-caso-rescate-whatsapp-no-abren-correo",
+      "accion": "nuevo",
+      "titulo": "Recuperar por WhatsApp a los contactos que ya no abren el correo",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-11-03-zoho-campaigns-mcp"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "El segmento se crea en Campaigns con un filtro, y Campaigns 3.0 ya tiene campañas de WhatsApp propias; Claude aporta poco y queda a mano lo más costoso, que es pasar los contactos al CRM y seleccionarlos."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-11",
+      "id": "2026-11-30-caso-migracion-hilos-por-modulo",
+      "accion": "reforzar",
+      "titulo": "Preparar una migración a Zoho con un hilo de Claude por módulo",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-11-30-proyectos-beta-team",
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "El servidor progresivo es de adorno: el caso publicado ya lee los módulos y campos de destino con el conector de Zoho CRM, y el cambio añade un servidor que hoy no está activo. Se mantiene el caso tal como está."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-04-caso-funciones-crm-heredado",
+      "accion": "nuevo",
+      "titulo": "Entender las funciones de un CRM de Zoho heredado antes de tocarlo",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-04-zoho-kaizen-271-funciones-ia",
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "La guía muestra justo lo que necesita el caso, el nivel de solo lectura evita cambios por error y la referencia de PwC describe un trabajo equivalente con sistemas sin documentación."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-04-caso-funciones-whatsapp-en-zoho",
+      "accion": "nuevo",
+      "titulo": "Programar con Claude los envíos de WhatsApp con condiciones desde el Zoho CRM del cliente",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-04-zoho-kaizen-271-funciones-ia"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Los flujos integrados de Woztell ya envían según las condiciones del CRM, que cubren los ejemplos de idioma, estado y consentimiento, y su ayuda ya publica el código para el resto; no compensa el riesgo de enviar mensajes reales por error."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-revision-mayor-antes-cierre",
+      "accion": "nuevo",
+      "titulo": "Revisar el libro mayor en Excel antes de cerrar el mes",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El vídeo demuestra esta misma revisión, incluida una factura registrada dos veces, y encaja con un área que cierra varias contabilidades; se añade que la auditoría no toca los apuntes y que hay que ver qué avisa ya Zoho Books."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-prevision-caja-13-semanas",
+      "accion": "nuevo",
+      "titulo": "Previsión de caja a 13 semanas de cada empresa del grupo en Excel",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El vídeo demuestra el caso completo y la ayuda de Zoho Books indica que su previsión parte de operaciones periódicas, así que trabajar con las facturas abiertas sí aporta; se añade el saldo del banco, que faltaba."
+    },
+    {
+      "fecha": "2026-12-16",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-campana-comentada-por-cliente",
+      "accion": "reforzar",
+      "titulo": "Propuestas visuales de campaña con la marca del cliente y comentarios sobre el propio diseño",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-14-claude-design-integrado",
+        "2026-12-03-video-claude-design-campanas"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "El vídeo aporta un método de trabajo que mejora el caso; se quita la exportación a PNG, que la ayuda oficial no recoge y que también figura en el caso ya publicado, y se aclara que la demostración usa la versión anterior."
     }
   ]
 }

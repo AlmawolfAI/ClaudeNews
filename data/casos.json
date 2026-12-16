@@ -13,13 +13,14 @@
         "woztell"
       ],
       "novedadIds": [
-        "2026-12-14-claude-design-integrado"
+        "2026-12-14-claude-design-integrado",
+        "2026-12-03-video-claude-design-campanas"
       ],
       "procesoActual": "Woztell diseña y planifica campañas de anuncios y trabaja con Claude Design.",
-      "implementacion": "Claude Design ya se usa desde cualquier chat: el briefing, los textos y el diseño quedan juntos. Se crea un sistema de diseño por marca (beta) y se pide una serie de anuncios en un lienzo. Se invita al cliente por correo como Commenter: necesita cuenta de Claude, no puede pedir cambios a Claude y no recibe avisos. Alguien de Woztell revisa los comentarios y pide a Claude que los aplique; si no los lee bien, se pegan en el chat. Las piezas se exportan en PNG o PDF, o se envían a Canva. La publicación sigue fuera de Claude. Por confirmar: si cada cliente acepta crear una cuenta y los tamaños de cada plataforma, que la fuente no detalla.",
+      "implementacion": "Claude Design se usa desde cualquier chat. Se crea un sistema de diseño por marca (beta) y, como enseña el vídeo, hecho con la versión anterior, se parte de un brief, se termina primero la pieza más grande y de ella salen las demás (página, carrusel, vídeo corto). La autora espera un 85-90 % de acierto: el resto se retoca. Se invita al cliente por correo como Commenter: necesita cuenta de Claude con ese correo, no puede pedir cambios a Claude y no recibe avisos. Alguien de Woztell pide a Claude que aplique los cambios. Se exporta en PDF, PPTX o HTML, o se envía a Canva. Se publica fuera de Claude. Por confirmar: si el cliente acepta crear cuenta y cómo sacar imágenes para cada plataforma.",
       "conectores": [],
       "referencia": null,
-      "primerPaso": "Inventar una marca y un briefing, crear su sistema de diseño y pedir tres propuestas de anuncio. Invitar como Commenter a alguien con una cuenta de fuera de la organización y completar una ronda de cambios.",
+      "primerPaso": "Inventar una marca y un brief, crear su sistema de diseño (letra, colores y logo) y pedir una página y, a partir de ella, tres anuncios. Invitar como Commenter a alguien con una cuenta de fuera de la organización y completar una ronda de cambios.",
       "esfuerzo": "bajo",
       "impacto": "Rondas de revisión más cortas y cambios mejor entendidos; por validar.",
       "estado": "idea",
@@ -69,6 +70,38 @@
       }
     },
     {
+      "id": "2026-12-14-caso-prevision-caja-13-semanas",
+      "titulo": "Previsión de caja a 13 semanas de cada empresa del grupo en Excel",
+      "resumen": "Con las facturas pendientes de cobro y de pago, Claude en Excel prepara una previsión semanal de caja por empresa y señala las semanas en que podría faltar dinero. Finanzas ajusta las hipótesis y la actualiza.",
+      "fecha": "2026-12-14",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas"
+      ],
+      "procesoActual": "Finanzas lleva facturación, cobros, impuestos y cierres de todo el grupo con Zoho Books, Zoho Billing y Excel. Si ya prepara una previsión de caja, y cómo, está por confirmar.",
+      "implementacion": "El vídeo crea una previsión a 13 semanas en Excel con las facturas abiertas, los pagos fijos y el saldo del banco, y avisa de falta de caja. Finanzas exportaría de Zoho Books las facturas pendientes de cobro y de pago y añadiría saldo, impuestos y gastos fijos. Una skill propia las reparte por semanas con sus hipótesis, por ejemplo el retraso habitual de cobro, deja fórmulas visibles y marca las semanas en negativo. Zoho Books ya trae una previsión, pero su ayuda la basa en operaciones periódicas y supuestos añadidos a mano, sin citar las facturas abiertas: conviene compararlas antes. Una persona revisa las cifras. Por confirmar: si los datos exportados bastan para estimar los retrasos.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Con una empresa ficticia, 40 facturas pendientes y un pago de impuestos que deja una semana en negativo, crear la previsión y comprobar las fórmulas a mano. Compararla con el informe de previsión de Zoho Books.",
+      "esfuerzo": "medio",
+      "impacto": "Falta de caja detectada con semanas de margen y una plantilla común para el grupo; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "excel",
+        "skills",
+        "tesoreria"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
       "id": "2026-12-14-caso-prototipo-pantallas-zoho",
       "titulo": "Prototipo de las pantallas a medida antes de construirlas en Zoho",
       "resumen": "Antes de desarrollar una pantalla o un portal a medida, se crea en el chat un prototipo navegable. El cliente lo prueba y comenta encima, y lo acordado sirve de referencia para construir.",
@@ -95,6 +128,42 @@
       ],
       "validacion": {
         "validador": "Validador de Sagitaz",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-14-caso-revision-mayor-antes-cierre",
+      "titulo": "Revisar el libro mayor en Excel antes de cerrar el mes",
+      "resumen": "Antes del cierre, una skill de Claude en Excel repasa el libro mayor de cada empresa: apuntes raros, posibles duplicados, cuentas mal usadas y variaciones sin explicar. Finanzas recibe una lista de dudas con su celda y decide.",
+      "fecha": "2026-12-14",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas"
+      ],
+      "procesoActual": "Finanzas lleva la contabilidad de todo el grupo, incluidos los cierres, con Zoho Books y Excel. Qué revisiones hace hoy antes de cerrar, y si siguen una lista común, está por confirmar.",
+      "implementacion": "El vídeo audita un libro mayor en Excel con una skill que primero solo lee y marca dudas, y enseña a crear una propia. Finanzas escribiría la suya con sus reglas: importe mínimo, cuentas delicadas y qué comparar con el mes anterior. Se exporta el mayor de Zoho Books a Excel y Claude añade una hoja de dudas con referencia a cada celda, sin corregir apuntes. No es la conciliación, que ya está en marcha: aquí se busca lo mal registrado aunque cuadre. Límites: la ayuda pide verificar los cálculos críticos para auditoría y avisa de que en Windows algunas personas han perdido sus skills. Por confirmar: que sirva para el plan contable español y qué avisos da ya Zoho Books.",
+      "conectores": [],
+      "referencia": {
+        "empresa": "Anthropic",
+        "descripcion": "Su equipo de finanzas usa Claude en Excel para seguir referencias entre hojas y encontrar por qué no cuadra un balance, y skills para analizar variaciones en los estados financieros.",
+        "url": "https://claude.com/resources/articles/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers"
+      },
+      "primerPaso": "Preparar un mayor ficticio de 300 apuntes con diez errores puestos a propósito (duplicados, cuenta equivocada, importe anómalo). Pasar la skill y contar cuántos encuentra y cuántos avisos son falsos.",
+      "esfuerzo": "bajo",
+      "impacto": "Errores detectados antes del cierre y la misma revisión en todas las empresas; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "excel",
+        "skills",
+        "cierre"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
         "fecha": null,
         "conforme": null,
         "notas": ""
@@ -131,6 +200,45 @@
       ],
       "validacion": {
         "validador": "Validador de Woztell",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-04-caso-funciones-crm-heredado",
+      "titulo": "Entender las funciones de un CRM de Zoho heredado antes de tocarlo",
+      "resumen": "Cuando un cliente llega con un CRM ya personalizado, Claude Code lee sus funciones, explica qué hace cada una y qué campos usa, y prepara un inventario. Así se sabe qué puede romperse antes de cambiar algo.",
+      "fecha": "2026-12-04",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-04-zoho-kaizen-271-funciones-ia",
+        "2026-11-25-zoho-mcp-progresivo"
+      ],
+      "procesoActual": "Sagitaz implanta, integra y construye a medida CRM de Zoho, y acompaña al cliente tras la puesta en marcha. Con qué frecuencia recibe CRM hechos por otros, y cómo documenta hoy sus funciones, está por confirmar.",
+      "implementacion": "La guía de Zoho muestra a un agente que localiza una función, explica su lógica y busca campos en el código, con Zoho MCP y la skill zoho-crm; dice que sirve con Claude Code. Para el inventario se crea un servidor progresivo en nivel «View Only», que no permite escribir. Claude entrega una tabla: función, qué hace, campos que usa y dudas. Los cambios van aparte: con permiso de escritura, el agente actualiza la función directamente en la organización, así que el consultor revisa el código y prueba casos que deben cumplirse y casos que no. Por confirmar: que «View Only» incluya leer el código, que el MCP se pueda conectar a un sandbox y el permiso del cliente.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": {
+        "empresa": "PwC",
+        "descripcion": "Analiza con Claude Code sistemas antiguos de sus clientes, a veces sin documentación, y entrega el análisis y la documentación como resultado.",
+        "url": "https://claude.com/customers/pwc-qa"
+      },
+      "primerPaso": "En un CRM de pruebas con seis funciones ficticias, una de ellas con un error puesto a propósito, pedir el inventario en solo lectura. Un consultor comprueba si las explicaciones son correctas y si aparece el error.",
+      "esfuerzo": "medio",
+      "impacto": "Menos tiempo para entender un CRM ajeno y menos cambios que rompan algo; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "zoho",
+        "mcp",
+        "claude-code"
+      ],
+      "validacion": {
+        "validador": "Validador de Sagitaz",
         "fecha": null,
         "conforme": null,
         "notas": ""

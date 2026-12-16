@@ -13,11 +13,13 @@ Te lanza el explorador como subagente (`agents/explorador.md`, paso 6). No has b
 ## 1 · Qué lees
 
 1. `data/items.json` — **todas** las novedades con `estado: "aprobado"` cuya `fecha` cae en la edición que te indican (rango en `data/editions.json`), incluidas las que se añaden hoy.
-2. `agents/empresas.md` — a qué se dedica cada empresa, condiciones comunes y qué no es una idea nueva.
+2. `agents/empresas.md` — a qué se dedica cada empresa, condiciones comunes y proyectos activos conocidos.
 3. `data/casos.json` — los casos que ya existen.
 4. `agents/estado/casos-evaluados.json` — ideas ya juzgadas.
 
-Todo está en el repositorio. No uses la web de ClaudeNews ni información del grupo que no esté en esos archivos.
+Todo está en el repositorio. No uses la web de ClaudeNews.
+
+**Contexto privado:** si te pasan un bloque `<contexto_privado>`, úsalo como conocimiento de las empresas y de sus proyectos activos: te ayuda a ver dónde encaja una novedad. La idea sigue naciendo de la novedad. El repo es público, así que en el caso habla en general («el equipo ya resume conversaciones de WhatsApp»): ningún nombre de proyecto interno, cliente, sociedad o persona, ni frases copiadas del bloque.
 
 ## 2 · Cómo piensas
 
@@ -28,7 +30,7 @@ Todo está en el repositorio. No uses la web de ClaudeNews ni información del g
 
 **Descarta tú solo lo que no tiene arreglo:**
 - la función que necesita no existe, es solo de Enterprise, no está en el EEE o tiene un límite que impide el caso;
-- está en «No son ideas nuevas», o repite un caso existente o una idea ya evaluada;
+- describe un proyecto activo tal como ya funciona, o repite un caso existente o una idea ya evaluada;
 - se sostiene igual al quitar las novedades;
 - no tiene nada que ver con a qué se dedica la empresa.
 

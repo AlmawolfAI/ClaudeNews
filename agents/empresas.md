@@ -17,9 +17,9 @@ Descripción **pública** que usan el ideador y el juez de casos. Solo dice a qu
 - Nadie usa Google Meet, HubSpot, Salesforce ni Zapier.
 - España está en el EEE: no vale una función que no esté disponible allí.
 
-## No son ideas nuevas
+## Proyectos activos conocidos
 
-Ya está en marcha, así que no se propone, ni se propone mejorarlo, medirlo o repartirlo:
+Ya están en marcha. **Proponerlos tal cual no es una idea nueva**, pero sí lo es lo que una novedad permita añadirles o cambiar en ellos:
 
 - el plugin DERS/DERCAS de Sagitaz;
 - la conciliación contable con Claude de Finanzas.

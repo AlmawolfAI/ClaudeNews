@@ -53,7 +53,7 @@ Solo propones lo que cruza **Claude / ecosistema Anthropic** con estos usos:
   - **El feed basta como fuente:** trae título, fecha, id y descripción (`<media:description>`). No hace falta abrir la página del vídeo ni verlo. Si da 503, reinténtalo hasta 3 veces.
   - Para un vídeo que venga de una búsqueda, comprueba título y canal en `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<ID>&format=json`, y la fecha y la descripción en el feed de su canal o en la página. Sin fecha o sin descripción, no vale.
   - Vale si **enseña a hacer algo** aplicable a una de las empresas. Fuera anuncios, cortos promocionales, entrevistas e historias de marca. De terceros, solo canales identificables y sin que el vídeo sea sobre todo venta de un curso.
-  - A igual utilidad, prefiere el oficial y el que esté en español. Indica el idioma en el `resumen` («En inglés.»).
+  - A igual utilidad, prefiere el oficial. Da igual que esté en español o en inglés: el grupo es bilingüe.
 - **Subagentes de búsqueda:** uno por audiencia (`sagitaz`, `woztell`, `finanzas`, `valnatir`, `transversal`). A cada uno le pasas la ventana de fechas, la fila de su audiencia de la tabla del paso 1 y **todas** sus `busquedas`. Cada subagente:
   - ejecuta **cada una** de sus búsquedas, sin saltarse ninguna (puede añadir el mes y el año a la consulta);
   - abre los resultados que parezcan de la ventana y devuelve solo candidatos con **URL abierta, fecha de publicación y por qué encaja**, o "sin novedades";
@@ -108,8 +108,8 @@ Los casos van en `data/casos.json`, no en `data/items.json`. **Tú no los escrib
 
 **Cuándo:** solo si hoy ha quedado algún ítem aprobado. Haz antes el paso 7 y los puntos 2 y 3 del paso 8 (rama, e ítems ya escritos en `data/items.json`), para que el ideador lea la edición completa. Repite lo siguiente por cada edición en la que caiga un ítem de hoy:
 
-1. **Ideador:** lanza un subagente independiente con la herramienta Agent y `model: "opus"`. Dile solo que lea y siga `agents/ideador.md`, y la edición (`id`, `desde`, `hasta`). No le sugieras ideas ni cuántos casos esperas. Si devuelve cero propuestas, pasa al punto 4.
-2. **Juez de casos:** lanza **otro** subagente, también con `model: "opus"`. Dile que lea y siga `agents/juez-casos.md` y pásale solo la lista `propuestas`, sin las descartadas ni ningún razonamiento. Si tu instrucción inicial trae un bloque `<contexto_privado>`, pásaselo también, entero y **solo a él**: no al ideador ni a los demás subagentes. Nada de ese bloque puede aparecer en archivos, commits, PR ni en el informe.
+1. **Ideador:** lanza un subagente independiente con la herramienta Agent y `model: "opus"`. Dile solo que lea y siga `agents/ideador.md`, y la edición (`id`, `desde`, `hasta`). Si tu instrucción inicial trae un bloque `<contexto_privado>`, pásaselo entero. No le sugieras ideas ni cuántos casos esperas. Si devuelve cero propuestas, pasa al punto 4.
+2. **Juez de casos:** lanza **otro** subagente, también con `model: "opus"`. Dile que lea y siga `agents/juez-casos.md` y pásale solo la lista `propuestas`, sin las descartadas ni ningún razonamiento. Pásale también el bloque `<contexto_privado>`, si lo hay. Solo lo reciben el ideador y este juez, y nada de ese bloque puede aparecer literal en archivos, commits, PR ni en el informe.
 3. **Aplica el veredicto** en `data/casos.json` (orden por `fecha` descendente, `actualizado` = hoy):
    - `nuevo` aprobado → añádelo con las correcciones del juez;
    - `reforzar` aprobado → sustituye el caso con ese `id`;
