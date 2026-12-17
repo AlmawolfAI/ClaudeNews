@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16",
+  "actualizado": "2026-12-17",
   "ideas": [
     {
       "fecha": "2026-12-16",
@@ -726,6 +726,21 @@
       ],
       "veredicto": "rechazado",
       "motivo": "Pedir pronto los accesos de integración es práctica habitual sin la guía, y cinco peticiones fijas caben en una plantilla sin necesidad de una skill."
+    },
+    {
+      "fecha": "2026-12-17",
+      "edicion": "2026-12",
+      "id": "2026-12-15-caso-examen-revision-fallos-pasados",
+      "accion": "nuevo",
+      "titulo": "Comprobar con los fallos ya corregidos qué detecta la revisión automática y ajustar sus reglas",
+      "empresas": [
+        "valnatir"
+      ],
+      "novedadIds": [
+        "2026-12-15-claude-code-seguridad-2-1-348"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "La novedad base no menciona la función en que se apoya la idea; si se publica una novedad propia podría volver a proponerse corrigiendo los requisitos."
     }
   ]
 }
