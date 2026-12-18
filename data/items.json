@@ -1,6 +1,45 @@
 {
-  "actualizado": "2026-12-17",
+  "actualizado": "2026-12-18",
   "items": [
+    {
+      "id": "2026-12-17-claude-sheets-disponible",
+      "tipo": "novedad",
+      "empresas": ["finanzas", "transversal"],
+      "titulo": "Claude Sheets, disponible para todos los planes",
+      "resumen": "Claude crea hojas de cálculo con pestañas y fórmulas (registros, presupuestos, modelos financieros) que el equipo y Claude editan juntos. Se despliega en todos los planes, incluido Free. En Enterprise se activa por defecto el 6 de enero para las organizaciones elegibles que no hayan elegido ajuste. La página no menciona el EEE.",
+      "fecha": "2026-12-17",
+      "fuente": {"url": "https://claude.com/changelog/claude-sheets-is-generally-available", "nombre": "Claude · Changelog", "oficial": true},
+      "tags": ["sheets", "hojas-de-calculo", "colaboracion"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {"juez": "juez-llm-v1", "fecha": "2026-12-18", "notas": "Finanzas: hojas con fórmulas para presupuestos y modelos financieros. Transversal: función de colaboración disponible en todos los planes."}
+    },
+    {
+      "id": "2026-12-17-claude-data-consultas-certificadas",
+      "tipo": "novedad",
+      "empresas": ["transversal"],
+      "titulo": "Claude Data: consultas certificadas y compartir en vivo, ya disponibles",
+      "resumen": "El equipo de datos certifica consultas para reutilizarlas en paneles, con insignia; el compartir en vivo muestra resultados sin acceso a la fuente. Team y Enterprise; requiere un conector de datos. En Team vienen activadas; se gestionan en Organization settings > Artifacts. En Enterprise, el compartir en vivo viene desactivado.",
+      "fecha": "2026-12-17",
+      "fuente": {"url": "https://claude.com/changelog/claude-data-certified-queries-live-sharing-ga", "nombre": "Claude · Changelog", "oficial": true},
+      "tags": ["claude-data", "administracion", "plan-team"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {"juez": "juez-llm-v1", "fecha": "2026-12-18", "notas": "Transversal: ajuste de administración del plan Team, activado por defecto."}
+    },
+    {
+      "id": "2026-12-17-claude-motion-disponible",
+      "tipo": "novedad",
+      "empresas": ["transversal"],
+      "titulo": "Claude Motion, disponible para todos en Team y Enterprise",
+      "resumen": "Anima gráficos, texto, formas e imágenes propios; Claude lo genera como código y se puede editar cualquier palabra, cifra o tiempo. Planes Team y Enterprise. En Enterprise se activa por defecto el 6 de enero; la página no indica cómo se activa en Team.",
+      "fecha": "2026-12-17",
+      "fuente": {"url": "https://claude.com/changelog/claude-motion-is-now-generally-available", "nombre": "Claude · Changelog", "oficial": true},
+      "tags": ["motion", "diseno", "plan-team"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {"juez": "juez-llm-v1", "fecha": "2026-12-18", "notas": "Transversal: función disponible en el plan Team."}
+    },
     {
       "id": "2026-12-17-webinar-rearview-diciembre",
       "tipo": "docs",
@@ -42,6 +81,19 @@
       "featured": false,
       "estado": "aprobado",
       "validacion": { "juez": "juez-llm-v1", "fecha": "2026-12-17", "notas": "Valnatir: Claude Code en el ciclo de desarrollo de software." }
+    },
+    {
+      "id": "2026-12-16-claude-word-cambios-rastreados",
+      "tipo": "novedad",
+      "empresas": ["finanzas"],
+      "titulo": "Claude para Word agrupa los cambios de la contraparte para aceptarlos o rechazarlos",
+      "resumen": "Al pedirle que trabaje sobre el markup de la contraparte, en modo de cambios rastreados cada edición de Claude aparece como cambio rastreado y todas se listan en un solo lugar, para aceptar o rechazar cada una. Funciona en el complemento Claude para Word con los planes Pro, Max, Team y Enterprise.",
+      "fecha": "2026-12-16",
+      "fuente": {"url": "https://claude.com/changelog/claude-for-word-redlining", "nombre": "Claude · Changelog", "oficial": true},
+      "tags": ["word", "microsoft-365", "revision"],
+      "featured": false,
+      "estado": "aprobado",
+      "validacion": {"juez": "juez-llm-v1", "fecha": "2026-12-18", "notas": "Finanzas: Word forma parte de Microsoft 365, que usa para contratos y documentos."}
     },
     {
       "id": "2026-12-16-claude-microsoft-365-outlook-word",
