@@ -1,9 +1,116 @@
 {
-  "actualizado": "2026-12-16",
+  "actualizado": "2026-12-18",
   "conectoresActivos": [
     "zoho"
   ],
   "casos": [
+    {
+      "id": "2026-11-10-caso-panel-cobros-en-vivo",
+      "titulo": "Panel de facturación y cobros que cada empresa consulta sin entrar en Zoho Books",
+      "resumen": "Finanzas crea con Claude Data un panel por empresa con lo facturado, lo cobrado y lo vencido, y lo comparte en vivo con quien la dirige. Esa persona ve cifras recientes sin acceso a Zoho Books y sin pedir un informe.",
+      "fecha": "2026-12-17",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-11-10-sheets-whiteboards-data",
+        "2026-12-17-claude-data-consultas-certificadas"
+      ],
+      "procesoActual": "Finanzas lleva la contabilidad de todo el grupo, incluidas facturación y cobros, con Zoho Books y Excel. Cómo y cada cuánto informa hoy a cada empresa está por confirmar.",
+      "implementacion": "Claude Data crea el panel con las facturas y los pagos que lee el conector de Zoho Books. Las consultas certificadas y el compartir en vivo ya no son beta y en Team vienen activados. Los compañeros ven los resultados con la conexión de Finanzas, sin acceso al origen, pero ven todo lo que devuelve la consulta y pueden cambiar sus parámetros: un panel por empresa, con la empresa fija en la consulta y no como parámetro. Certifica quien gestiona el marketplace (por defecto, un propietario). Se actualiza al abrirlo y se pausa si quien lo comparte pasa 90 días sin abrirlo. Por confirmar: que Claude Data lea bien Zoho Books (la ayuda no cita Zoho).",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": {
+        "empresa": "Anthropic",
+        "descripcion": "Los analistas de su equipo de finanzas y estrategia crean con Claude paneles interactivos de previsión sin escribir SQL ni depender de ingeniería.",
+        "url": "https://claude.com/blog/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers"
+      },
+      "primerPaso": "Crear una organización de prueba en Zoho Books con unas 20 facturas ficticias, montar un panel con tres cifras certificadas y compartirlo en vivo con una persona sin acceso a Books. Comprobar que las cifras cuadran y qué ve al cambiar los parámetros de la consulta.",
+      "esfuerzo": "medio",
+      "impacto": "Menos informes a petición y una sola versión de las cifras de cobro para cada empresa; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "claude-data",
+        "cobros",
+        "paneles"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-14-caso-prevision-caja-13-semanas",
+      "titulo": "Previsión de caja a 13 semanas de cada empresa del grupo, con las facturas pendientes al día",
+      "resumen": "Con las facturas pendientes de cobro y de pago, Claude prepara una previsión semanal de caja por empresa y señala las semanas en que podría faltar dinero. Finanzas mueve las hipótesis para ver escenarios y la actualiza con un clic.",
+      "fecha": "2026-12-17",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas",
+        "2026-12-17-claude-sheets-disponible"
+      ],
+      "procesoActual": "Finanzas lleva facturación, cobros, impuestos y cierres de todo el grupo con Zoho Books, Zoho Billing y Excel. Si ya prepara una previsión de caja, y cómo, está por confirmar.",
+      "implementacion": "El vídeo crea en Excel una previsión a 13 semanas con facturas abiertas, pagos fijos y saldo, y avisa de falta de caja; una skill propia fija las hipótesis. Claude Sheets, ya disponible en Team, añade dos cosas: una pestaña conectada que se llena desde un conector y se refresca con un clic, sin volver a exportar, y deslizadores para probar escenarios, como el retraso de cobro, con cada cifra trazable a su fórmula. Se exporta a .xlsx. Quien abre la hoja ve los datos cargados aunque no tenga acceso a Books: compartirla solo dentro de Finanzas. Por confirmar: que el conector de Zoho pueda llenar una pestaña (la ayuda no lista conectores); si no, se importa el Excel exportado.",
+      "conectores": [
+        "zoho"
+      ],
+      "referencia": null,
+      "primerPaso": "Con una empresa ficticia, 40 facturas pendientes y un pago de impuestos que deja una semana en negativo, crear la previsión en Claude Sheets, mover el retraso de cobro y comprobar las fórmulas a mano. Compararla con el informe de previsión de Zoho Books.",
+      "esfuerzo": "medio",
+      "impacto": "Falta de caja detectada con semanas de margen, sin rehacer la exportación cada semana; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "claude-sheets",
+        "excel",
+        "skills",
+        "tesoreria"
+      ],
+      "validacion": {
+        "validador": "Validador de Finanzas",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
+    {
+      "id": "2026-12-17-caso-anuncios-animados-variantes",
+      "titulo": "Anuncios en vídeo animado para campañas, con versiones por oferta o idioma sin rehacerlos",
+      "resumen": "Woztell prepara anuncios cortos animados (texto, cifras, logo e imágenes del producto) para las campañas de sus clientes. Como Claude los genera como código, cambiar una oferta, un precio o el idioma es pedirlo y volver a exportar.",
+      "fecha": "2026-12-17",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-17-claude-motion-disponible"
+      ],
+      "procesoActual": "Woztell diseña y planifica campañas de anuncios y trabaja con Claude Design. Cómo produce hoy las piezas en vídeo está por confirmar.",
+      "implementacion": "Claude Motion, ya disponible y activado por defecto en Team, anima textos, gráficos, formas e imágenes propias a partir de una plantilla y lo escribe como código: se edita cualquier palabra, cifra o tiempo. Se exporta en MP4 o GIF (MOV con fondo transparente), hasta cinco minutos, con música y efectos sintetizados. Una vez aprobada la pieza base, Claude saca las variantes por oferta o idioma. Límites: no genera imágenes realistas ni personas; la voz en off generada no se incluye en las exportaciones en el EEE; el GIF va sin sonido. Por confirmar: formatos verticales para cada plataforma (la ayuda no habla de tamaños) y si respeta un sistema de diseño de marca.",
+      "conectores": [],
+      "referencia": null,
+      "primerPaso": "Con una marca inventada, crear un anuncio de 15 segundos con una oferta y un precio, exportarlo en MP4 y sacar dos variantes (otro precio y otro idioma). Medir cuánto se tarda en cada variante y revisar cómo se ve en móvil.",
+      "esfuerzo": "bajo",
+      "impacto": "Más piezas en vídeo por campaña y cambios de última hora sin volver a producirlas; por validar.",
+      "estado": "idea",
+      "origen": "ideador-v2",
+      "tags": [
+        "claude-motion",
+        "campanas",
+        "video"
+      ],
+      "validacion": {
+        "validador": "Validador de Woztell",
+        "fecha": null,
+        "conforme": null,
+        "notas": ""
+      }
+    },
     {
       "id": "2026-12-15-caso-tareas-largas-maquina-propia",
       "titulo": "Dejar trabajando a Claude Code en una máquina propia del equipo, sin el portátil encendido",
@@ -96,38 +203,6 @@
       ],
       "validacion": {
         "validador": "Validador de Valnatir",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-12-14-caso-prevision-caja-13-semanas",
-      "titulo": "Previsión de caja a 13 semanas de cada empresa del grupo en Excel",
-      "resumen": "Con las facturas pendientes de cobro y de pago, Claude en Excel prepara una previsión semanal de caja por empresa y señala las semanas en que podría faltar dinero. Finanzas ajusta las hipótesis y la actualiza.",
-      "fecha": "2026-12-14",
-      "empresas": [
-        "finanzas"
-      ],
-      "novedadIds": [
-        "2026-12-14-video-skills-excel-finanzas"
-      ],
-      "procesoActual": "Finanzas lleva facturación, cobros, impuestos y cierres de todo el grupo con Zoho Books, Zoho Billing y Excel. Si ya prepara una previsión de caja, y cómo, está por confirmar.",
-      "implementacion": "El vídeo crea una previsión a 13 semanas en Excel con las facturas abiertas, los pagos fijos y el saldo del banco, y avisa de falta de caja. Finanzas exportaría de Zoho Books las facturas pendientes de cobro y de pago y añadiría saldo, impuestos y gastos fijos. Una skill propia las reparte por semanas con sus hipótesis, por ejemplo el retraso habitual de cobro, deja fórmulas visibles y marca las semanas en negativo. Zoho Books ya trae una previsión, pero su ayuda la basa en operaciones periódicas y supuestos añadidos a mano, sin citar las facturas abiertas: conviene compararlas antes. Una persona revisa las cifras. Por confirmar: si los datos exportados bastan para estimar los retrasos.",
-      "conectores": [],
-      "referencia": null,
-      "primerPaso": "Con una empresa ficticia, 40 facturas pendientes y un pago de impuestos que deja una semana en negativo, crear la previsión y comprobar las fórmulas a mano. Compararla con el informe de previsión de Zoho Books.",
-      "esfuerzo": "medio",
-      "impacto": "Falta de caja detectada con semanas de margen y una plantilla común para el grupo; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v2",
-      "tags": [
-        "excel",
-        "skills",
-        "tesoreria"
-      ],
-      "validacion": {
-        "validador": "Validador de Finanzas",
         "fecha": null,
         "conforme": null,
         "notas": ""
@@ -689,44 +764,6 @@
       ],
       "validacion": {
         "validador": "Validador de Woztell",
-        "fecha": null,
-        "conforme": null,
-        "notas": ""
-      }
-    },
-    {
-      "id": "2026-11-10-caso-panel-cobros-en-vivo",
-      "titulo": "Panel de facturación y cobros que cada empresa consulta sin entrar en Zoho Books",
-      "resumen": "Finanzas crea con Claude Data un panel por empresa con lo facturado, lo cobrado y lo vencido, y lo comparte en vivo con quien la dirige. Esa persona ve cifras recientes sin acceso a Zoho Books y sin pedir un informe.",
-      "fecha": "2026-11-10",
-      "empresas": [
-        "finanzas"
-      ],
-      "novedadIds": [
-        "2026-11-10-sheets-whiteboards-data"
-      ],
-      "procesoActual": "Finanzas lleva la contabilidad de todo el grupo, incluidas facturación y cobros, con Zoho Books y Excel. Cómo y cada cuánto informa hoy a cada empresa está por confirmar.",
-      "implementacion": "Claude Data crea el panel con las facturas y los pagos que lee el conector de Zoho Books. Con «live sharing» (beta), los compañeros ven los resultados con la conexión de Finanzas, limitados a las consultas aprobadas, aunque no tengan acceso al origen. Las consultas certificadas (beta) fijan una única definición de «vencido» o «cobrado»; por defecto, solo un propietario puede certificarlas. Se actualiza al abrirlo, no por horario. Conviene un panel por empresa: quien lo recibe ve todo lo que muestra. Por confirmar: que Claude Data funcione bien con Zoho Books (la ayuda admite otras apps conectadas, pero no cita Zoho) y que los destinatarios estén en la misma organización de Claude.",
-      "conectores": [
-        "zoho"
-      ],
-      "referencia": {
-        "empresa": "Anthropic",
-        "descripcion": "Los analistas de su equipo de finanzas y estrategia crean con Claude paneles interactivos de previsión sin escribir SQL ni depender de ingeniería.",
-        "url": "https://claude.com/blog/how-anthropics-finance-team-uses-claude-to-shape-the-narrative-behind-the-numbers"
-      },
-      "primerPaso": "Crear una organización de prueba en Zoho Books con unas 20 facturas ficticias, montar un panel con tres cifras y compartirlo en vivo con una persona sin acceso a Books. Comprobar que las cifras cuadran y que no ve nada más.",
-      "esfuerzo": "medio",
-      "impacto": "Menos informes a petición y una sola versión de las cifras de cobro para cada empresa; por validar.",
-      "estado": "idea",
-      "origen": "ideador-v2",
-      "tags": [
-        "claude-data",
-        "cobros",
-        "paneles"
-      ],
-      "validacion": {
-        "validador": "Validador de Finanzas",
         "fecha": null,
         "conforme": null,
         "notas": ""

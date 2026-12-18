@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17",
+  "actualizado": "2026-12-18",
   "ideas": [
     {
       "fecha": "2026-12-16",
@@ -741,6 +741,83 @@
       ],
       "veredicto": "rechazado",
       "motivo": "La novedad base no menciona la función en que se apoya la idea; si se publica una novedad propia podría volver a proponerse corrigiendo los requisitos."
+    },
+    {
+      "fecha": "2026-12-18",
+      "edicion": "2026-12",
+      "id": "2026-11-10-caso-panel-cobros-en-vivo",
+      "accion": "reforzar",
+      "titulo": "Panel de facturación y cobros que cada empresa consulta sin entrar en Zoho Books",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-11-10-sheets-whiteboards-data",
+        "2026-12-17-claude-data-consultas-certificadas"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Aprobado con corrección de la condición de pausa y empresa fija en la consulta."
+    },
+    {
+      "fecha": "2026-12-18",
+      "edicion": "2026-12",
+      "id": "2026-12-14-caso-prevision-caja-13-semanas",
+      "accion": "reforzar",
+      "titulo": "Previsión de caja a 13 semanas de cada empresa del grupo, con las facturas pendientes al día",
+      "empresas": [
+        "finanzas"
+      ],
+      "novedadIds": [
+        "2026-12-14-video-skills-excel-finanzas",
+        "2026-12-17-claude-sheets-disponible"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Aprobado: Claude Sheets añade refresco desde conector y escenarios."
+    },
+    {
+      "fecha": "2026-12-18",
+      "edicion": "2026-12",
+      "id": "2026-12-17-caso-anuncios-animados-variantes",
+      "accion": "nuevo",
+      "titulo": "Anuncios en vídeo animado para campañas, con versiones por oferta o idioma sin rehacerlos",
+      "empresas": [
+        "woztell"
+      ],
+      "novedadIds": [
+        "2026-12-17-claude-motion-disponible"
+      ],
+      "veredicto": "aprobado",
+      "motivo": "Aprobado: encaja con campañas de anuncios y recoge límites del EEE."
+    },
+    {
+      "fecha": "2026-12-18",
+      "edicion": "2026-12",
+      "id": "2026-12-17-caso-videotutoriales-crm-editables",
+      "accion": "nuevo",
+      "titulo": "Vídeos cortos de formación sobre el CRM de cada cliente que se corrigen sin volver a grabar",
+      "empresas": [
+        "sagitaz"
+      ],
+      "novedadIds": [
+        "2026-12-17-claude-motion-disponible"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Corregir sin regrabar no aplica a la parte grabada de pantalla; sin eso es una captura con rótulos."
+    },
+    {
+      "fecha": "2026-12-18",
+      "edicion": "2026-12",
+      "id": "2026-12-17-caso-explicador-cifrado-postcuantico",
+      "accion": "nuevo",
+      "titulo": "Vídeo explicativo animado de cómo protege el chat los mensajes, para quien decide la compra",
+      "empresas": [
+        "valnatir"
+      ],
+      "novedadIds": [
+        "2026-12-17-claude-motion-disponible"
+      ],
+      "veredicto": "rechazado",
+      "motivo": "Idea genérica de vídeo comercial; el tema no cambia cómo se usa la función."
     }
   ]
 }
