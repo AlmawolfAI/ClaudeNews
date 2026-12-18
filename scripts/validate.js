@@ -309,7 +309,9 @@ async function checkUrl({ url, where }) {
   try {
     let status = await attempt('HEAD');
     if (status >= 400) status = await attempt('GET'); // hay servidores que no aceptan HEAD
-    if (status >= 400) errors.push(`${where}: ${url} responde ${status}`);
+    // 401, 403 y 429: el sitio bloquea a los robots (p. ej. a los servidores de GitHub), no que la página falte.
+    if ([401, 403, 429].includes(status)) warnings.push(`${where}: ${url} responde ${status} (bloquea la comprobación automática; ábrelo a mano si dudas)`);
+    else if (status >= 400) errors.push(`${where}: ${url} responde ${status}`);
   } catch (e) {
     errors.push(`${where}: ${url} no responde (${e.name === 'AbortError' ? 'timeout' : e.message})`);
   }
